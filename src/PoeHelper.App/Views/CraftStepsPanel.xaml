@@ -48,6 +48,9 @@
                         </ListBox>
                         <TextBlock DockPanel.Dock="Right" Text="{x:Static res:Strings.Steps_GoalCount}" Visibility="{Binding Plan.GoalChoiceVisibility}" Style="{StaticResource Muted}"
                                    FontSize="13" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Finish_Button}" Click="OnFinishClick"
+                                ToolTip="{x:Static res:Strings.Finish_ButtonTip}" Style="{StaticResource MaterialDesignFlatButton}"
+                                Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
                         <Button DockPanel.Dock="Right" Content="{Binding Plan.FoldText}" Command="{Binding Plan.ToggleFoldCommand}"
                                 Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
                         <TextBlock Text="{x:Static res:Strings.Plan_Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>

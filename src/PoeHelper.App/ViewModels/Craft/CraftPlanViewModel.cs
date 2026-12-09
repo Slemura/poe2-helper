@@ -73,6 +73,10 @@ public sealed partial class CraftPlanViewModel(CraftState state, CraftPricing pr
 
     private GoalPlanResult? Followed => UseScheme && _scheme != null ? _scheme : _plan;
 
+    // The plan shown and its goal, for "where to start the finishing craft".
+    public GoalPlanResult? Shown => Followed;
+    public int? Goal => GoalIndex >= 0 && GoalIndex < Goals.Count ? Goals[GoalIndex] : null;
+
     [ObservableProperty]
     private CurrentPlanStage? _currentStage;
 

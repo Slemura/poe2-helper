@@ -50,6 +50,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     public CraftItemViewModel Item { get; }
     public CraftStepsViewModel Steps { get; }
     public CraftPlanViewModel Plan { get; }
+    public CraftPricing Pricing => _pricing;
     public CraftSandboxViewModel Sandbox { get; }
 
     public double? ItemWidth => _settings.CraftItemWidth;

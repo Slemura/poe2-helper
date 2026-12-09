@@ -25,23 +25,45 @@ public static class SchemePlan
         if (!start.Fracture(first, goal))
             return null;
         var rest = groups.Where(g => g != first).ToList();
-        var plain = rest.Where(g => Source(white.Pool, g) == AffixSource.Normal).ToList();
-        var tail = rest.Where(g => Source(white.Pool, g) == AffixSource.Essence)
-            .Concat(rest.Where(g => Source(white.Pool, g) == AffixSource.Desecrated)).ToList();
         start.ClearJunk(rest);
+        var best = Best(start, white.Pool, rest, goal, seed, ct);
+        var path = new GoalPlanResult(0, goal, best.Stages, best.Total, null);
+        return new PlanAverager(white, target, path, price, seed, goal, restart: true, ct).Average();
+    }
+
+    // The scheme from a bought rare: its targets stay, the others are added as above (no Fracturing, no new bases;
+    // a target stripped by a risky Annulment is collected again).
+    public static GoalPlanResult? Finish(CraftAnalysis rare, CraftTarget target, int goal, Func<string, double?> price, int seed = 7,
+        CancellationToken ct = default)
+    {
+        if (rare.Item.Rarity != "Rare")
+            return null;
+        var start = new Walk(rare, target, price, new Random(seed), ct);
+        var best = Best(start, rare.Pool, PlanTargets.Groups(rare, target), goal, seed, ct);
+        if (best.Reached < goal || best.Stages.Count == 0)
+            return null;
+        var path = new GoalPlanResult(NextStep.Reached(rare, target), goal, best.Stages, best.Total, null);
+        return new PlanAverager(rare, target, path, price, seed, goal, restart: false, ct).Average();
+    }
+
+    // Plain targets in every order (the cheapest walk wins), then essence and desecrated ones.
+    private static Walk Best(Walk start, ModPool pool, List<TargetGroup> rest, int goal, int seed, CancellationToken ct)
+    {
+        var plain = rest.Where(g => Source(pool, g) == AffixSource.Normal).ToList();
+        var tail = rest.Where(g => Source(pool, g) == AffixSource.Essence)
+            .Concat(rest.Where(g => Source(pool, g) == AffixSource.Desecrated)).ToList();
         Walk? best = null;
         foreach (var order in Orders(plain).Take(MaxOrders))
         {
             ct.ThrowIfCancellationRequested();
             var walk = start.Copy(seed + 1);
             foreach (var g in order.Concat(tail))
-                if (!walk.Target(g))
+                if (walk.Reached >= goal || !walk.Target(g))
                     break;
             if (best == null || walk.Reached > best.Reached || (walk.Reached == best.Reached && walk.Total < best.Total))
                 best = walk;
         }
-        var path = new GoalPlanResult(0, goal, best!.Stages, best.Total, null);
-        return new PlanAverager(white, target, path, price, seed, goal, restart: true, ct).Average();
+        return best!;
     }
 
     private static IEnumerable<List<TargetGroup>> Orders(List<TargetGroup> groups)

@@ -1350,4 +1350,49 @@
   <data name="Combo_Ignored" xml:space="preserve">
     <value>Омены, которые не учитываются</value>
   </data>
+  <data name="Finish_Button" xml:space="preserve">
+    <value>С чего начать докрафт</value>
+  </data>
+  <data name="Finish_ButtonTip" xml:space="preserve">
+    <value>Какой редкий предмет с частью целей купить и сколько стоит докрафт остальных</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>С чего начать докрафт</value>
+  </data>
+  <data name="Finish_Intro" xml:space="preserve">
+    <value>Редкие предметы той же базы и уровня, на которых уже есть все цели, кроме одной или двух, а остальные слоты открыты. Цена — только докрафт от такой базы, без цены самого предмета: её сравните с ценой на трейде. Моды взяты самого низкого тира, который ещё подходит под цель. Если план без риска дороже, считается схема «как крафтят руками»: Exalted с оменом стороны, промах снимается Annulment того же омена, а снятая цель добирается заново.</value>
+  </data>
+  <data name="Finish_Scratch" xml:space="preserve">
+    <value>С нуля по плану: ≈ </value>
+  </data>
+  <data name="Finish_Buy" xml:space="preserve">
+    <value>Купить: {0}</value>
+  </data>
+  <data name="Finish_Free" xml:space="preserve">
+    <value>Свободно префиксов: {0}, суффиксов: {1}</value>
+  </data>
+  <data name="Finish_Missing" xml:space="preserve">
+    <value>Докрафт: {0}</value>
+  </data>
+  <data name="Finish_Scheme" xml:space="preserve">
+    <value> (схема «как крафтят руками»)</value>
+  </data>
+  <data name="Finish_Stopped" xml:space="preserve">
+    <value>не считается: {0}</value>
+  </data>
+  <data name="Finish_Computing" xml:space="preserve">
+    <value>Считаю {0} из {1}…</value>
+  </data>
+  <data name="Finish_Done" xml:space="preserve">
+    <value>Готово: баз {0}. Сверху самые дешёвые.</value>
+  </data>
+  <data name="Finish_None" xml:space="preserve">
+    <value>Нет подходящих баз: нужно хотя бы две цели, которые помещаются на предмет.</value>
+  </data>
+  <data name="Finish_NoPrices" xml:space="preserve">
+    <value>Нет цен валюты: докрафт не посчитать.</value>
+  </data>
+  <data name="Finish_Failed" xml:space="preserve">
+    <value>Ошибка расчёта: </value>
+  </data>
 </root>
