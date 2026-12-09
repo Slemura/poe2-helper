@@ -20,7 +20,9 @@ The app interface is in Russian; the game client must be English.
 - **Craft tab (PoE 2).** Breaks an item down against the affix catalog of its class (tiers, weights, chances on this
   item level). Mark target mods and get:
   - the next step: every orb, omen, essence and bone with its chance, risk and cost per hit;
-  - a plan to reach all targets, with Fracturing Orb and Divine Orb stages;
+  - a plan to reach all targets, with Fracturing Orb and Divine Orb stages, next to the scheme players follow by hand;
+  - where to start a finishing craft: which rare items of the same base, already holding all targets but one or two,
+    are the cheapest to finish, to know what to buy on trade;
   - a sandbox to try actions on a copy of the item.
 - **Farm tab (PoE 2).** Presets of wanted and banned waystone/tablet mods turn into a stash search regex,
   a trade search link and a "fits / does not fit" verdict on Ctrl+Alt+C.
