@@ -30,8 +30,8 @@ public class CraftCombosTests
     [Theory]
     [InlineData(ComboCurrency.Exalted, "X + Greater Exaltation + Sinistral Exaltation", ComboStatus.Computed)]
     [InlineData(ComboCurrency.Chaos, "X + Whittling + Sinistral Erasure", ComboStatus.Unverified)]
-    [InlineData(ComboCurrency.Annulment, "X + Greater Annulment + Dextral Annulment", ComboStatus.Computed)]
-    [InlineData(ComboCurrency.Annulment, "X + Light + Greater Annulment", ComboStatus.Pointless)]
+    [InlineData(ComboCurrency.Annulment, "X + Dextral Annulment", ComboStatus.Computed)]
+    [InlineData(ComboCurrency.Annulment, "X + Light + Dextral Annulment", ComboStatus.Pointless)]
     [InlineData(ComboCurrency.Bone, "X + Omen of the Liege + Sinistral Necromancy + Abyssal Echoes", ComboStatus.Computed)]
     [InlineData(ComboCurrency.Regal, "X + Sinistral Coronation", ComboStatus.Computed)]
     public void CombinationStatus(ComboCurrency currency, string label, ComboStatus status) =>
@@ -54,26 +54,12 @@ public class CraftCombosTests
     }
 
     [Fact]
-    public void GreaterAnnulmentWithSinistralRemovesTwoPrefixes()
-    {
-        var item = _lab.RareOfTwoExalts(i => i.Mods.Count(m => m.Kind == AffixKind.Prefix) >= 2);
-        var suffixes = item.Mods.Count(m => m.Kind == AffixKind.Suffix);
-        var step = NextStep.Evaluate(AmuletLab.Analyze(item), AmuletLab.Target("to Spirit"))
-            .First(r => r.Label == "Orb of Annulment + Greater Annulment + Sinistral Annulment");
-
-        var after = _lab.Apply(item, step.Spec!);
-
-        Assert.Equal(item.Mods.Count - 2, after.Mods.Count);
-        Assert.Equal(suffixes, after.Mods.Count(m => m.Kind == AffixKind.Suffix));
-    }
-
-    [Fact]
     public void LordOmenWithNecromancyRevealsThatSide()
     {
         const string label = "Preserved Collarbone + Omen of the Blackblooded + Dextral Necromancy";
         var target = NextStepGoldenTests.TargetFor("spirit-lord-quality");
         StepResult? Step(CraftItem i) => NextStep.Evaluate(AmuletLab.Analyze(i), target).FirstOrDefault(r => r.Label == label);
-        var item = _lab.RareOfTwoExalts(i => Step(i) != null);
+        var item = _lab.RareOfTwoExalts(i => Step(i) is { Unavailable: null });
         var spec = Step(item)!.Spec!;
 
         for (var i = 0; i < 20; i++)

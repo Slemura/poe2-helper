@@ -8,16 +8,6 @@ public class OmenStepTests
 
     private CraftItem Rare() => _lab.RareOfTwoExalts(i => i.Mods.Count == 4);
 
-    [Fact]
-    public void GreaterAnnulmentRemovesTwoMods()
-    {
-        var item = Rare();
-        var step = NextStep.Evaluate(AmuletLab.Analyze(item), AmuletLab.Target("to Spirit"))
-            .First(r => r.Label == "Orb of Annulment + Greater Annulment");
-
-        Assert.Equal(item.Mods.Count - 2, _lab.Apply(item, step.Spec!).Mods.Count);
-    }
-
     [Theory]
     [InlineData("Orb of Alchemy + Sinistral Alchemy", AffixKind.Prefix)]
     [InlineData("Orb of Alchemy + Dextral Alchemy", AffixKind.Suffix)]

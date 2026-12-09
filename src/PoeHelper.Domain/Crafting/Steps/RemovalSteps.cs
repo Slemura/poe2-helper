@@ -41,17 +41,6 @@ internal sealed class RemovalSteps(StepContext ctx)
             Spec: new StepSpec(StepAction.Annul, Remove: rule));
     }
 
-    // Omen of Greater Annulment: two random mods go (of one side with Sinistral/Dextral Annulment); the risk is that either is a target.
-    private StepResult GreaterAnnul(Phrase label, string[] currencies, List<PresentMod> removable, RemoveRule rule)
-    {
-        if (removable.Count < 2)
-            return new StepResult(label, currencies, 0, 0, StepGoal.RemoveExtra, Phrase.Of(PhraseKey.NeedTwoRemovable), [], false);
-        double n = removable.Count, junk = removable.Count(r => !ctx.IsTarget(r));
-        var safe = junk * (junk - 1) / (n * (n - 1));
-        return new StepResult(label, currencies, safe, 1 - safe, StepGoal.RemoveExtra, null, [], false,
-            Spec: new StepSpec(StepAction.Annul, Count: 2, Remove: rule));
-    }
-
     public StepResult Fracture()
     {
         string[] currencies = ["Fracturing Orb"];
@@ -74,8 +63,8 @@ internal sealed class RemovalSteps(StepContext ctx)
         }
     }
 
-    // Chaos Orb with omens (the plain tiers are ChaosTiers) and every Orb of Annulment combination.
-    public IEnumerable<StepResult> OmenChaosAndAnnulments()
+    // Chaos Orb of every tier with omens (the plain tiers are ChaosTiers) and every Orb of Annulment combination.
+    public IEnumerable<StepResult> OmenChaosAndAnnulments((int Tier, int Min)[] levels)
     {
         var removable = ctx.Removable;
         (List<PresentMod> Mods, RemoveRule Rule) Pick(CraftCombo combo)
@@ -91,16 +80,20 @@ internal sealed class RemovalSteps(StepContext ctx)
                 _ => (removable, RemoveRule.Any),
             };
         }
-        foreach (var combo in NextStep.Computed(ComboCurrency.Chaos).Where(c => c.Omens.Count > 0))
+        foreach (var (tier, min) in levels)
         {
-            var (mods, rule) = Pick(combo);
-            yield return Chaos(combo.Label("Chaos Orb"), combo.Currencies("Chaos Orb"), 0, mods, rule);
+            var name = CraftCurrencies.Tiered("Chaos Orb", tier);
+            foreach (var combo in NextStep.Computed(ComboCurrency.Chaos).Where(c => c.Omens.Count > 0))
+            {
+                var (mods, rule) = Pick(combo);
+                yield return Chaos(combo.Label(name), combo.Currencies(name), min, mods, rule);
+            }
         }
         foreach (var combo in NextStep.Computed(ComboCurrency.Annulment))
         {
             var (mods, rule) = Pick(combo);
             var (label, currencies) = (combo.Label("Orb of Annulment"), combo.Currencies("Orb of Annulment"));
-            yield return combo.Has(OmenRole.Count) ? GreaterAnnul(label, currencies, mods, rule) : Annul(label, currencies, mods, rule);
+            yield return Annul(label, currencies, mods, rule);
         }
     }
 }

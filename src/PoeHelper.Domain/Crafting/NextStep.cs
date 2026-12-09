@@ -100,7 +100,7 @@ public static class NextStep
             }
         }
         results.AddRange(removals.ChaosTiers(RareOrbLevels));
-        results.AddRange(removals.OmenChaosAndAnnulments());
+        results.AddRange(removals.OmenChaosAndAnnulments(RareOrbLevels));
         results.Add(removals.Fracture());
         results.AddRange(new EssenceSteps(ctx).ForRare());
         results.AddRange(new DesecrateSteps(ctx, loops).Evaluate());
@@ -117,7 +117,7 @@ public static class NextStep
 
     internal static IEnumerable<CraftCombo> Computed(ComboCurrency currency) => CraftCombos.For(currency).Where(c => c.Computed);
 
-    // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable.
+    // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable along with it.
     private static List<StepResult> WithoutUselessOmens(List<StepResult> results)
     {
         var byLabel = results.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.First());
@@ -126,9 +126,11 @@ public static class NextStep
             var plus = r.Label.Literal?.IndexOf(" + ", StringComparison.Ordinal) ?? -1;
             if (plus < 0)
                 return true;
+            // An omen that makes the action impossible where the plain one is fine (Whittling would take the only target)
+            // stays, with its reason: otherwise the player wonders where it went.
             if (r.Unavailable != null)
-                return false;
-            // An omen that changes how many mods go (Greater Annulment) is not the same action even at the same odds.
+                return byLabel.TryGetValue(r.Label.Literal![..plus], out var usable) && usable.Unavailable == null;
+            // An omen that changes how many mods come (Greater Exaltation) is not the same action even at the same odds.
             return !(byLabel.TryGetValue(r.Label.Literal![..plus], out var plain) && plain.Unavailable == null
                      && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9 && plain.Spec?.Count == r.Spec?.Count);
         }).ToList();

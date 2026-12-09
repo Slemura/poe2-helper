@@ -663,9 +663,6 @@
   <data name="SandboxJewelBase" xml:space="preserve">
     <value>Песочница {0}</value>
   </data>
-  <data name="NeedTwoRemovable" xml:space="preserve">
-    <value>нужно хотя бы два снимаемых мода</value>
-  </data>
   <data name="OmenMaxPrefixes" xml:space="preserve">
     <value>Alchemy даст максимум префиксов</value>
   </data>
@@ -692,9 +689,6 @@
   </data>
   <data name="OmenRemovesDesecrated" xml:space="preserve">
     <value>уберёт только осквернённый мод</value>
-  </data>
-  <data name="OmenRemovesTwo" xml:space="preserve">
-    <value>уберёт два мода</value>
   </data>
   <data name="OmenLordMod" xml:space="preserve">
     <value>гарантирует мод лорда {0} (только оружие и бижутерия)</value>

@@ -59,7 +59,6 @@ public static class CraftCombos
         Omen("Dextral Erasure", ComboCurrency.Chaos, OmenRole.Side, P(PhraseKey.OmenRemovesSuffix), AffixKind.Suffix),
 
         Omen("Light", ComboCurrency.Annulment, OmenRole.Which, P(PhraseKey.OmenRemovesDesecrated)),
-        Omen("Greater Annulment", ComboCurrency.Annulment, OmenRole.Count, P(PhraseKey.OmenRemovesTwo)),
         Omen("Sinistral Annulment", ComboCurrency.Annulment, OmenRole.Side, P(PhraseKey.OmenRemovesPrefix), AffixKind.Prefix),
         Omen("Dextral Annulment", ComboCurrency.Annulment, OmenRole.Side, P(PhraseKey.OmenRemovesSuffix), AffixKind.Suffix),
 
@@ -92,6 +91,7 @@ public static class CraftCombos
         ("Omen of Recombination", P(PhraseKey.OmenIgnoredUnknown)),
         ("Omen of Homogenising Exaltation", P(PhraseKey.OmenIgnoredRemoved)),
         ("Omen of Homogenising Coronation", P(PhraseKey.OmenIgnoredRemoved)),
+        ("Omen of Greater Annulment", P(PhraseKey.OmenIgnoredRemoved)),
     ];
 
     public static IReadOnlyList<ComboCurrency> Currencies { get; } = Enum.GetValues<ComboCurrency>();
@@ -102,7 +102,7 @@ public static class CraftCombos
     {
         ComboCurrency.Exalted => [OmenRole.Count, OmenRole.Side],
         ComboCurrency.Chaos => [OmenRole.Side, OmenRole.Which],
-        ComboCurrency.Annulment => [OmenRole.Which, OmenRole.Count, OmenRole.Side],
+        ComboCurrency.Annulment => [OmenRole.Which, OmenRole.Side],
         ComboCurrency.Bone => [OmenRole.Pool, OmenRole.Reroll, OmenRole.Side],
         _ => [OmenRole.Side],
     };

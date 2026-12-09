@@ -62,10 +62,6 @@ public static partial class CraftSim
                     return new SimResult(item, Phrase.Of(PhraseKey.SimNothingToRemove));
                 var removed = removable[rng.Next(removable.Count)];
                 mods.Remove(removed);
-                // Greater Annulment removes a second mod.
-                for (var extra = 1; spec.Action == StepAction.Annul && extra < spec.Count; extra++)
-                    if (Removable(mods, spec.Remove) is { Count: > 0 } more)
-                        mods.Remove(more[rng.Next(more.Count)]);
                 if (spec.Action == StepAction.Chaos && Candidates(spec.MinLevel, null).Count == 0)
                     return new SimResult(item, spec.MinLevel > 0 ? Phrase.Of(PhraseKey.NoModsOfLevel, spec.MinLevel, ilvl) : Phrase.Of(PhraseKey.NoSuitableModsSim));
                 notes.Add(Phrase.Of(PhraseKey.SimRemoved, Describe(removed.Mod)));

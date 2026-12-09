@@ -367,6 +367,14 @@ Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
   outcome 0.1463414634 +(30–49) to Stun Threshold
   outcome 0.1219512195 +(11–15)% to Cold Resistance
   loop Orb of Annulment: [6.177514793 Exalted Orb, 6.177514793 Omen of Greater Exaltation, 10.35502959 Orb of Annulment] risk 0
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   unavailable: нет модов уровня 35+ на ilvl 15
@@ -414,15 +422,10 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -600,18 +603,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1131639069 Gain (21–27) Mana per enemy killed
   outcome 0.1005901395 Grants 5 Life per Enemy Hit
   outcome 0.09807538597 (17–19)% increased Attack Speed
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.3885179478 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.219597101 Adds (56–70) to (84–107) Fire Damage
+  outcome 0.1689208469 +(237–346) to Accuracy Rating
+  outcome 0.219597101 Adds (1–8) to (128–162) Lightning Damage
+  outcome 0.1351366775 (45–54)% increased Physical Damage / +(98–123) to Accuracy Rating
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.4108271467 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.2322066482 Adds (56–70) to (84–107) Fire Damage
+  outcome 0.1786204986 +(237–346) to Accuracy Rating
+  outcome 0.2322066482 Adds (1–8) to (128–162) Lightning Damage
+  outcome 0.1428963989 (45–54)% increased Physical Damage / +(98–123) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1667288489 Leeches (7–7.9)% of Physical Damage as Mana
+  outcome 0.1250466367 Gain (41–53) Life per enemy killed
+  outcome 0.1250466367 Gain (21–27) Mana per enemy killed
+  outcome 0.08336442446 +(25–27) to Strength
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0.3644342055 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2650430585 Adds (56–70) to (84–107) Fire Damage
+  outcome 0.09939114695 +(237–346) to Accuracy Rating
+  outcome 0.2650430585 Adds (1–8) to (128–162) Lightning Damage
+  outcome 0.1035598706 Adds (46–57) to (70–88) Cold Damage
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3896228036 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.283362039 Adds (56–70) to (84–107) Fire Damage
+  outcome 0.1062607646 +(237–346) to Accuracy Rating
+  outcome 0.283362039 Adds (1–8) to (128–162) Lightning Damage
+  outcome 0.1062607646 (45–54)% increased Physical Damage / +(98–123) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1908994709 Leeches (7–7.9)% of Physical Damage as Mana
+  outcome 0.1431746032 Gain (41–53) Life per enemy killed
+  outcome 0.1431746032 Gain (21–27) Mana per enemy killed
+  outcome 0.1066666667 35% reduced Attribute Requirements
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -660,6 +700,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.1804123711 +(80–89) to maximum Mana
   outcome 0.1546391753 +(108–141) to Evasion Rating
   loop Orb of Annulment: [16.24444444 Exalted Orb, 15.24444444 Orb of Annulment] risk 0
+Exalted Orb + Dextral Exaltation [Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1041666667 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -668,6 +724,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.2083333333 +(80–89) to maximum Mana
   outcome 0.1666666667 +(168–236) to Accuracy Rating
   loop Orb of Annulment: [18.2 Greater Exalted Orb, 17.2 Orb of Annulment] risk 0
+Greater Exalted Orb + Dextral Exaltation [Greater Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   unavailable: нет модов уровня 50+ на ilvl 53
@@ -711,18 +783,38 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.02132942785 (18–22)% increased Cold Damage
   outcome 0.07465299747 +(80–89) to maximum Mana
   outcome 0.07465299747 (13.1–18) Life Regeneration per second
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.03944773176 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.01972386588 Adds (9–10) to (15–17) Cold damage to Attacks
+  outcome 0.01972386588 (18–22)% increased Cold Damage
+  outcome 0.07889546351 +(26–30)% to Fire Resistance
+  outcome 0.07889546351 +(26–30)% to Cold Resistance
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.09260839877 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.04630419939 Adds (9–10) to (15–17) Cold damage to Attacks
+  outcome 0.04630419939 (18–22)% increased Cold Damage
+  outcome 0.1852167975 +(80–89) to maximum Mana
+  outcome 0.148173438 +(168–236) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0.04064112035 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.02032056018 Adds (9–10) to (15–17) Cold damage to Attacks
+  outcome 0.02032056018 (18–22)% increased Cold Damage
+  outcome 0.0812822407 +(26–30)% to Fire Resistance
+  outcome 0.0812822407 +(26–30)% to Cold Resistance
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  unavailable: нет модов уровня 50+ на ilvl 53
+  spec: null
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -735,6 +827,10 @@ Gnawed Collarbone [Gnawed Collarbone]
   outcome 0.1136550654 +(108–141) to Evasion Rating
   loop Orb of Annulment: [5.898500678 Gnawed Collarbone, 7.604659766 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [2.854925181 Gnawed Collarbone, 1.854925181 Orb of Annulment, 1.854925181 Omen of Light] risk 0
+Gnawed Collarbone + Dextral Necromancy [Gnawed Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Gnawed Collarbone + Abyssal Echoes [Gnawed Collarbone, Omen of Abyssal Echoes]
   good 0.5778533653 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -753,6 +849,10 @@ Gnawed Collarbone + Sinistral Necromancy + Abyssal Echoes [Gnawed Collarbone, Om
   outcome 0.07384489237 +(108–141) to Evasion Rating
   loop Orb of Annulment: [1.827872675 Gnawed Collarbone, 1.827872675 Omen of Sinistral Necromancy, 1.827872675 Omen of Abyssal Echoes, 2.198450586 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.730542833 Gnawed Collarbone, 1.730542833 Omen of Sinistral Necromancy, 1.730542833 Omen of Abyssal Echoes, 0.7305428333 Orb of Annulment, 0.7305428333 Omen of Light] risk 0
+Gnawed Collarbone + Dextral Necromancy + Abyssal Echoes [Gnawed Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Preserved Collarbone [Preserved Collarbone]
   good 0.3502718763 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -762,6 +862,10 @@ Preserved Collarbone [Preserved Collarbone]
   outcome 0.1136550654 +(108–141) to Evasion Rating
   loop Orb of Annulment: [5.898500678 Preserved Collarbone, 7.604659766 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [2.854925181 Preserved Collarbone, 1.854925181 Orb of Annulment, 1.854925181 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy [Preserved Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Preserved Collarbone + Abyssal Echoes [Preserved Collarbone, Omen of Abyssal Echoes]
   good 0.5778533653 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -780,6 +884,10 @@ Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [Preserved Collarbo
   outcome 0.07384489237 +(108–141) to Evasion Rating
   loop Orb of Annulment: [1.827872675 Preserved Collarbone, 1.827872675 Omen of Sinistral Necromancy, 1.827872675 Omen of Abyssal Echoes, 2.198450586 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.730542833 Preserved Collarbone, 1.730542833 Omen of Sinistral Necromancy, 1.730542833 Omen of Abyssal Echoes, 0.7305428333 Orb of Annulment, 0.7305428333 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone [Ancient Collarbone]
   good 0.3750496141 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -789,6 +897,10 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.09190446852 +(108–141) to Evasion Rating
   loop Orb of Annulment: [5.07102728 Ancient Collarbone, 6.623381941 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [2.666313902 Ancient Collarbone, 1.666313902 Orb of Annulment, 1.666313902 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy [Ancient Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone + Abyssal Echoes [Ancient Collarbone, Omen of Abyssal Echoes]
   good 0.6094370152 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -807,6 +919,10 @@ Ancient Collarbone + Sinistral Necromancy + Abyssal Echoes [Ancient Collarbone, 
   outcome 0.05743573307 +(108–141) to Evasion Rating
   loop Orb of Annulment: [1.703171299 Ancient Collarbone, 1.703171299 Omen of Sinistral Necromancy, 1.703171299 Omen of Abyssal Echoes, 1.939002229 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.640858653 Ancient Collarbone, 1.640858653 Omen of Sinistral Necromancy, 1.640858653 Omen of Abyssal Echoes, 0.6408586534 Orb of Annulment, 0.6408586534 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.04034065442 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1145,15 +1261,10 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1223,18 +1334,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.158721019 +(36–40)% to Fire Resistance
   outcome 0.158721019 +(36–40)% to Cold Resistance
   outcome 0.1020349408 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1556420233 +(31–33) to Intelligence
+  outcome 0.1556420233 +(36–40)% to Fire Resistance
+  outcome 0.1556420233 +(36–40)% to Cold Resistance
+  outcome 0.1556420233 +(254–304) to Stun Threshold
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.2133571855 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1422381236 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.07111906182 +(57–61) to Spirit
+  outcome 0.379301663 +(200–214) to maximum Life
+  outcome 0.1896508315 (101–151) to (152–220) Physical Thorns damage
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1518961263 +(31–33) to Intelligence
+  outcome 0.1518961263 +(36–40)% to Fire Resistance
+  outcome 0.1518961263 +(36–40)% to Cold Resistance
+  outcome 0.1025298852 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1719197708 +(31–33) to Intelligence
+  outcome 0.1719197708 +(36–40)% to Cold Resistance
+  outcome 0.1375358166 +(254–304) to Stun Threshold
+  outcome 0.1146131805 +(36–40)% to Fire Resistance
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.2060897436 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1373931624 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.0686965812 +(57–61) to Spirit
+  outcome 0.4121794872 +(200–214) to maximum Life
+  outcome 0.1373931624 (101–151) to (152–220) Physical Thorns damage
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.168451055 +(31–33) to Intelligence
+  outcome 0.168451055 +(36–40)% to Cold Resistance
+  outcome 0.1123007033 +(36–40)% to Fire Resistance
+  outcome 0.101070633 35% reduced Attribute Requirements
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1332,18 +1476,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1681292838 +(36–40)% to Cold Resistance
   outcome 0.1681292838 +(36–40)% to Lightning Resistance
   outcome 0.09607387645 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2332361516 +(36–40)% to Cold Resistance
+  outcome 0.2332361516 +(36–40)% to Lightning Resistance
+  outcome 0.1749271137 (18.1–23) Life Regeneration per second
+  outcome 0.139941691 35% reduced Attribute Requirements
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.316374269 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2636452242 +(150–174) to maximum Life
+  outcome 0.1581871345 +(451–550) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.2100861614 +(36–40)% to Cold Resistance
+  outcome 0.2100861614 +(36–40)% to Lightning Resistance
+  outcome 0.157564621 (18.1–23) Life Regeneration per second
+  outcome 0.1260516968 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.3592814371 +(36–40)% to Cold Resistance
+  outcome 0.2395209581 +(36–40)% to Lightning Resistance
+  outcome 0.1916167665 35% reduced Attribute Requirements
+  outcome 0.119760479 (18.1–23) Life Regeneration per second
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3621232569 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2715924426 +(150–174) to maximum Life
+  outcome 0.1267431399 +(451–550) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.3044845634 +(36–40)% to Cold Resistance
+  outcome 0.2029897089 +(36–40)% to Lightning Resistance
+  outcome 0.1623917671 35% reduced Attribute Requirements
+  outcome 0.1014948545 (18.1–23) Life Regeneration per second
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1441,18 +1618,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1681292838 +(36–40)% to Cold Resistance
   outcome 0.1681292838 +(36–40)% to Lightning Resistance
   outcome 0.09607387645 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2332361516 +(36–40)% to Cold Resistance
+  outcome 0.2332361516 +(36–40)% to Lightning Resistance
+  outcome 0.1749271137 (18.1–23) Life Regeneration per second
+  outcome 0.139941691 35% reduced Attribute Requirements
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.316374269 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2636452242 +(150–174) to maximum Life
+  outcome 0.1581871345 +(451–550) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.2100861614 +(36–40)% to Cold Resistance
+  outcome 0.2100861614 +(36–40)% to Lightning Resistance
+  outcome 0.157564621 (18.1–23) Life Regeneration per second
+  outcome 0.1260516968 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.3592814371 +(36–40)% to Cold Resistance
+  outcome 0.2395209581 +(36–40)% to Lightning Resistance
+  outcome 0.1916167665 35% reduced Attribute Requirements
+  outcome 0.119760479 (18.1–23) Life Regeneration per second
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3621232569 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2715924426 +(150–174) to maximum Life
+  outcome 0.1267431399 +(451–550) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.3044845634 +(36–40)% to Cold Resistance
+  outcome 0.2029897089 +(36–40)% to Lightning Resistance
+  outcome 0.1623917671 35% reduced Attribute Requirements
+  outcome 0.1014948545 (18.1–23) Life Regeneration per second
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1550,18 +1760,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1681292838 +(36–40)% to Cold Resistance
   outcome 0.1681292838 +(36–40)% to Lightning Resistance
   outcome 0.09607387645 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2332361516 +(36–40)% to Cold Resistance
+  outcome 0.2332361516 +(36–40)% to Lightning Resistance
+  outcome 0.1749271137 (18.1–23) Life Regeneration per second
+  outcome 0.139941691 35% reduced Attribute Requirements
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.316374269 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2636452242 +(150–174) to maximum Life
+  outcome 0.1581871345 +(451–550) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.2100861614 +(36–40)% to Cold Resistance
+  outcome 0.2100861614 +(36–40)% to Lightning Resistance
+  outcome 0.157564621 (18.1–23) Life Regeneration per second
+  outcome 0.1260516968 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.3592814371 +(36–40)% to Cold Resistance
+  outcome 0.2395209581 +(36–40)% to Lightning Resistance
+  outcome 0.1916167665 35% reduced Attribute Requirements
+  outcome 0.119760479 (18.1–23) Life Regeneration per second
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3621232569 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2715924426 +(150–174) to maximum Life
+  outcome 0.1267431399 +(451–550) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.3044845634 +(36–40)% to Cold Resistance
+  outcome 0.2029897089 +(36–40)% to Lightning Resistance
+  outcome 0.1623917671 35% reduced Attribute Requirements
+  outcome 0.1014948545 (18.1–23) Life Regeneration per second
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1659,18 +1902,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1681292838 +(36–40)% to Cold Resistance
   outcome 0.1681292838 +(36–40)% to Lightning Resistance
   outcome 0.09607387645 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2332361516 +(36–40)% to Cold Resistance
+  outcome 0.2332361516 +(36–40)% to Lightning Resistance
+  outcome 0.1749271137 (18.1–23) Life Regeneration per second
+  outcome 0.139941691 35% reduced Attribute Requirements
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.316374269 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2636452242 +(150–174) to maximum Life
+  outcome 0.1581871345 +(451–550) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.2100861614 +(36–40)% to Cold Resistance
+  outcome 0.2100861614 +(36–40)% to Lightning Resistance
+  outcome 0.157564621 (18.1–23) Life Regeneration per second
+  outcome 0.1260516968 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.3592814371 +(36–40)% to Cold Resistance
+  outcome 0.2395209581 +(36–40)% to Lightning Resistance
+  outcome 0.1916167665 35% reduced Attribute Requirements
+  outcome 0.119760479 (18.1–23) Life Regeneration per second
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3621232569 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2715924426 +(150–174) to maximum Life
+  outcome 0.1267431399 +(451–550) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.3044845634 +(36–40)% to Cold Resistance
+  outcome 0.2029897089 +(36–40)% to Lightning Resistance
+  outcome 0.1623917671 35% reduced Attribute Requirements
+  outcome 0.1014948545 (18.1–23) Life Regeneration per second
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1768,18 +2044,51 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1681292838 +(36–40)% to Cold Resistance
   outcome 0.1681292838 +(36–40)% to Lightning Resistance
   outcome 0.09607387645 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.2332361516 +(36–40)% to Cold Resistance
+  outcome 0.2332361516 +(36–40)% to Lightning Resistance
+  outcome 0.1749271137 (18.1–23) Life Regeneration per second
+  outcome 0.139941691 35% reduced Attribute Requirements
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.316374269 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1581871345 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2636452242 +(150–174) to maximum Life
+  outcome 0.1581871345 +(451–550) to Accuracy Rating
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.2100861614 +(36–40)% to Cold Resistance
+  outcome 0.2100861614 +(36–40)% to Lightning Resistance
+  outcome 0.157564621 (18.1–23) Life Regeneration per second
+  outcome 0.1260516968 35% reduced Attribute Requirements
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.3592814371 +(36–40)% to Cold Resistance
+  outcome 0.2395209581 +(36–40)% to Lightning Resistance
+  outcome 0.1916167665 35% reduced Attribute Requirements
+  outcome 0.119760479 (18.1–23) Life Regeneration per second
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.3621232569 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(42–49) to maximum Life
+  outcome 0.1810616284 (39–42)% increased Energy Shield / +(33–39) to maximum Mana
+  outcome 0.2715924426 +(150–174) to maximum Life
+  outcome 0.1267431399 +(451–550) to Accuracy Rating
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.3044845634 +(36–40)% to Cold Resistance
+  outcome 0.2029897089 +(36–40)% to Lightning Resistance
+  outcome 0.1623917671 35% reduced Attribute Requirements
+  outcome 0.1014948545 (18.1–23) Life Regeneration per second
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1828,6 +2137,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.3225806452 +(312–351) to Armour
   outcome 0.2258064516 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [14.5 Exalted Orb, 13.5 Orb of Annulment] risk 0
+Exalted Orb + Dextral Exaltation [Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1463414634 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1836,6 +2161,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.3048780488 +(312–351) to Armour
   outcome 0.243902439 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.66666667 Greater Exalted Orb, 11.66666667 Orb of Annulment] risk 0
+Greater Exalted Orb + Dextral Exaltation [Greater Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0.1509433962 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1844,6 +2185,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.2830188679 +(150–174) to maximum Life
   outcome 0.1886792453 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.25 Perfect Exalted Orb, 11.25 Orb of Annulment] risk 0
+Perfect Exalted Orb + Dextral Exaltation [Perfect Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0.09428536998 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1886,18 +2243,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1288984012 +(150–174) to maximum Life
   outcome 0.1288984012 +(312–351) to Armour
   outcome 0.09022888082 +(36–40)% to Fire Resistance
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.06068268015 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.06068268015 (28–33)% increased Charm Effect Duration
+  outcome 0.1264222503 +(150–174) to maximum Life
+  outcome 0.1264222503 +(312–351) to Armour
+  outcome 0.1011378003 +(31–33) to Strength
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1720310766 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.115427303 (28–33)% increased Charm Effect Duration
+  outcome 0.05660377358 (35–40)% increased Flask Life Recovery rate
+  outcome 0.2404735479 +(150–174) to maximum Life
+  outcome 0.2404735479 +(312–351) to Armour
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0.06068268015 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.06068268015 (28–33)% increased Charm Effect Duration
+  outcome 0.1264222503 +(150–174) to maximum Life
+  outcome 0.1264222503 +(312–351) to Armour
+  outcome 0.1011378003 +(36–40)% to Fire Resistance
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0.06177606178 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.06177606178 (28–33)% increased Charm Effect Duration
+  outcome 0.1544401544 +(312–351) to Armour
+  outcome 0.1158301158 +(31–33) to Strength
+  outcome 0.1158301158 +(36–40)% to Cold Resistance
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1794340925 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.121463078 (28–33)% increased Charm Effect Duration
+  outcome 0.05797101449 (35–40)% increased Flask Life Recovery rate
+  outcome 0.303657695 +(312–351) to Armour
+  outcome 0.2277432712 +(150–174) to maximum Life
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0.06309139887 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.06309139887 (28–33)% increased Charm Effect Duration
+  outcome 0.1577284972 +(312–351) to Armour
+  outcome 0.1182963729 +(36–40)% to Cold Resistance
+  outcome 0.1182963729 +(150–174) to maximum Life
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1914,6 +2308,10 @@ Preserved Collarbone [Preserved Collarbone]
   outcome 0.1253575178 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [2.842433599 Preserved Collarbone, 3.63173458 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.936190347 Preserved Collarbone, 0.9361903474 Orb of Annulment, 0.9361903474 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy [Preserved Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Preserved Collarbone + Abyssal Echoes [Preserved Collarbone, Omen of Abyssal Echoes]
   good 0.7662066162 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -1932,6 +2330,10 @@ Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [Preserved Collarbo
   outcome 0.0606130995 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [1.290408151 Preserved Collarbone, 1.290408151 Omen of Sinistral Necromancy, 1.290408151 Omen of Abyssal Echoes, 0.9382823145 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.305130991 Preserved Collarbone, 1.305130991 Omen of Sinistral Necromancy, 1.305130991 Omen of Abyssal Echoes, 0.3051309905 Orb of Annulment, 0.3051309905 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone [Ancient Collarbone]
   good 0.6138207399 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1941,6 +2343,10 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.09654481501 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [2.200709064 Ancient Collarbone, 2.558793579 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.62914013 Ancient Collarbone, 0.6291401299 Orb of Annulment, 0.6291401299 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy [Ancient Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone + Abyssal Echoes [Ancient Collarbone, Omen of Abyssal Echoes]
   good 0.8508655791 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -1959,6 +2365,10 @@ Ancient Collarbone + Sinistral Necromancy + Abyssal Echoes [Ancient Collarbone, 
   outcome 0.03728360523 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [1.169635042 Ancient Collarbone, 1.169635042 Omen of Sinistral Necromancy, 1.169635042 Omen of Abyssal Echoes, 0.566833195 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.175273774 Ancient Collarbone, 1.175273774 Omen of Sinistral Necromancy, 1.175273774 Omen of Abyssal Echoes, 0.1752737736 Orb of Annulment, 0.1752737736 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.07797961896 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1992,6 +2402,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
+Exalted Orb + Sinistral Exaltation [Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2000,6 +2426,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
+Greater Exalted Orb + Sinistral Exaltation [Greater Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2008,6 +2450,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
+Perfect Exalted Orb + Sinistral Exaltation [Perfect Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2050,18 +2508,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.09197562587 Gain (36–45) Mana per enemy killed
   outcome 0.08431099038 (44–49)% increased Cast Speed
   outcome 0.07664635489 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1473296501 +(31–33) to Intelligence
+  outcome 0.1104972376 35% reduced Attribute Requirements
+  outcome 0.1104972376 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1104972376 Gain (36–45) Mana per enemy killed
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.06319404143 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.09479106215 35% reduced Attribute Requirements
+  outcome 0.09479106215 (90–104)% increased Mana Regeneration Rate
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1126099955 35% reduced Attribute Requirements
+  outcome 0.1126099955 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1126099955 Gain (36–45) Mana per enemy killed
+  outcome 0.09384166288 (44–49)% increased Cast Speed
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1886792453 +(31–33) to Intelligence
+  outcome 0.141509434 Gain (36–45) Mana per enemy killed
+  outcome 0.1257861635 35% reduced Attribute Requirements
+  outcome 0.1257861635 (90–104)% increased Mana Regeneration Rate
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.05790268213 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.1302810348 Gain (36–45) Mana per enemy killed
+  outcome 0.1158053643 35% reduced Attribute Requirements
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1450121427 Gain (36–45) Mana per enemy killed
+  outcome 0.1288996824 35% reduced Attribute Requirements
+  outcome 0.1288996824 (90–104)% increased Mana Regeneration Rate
+  outcome 0.09667476182 (44–49)% increased Cast Speed
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2077,6 +2572,14 @@ Preserved Jawbone [Preserved Jawbone]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loops: none computable
+Preserved Jawbone + Sinistral Necromancy [Preserved Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Preserved Jawbone + Sinistral Necromancy + Abyssal Echoes [Preserved Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Jawbone [Ancient Jawbone]
   good 0 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2085,6 +2588,14 @@ Ancient Jawbone [Ancient Jawbone]
   outcome 0.1452784504 (90–104)% increased Mana Regeneration Rate
   outcome 0.1210653753 (44–49)% increased Cast Speed
   loops: none computable
+Ancient Jawbone + Sinistral Necromancy [Ancient Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Ancient Jawbone + Sinistral Necromancy + Abyssal Echoes [Ancient Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.04470272687 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2118,6 +2629,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
+Exalted Orb + Sinistral Exaltation [Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2126,6 +2653,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
+Greater Exalted Orb + Sinistral Exaltation [Greater Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2134,6 +2677,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
+Perfect Exalted Orb + Sinistral Exaltation [Perfect Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2176,18 +2735,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.09197562587 Gain (36–45) Mana per enemy killed
   outcome 0.08431099038 (44–49)% increased Cast Speed
   outcome 0.07664635489 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1473296501 +(31–33) to Intelligence
+  outcome 0.1104972376 35% reduced Attribute Requirements
+  outcome 0.1104972376 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1104972376 Gain (36–45) Mana per enemy killed
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.06319404143 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.09479106215 35% reduced Attribute Requirements
+  outcome 0.09479106215 (90–104)% increased Mana Regeneration Rate
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1126099955 35% reduced Attribute Requirements
+  outcome 0.1126099955 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1126099955 Gain (36–45) Mana per enemy killed
+  outcome 0.09384166288 (44–49)% increased Cast Speed
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1886792453 +(31–33) to Intelligence
+  outcome 0.141509434 Gain (36–45) Mana per enemy killed
+  outcome 0.1257861635 35% reduced Attribute Requirements
+  outcome 0.1257861635 (90–104)% increased Mana Regeneration Rate
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.05790268213 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.1302810348 Gain (36–45) Mana per enemy killed
+  outcome 0.1158053643 35% reduced Attribute Requirements
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1450121427 Gain (36–45) Mana per enemy killed
+  outcome 0.1288996824 35% reduced Attribute Requirements
+  outcome 0.1288996824 (90–104)% increased Mana Regeneration Rate
+  outcome 0.09667476182 (44–49)% increased Cast Speed
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2203,6 +2799,14 @@ Preserved Jawbone [Preserved Jawbone]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loops: none computable
+Preserved Jawbone + Sinistral Necromancy [Preserved Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Preserved Jawbone + Sinistral Necromancy + Abyssal Echoes [Preserved Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Jawbone [Ancient Jawbone]
   good 0 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2211,6 +2815,14 @@ Ancient Jawbone [Ancient Jawbone]
   outcome 0.1452784504 (90–104)% increased Mana Regeneration Rate
   outcome 0.1210653753 (44–49)% increased Cast Speed
   loops: none computable
+Ancient Jawbone + Sinistral Necromancy [Ancient Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Ancient Jawbone + Sinistral Necromancy + Abyssal Echoes [Ancient Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.04470272687 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2244,6 +2856,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
+Exalted Orb + Sinistral Exaltation [Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2252,6 +2880,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
+Greater Exalted Orb + Sinistral Exaltation [Greater Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2260,6 +2904,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
+Perfect Exalted Orb + Sinistral Exaltation [Perfect Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2302,18 +2962,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.09197562587 Gain (36–45) Mana per enemy killed
   outcome 0.08431099038 (44–49)% increased Cast Speed
   outcome 0.07664635489 35% reduced Attribute Requirements
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1473296501 +(31–33) to Intelligence
+  outcome 0.1104972376 35% reduced Attribute Requirements
+  outcome 0.1104972376 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1104972376 Gain (36–45) Mana per enemy killed
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.06319404143 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.03159702072 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.09479106215 35% reduced Attribute Requirements
+  outcome 0.09479106215 (90–104)% increased Mana Regeneration Rate
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1126099955 35% reduced Attribute Requirements
+  outcome 0.1126099955 (90–104)% increased Mana Regeneration Rate
+  outcome 0.1126099955 Gain (36–45) Mana per enemy killed
+  outcome 0.09384166288 (44–49)% increased Cast Speed
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1886792453 +(31–33) to Intelligence
+  outcome 0.141509434 Gain (36–45) Mana per enemy killed
+  outcome 0.1257861635 35% reduced Attribute Requirements
+  outcome 0.1257861635 (90–104)% increased Mana Regeneration Rate
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.05790268213 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Fire Damage
+  outcome 0.02895134107 Gain (49–54)% of Damage as Extra Cold Damage
+  outcome 0.1302810348 Gain (36–45) Mana per enemy killed
+  outcome 0.1158053643 35% reduced Attribute Requirements
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1450121427 Gain (36–45) Mana per enemy killed
+  outcome 0.1288996824 35% reduced Attribute Requirements
+  outcome 0.1288996824 (90–104)% increased Mana Regeneration Rate
+  outcome 0.09667476182 (44–49)% increased Cast Speed
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2329,6 +3026,14 @@ Preserved Jawbone [Preserved Jawbone]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loops: none computable
+Preserved Jawbone + Sinistral Necromancy [Preserved Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Preserved Jawbone + Sinistral Necromancy + Abyssal Echoes [Preserved Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Jawbone [Ancient Jawbone]
   good 0 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2337,6 +3042,14 @@ Ancient Jawbone [Ancient Jawbone]
   outcome 0.1452784504 (90–104)% increased Mana Regeneration Rate
   outcome 0.1210653753 (44–49)% increased Cast Speed
   loops: none computable
+Ancient Jawbone + Sinistral Necromancy [Ancient Jawbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Ancient Jawbone + Sinistral Necromancy + Abyssal Echoes [Ancient Jawbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.04470272687 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2370,6 +3083,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.3225806452 +(312–351) to Armour
   outcome 0.2258064516 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [14.5 Exalted Orb, 13.5 Orb of Annulment] risk 0
+Exalted Orb + Dextral Exaltation [Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1463414634 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2378,6 +3107,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.3048780488 +(312–351) to Armour
   outcome 0.243902439 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.66666667 Greater Exalted Orb, 11.66666667 Orb of Annulment] risk 0
+Greater Exalted Orb + Dextral Exaltation [Greater Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0.1509433962 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2386,6 +3131,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.2830188679 +(150–174) to maximum Life
   outcome 0.1886792453 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.25 Perfect Exalted Orb, 11.25 Orb of Annulment] risk 0
+Perfect Exalted Orb + Dextral Exaltation [Perfect Exalted Orb, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного суффикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0.09428536998 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2428,18 +3189,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1288984012 +(150–174) to maximum Life
   outcome 0.1288984012 +(312–351) to Armour
   outcome 0.09022888082 +(36–40)% to Fire Resistance
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.06068268015 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.06068268015 (28–33)% increased Charm Effect Duration
+  outcome 0.1264222503 +(150–174) to maximum Life
+  outcome 0.1264222503 +(312–351) to Armour
+  outcome 0.1011378003 +(31–33) to Strength
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1720310766 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.115427303 (28–33)% increased Charm Effect Duration
+  outcome 0.05660377358 (35–40)% increased Flask Life Recovery rate
+  outcome 0.2404735479 +(150–174) to maximum Life
+  outcome 0.2404735479 +(312–351) to Armour
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0.06068268015 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.06068268015 (28–33)% increased Charm Effect Duration
+  outcome 0.1264222503 +(150–174) to maximum Life
+  outcome 0.1264222503 +(312–351) to Armour
+  outcome 0.1011378003 +(36–40)% to Fire Resistance
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0.06177606178 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.06177606178 (28–33)% increased Charm Effect Duration
+  outcome 0.1544401544 +(312–351) to Armour
+  outcome 0.1158301158 +(31–33) to Strength
+  outcome 0.1158301158 +(36–40)% to Cold Resistance
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1794340925 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.121463078 (28–33)% increased Charm Effect Duration
+  outcome 0.05797101449 (35–40)% increased Flask Life Recovery rate
+  outcome 0.303657695 +(312–351) to Armour
+  outcome 0.2277432712 +(150–174) to maximum Life
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0.06309139887 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.06309139887 (28–33)% increased Charm Effect Duration
+  outcome 0.1577284972 +(312–351) to Armour
+  outcome 0.1182963729 +(36–40)% to Cold Resistance
+  outcome 0.1182963729 +(150–174) to maximum Life
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2456,6 +3254,10 @@ Preserved Collarbone [Preserved Collarbone]
   outcome 0.1253575178 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [2.842433599 Preserved Collarbone, 3.63173458 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.936190347 Preserved Collarbone, 0.9361903474 Orb of Annulment, 0.9361903474 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy [Preserved Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Preserved Collarbone + Abyssal Echoes [Preserved Collarbone, Omen of Abyssal Echoes]
   good 0.7662066162 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -2474,6 +3276,10 @@ Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [Preserved Collarbo
   outcome 0.0606130995 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [1.290408151 Preserved Collarbone, 1.290408151 Omen of Sinistral Necromancy, 1.290408151 Omen of Abyssal Echoes, 0.9382823145 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.305130991 Preserved Collarbone, 1.305130991 Omen of Sinistral Necromancy, 1.305130991 Omen of Abyssal Echoes, 0.3051309905 Orb of Annulment, 0.3051309905 Omen of Light] risk 0
+Preserved Collarbone + Dextral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone [Ancient Collarbone]
   good 0.6138207399 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2483,6 +3289,10 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.09654481501 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [2.200709064 Ancient Collarbone, 2.558793579 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.62914013 Ancient Collarbone, 0.6291401299 Orb of Annulment, 0.6291401299 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy [Ancient Collarbone, Omen of Dextral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone + Abyssal Echoes [Ancient Collarbone, Omen of Abyssal Echoes]
   good 0.8508655791 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord - essence -/- echo True
@@ -2501,6 +3311,10 @@ Ancient Collarbone + Sinistral Necromancy + Abyssal Echoes [Ancient Collarbone, 
   outcome 0.03728360523 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [1.169635042 Ancient Collarbone, 1.169635042 Omen of Sinistral Necromancy, 1.169635042 Omen of Abyssal Echoes, 0.566833195 Orb of Annulment] risk 0
   loop Orb of Annulment + Omen of Light: [1.175273774 Ancient Collarbone, 1.175273774 Omen of Sinistral Necromancy, 1.175273774 Omen of Abyssal Echoes, 0.1752737736 Orb of Annulment, 0.1752737736 Omen of Light] risk 0
+Ancient Collarbone + Dextral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.07797961896 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2583,18 +3397,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.1152237208 +(31–33) to Intelligence
   outcome 0.1008207557 +(36–40)% to Lightning Resistance
   outcome 0.1008207557 (13.1–18) Life Regeneration per second
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.1292775665 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.07224334601 Adds (21–24) to (32–37) Cold damage to Attacks
+  outcome 0.05703422053 (27–30)% increased Cold Damage
+  outcome 0.1520912548 +(203–233) to Evasion Rating
+  outcome 0.144486692 Adds (12–19) to (22–32) Physical Damage to Attacks
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1325949633 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.07409718537 Adds (21–24) to (32–37) Cold damage to Attacks
+  outcome 0.05849777792 (27–30)% increased Cold Damage
+  outcome 0.1481943707 Adds (12–19) to (22–32) Physical Damage to Attacks
+  outcome 0.1169955558 +(100–119) to maximum Life
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1315789474 +(31–33) to Dexterity
+  outcome 0.1315789474 +(31–33) to Intelligence
+  outcome 0.1315789474 +(36–40)% to Lightning Resistance
+  outcome 0.09868421053 (60–69)% increased Mana Regeneration Rate
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0.1481481481 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.08641975309 Adds (21–24) to (32–37) Cold damage to Attacks
+  outcome 0.06172839506 (27–30)% increased Cold Damage
+  outcome 0.1851851852 +(203–233) to Evasion Rating
+  outcome 0.1728395062 Adds (12–19) to (22–32) Physical Damage to Attacks
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.1539448206 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.08980114536 Adds (21–24) to (32–37) Cold damage to Attacks
+  outcome 0.06414367525 (27–30)% increased Cold Damage
+  outcome 0.1796022907 Adds (12–19) to (22–32) Physical Damage to Attacks
+  outcome 0.09157509158 +(165–179) to maximum Mana
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.1817858447 +(31–33) to Dexterity
+  outcome 0.1817858447 +(31–33) to Intelligence
+  outcome 0.1211905631 +(36–40)% to Lightning Resistance
+  outcome 0.1211905631 (60–69)% increased Mana Regeneration Rate
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
-Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
-  good 1 (убрать лишнее) risk 0 repeatable False approximate False
-  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
