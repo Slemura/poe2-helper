@@ -52,10 +52,13 @@ internal sealed class StepContext
     public List<AffixMod> Candidates(SlotState s, int minLevel, AffixKind? only) =>
         ModCandidates.Normal(Pool, Ilvl, s.Families, s.Free, minLevel, only);
 
-    public AddDistribution? AddOne(SlotState s, int minLevel, AffixKind? only, Func<AffixMod, bool>? hit = null)
+    // allow: a further limit on the mods (Homogenising omens).
+    public AddDistribution? AddOne(SlotState s, int minLevel, AffixKind? only, Func<AffixMod, bool>? hit = null, Func<AffixMod, bool>? allow = null)
     {
         hit ??= Hit;
         var c = Candidates(s, minLevel, only);
+        if (allow != null)
+            c = c.Where(allow).ToList();
         double total = c.Sum(m => m.Weight!.Value);
         if (total <= 0)
             return null;
@@ -63,9 +66,16 @@ internal sealed class StepContext
         return new AddDistribution(dist.Where(d => hit(d.m)).Sum(d => d.Item2), dist);
     }
 
+    // A target ladder shows the chance of its target tiers only (with the best tier's text): the whole ladder's share
+    // under the T1 text read as the T1 chance. Other ladders show the share of the whole ladder.
     public List<(string, double)> Top(List<(AffixMod Mod, double P)> dist) =>
         dist.GroupBy(d => d.Mod.LadderKey)
-            .Select(g => (Text: g.OrderBy(d => d.Mod.Tier).First().Mod.Text, P: g.Sum(d => d.P), IsHit: g.Any(d => Hit(d.Mod))))
+            .Select(g =>
+            {
+                var hits = g.Where(d => Hit(d.Mod)).ToList();
+                var shown = hits.Count > 0 ? hits : g.ToList();
+                return (Text: shown.MinBy(d => d.Mod.Tier).Mod.Text, P: shown.Sum(d => d.P), IsHit: hits.Count > 0);
+            })
             .OrderByDescending(x => x.IsHit).ThenByDescending(x => x.P).Take(4)
             .Select(x => (x.Text, x.P)).ToList();
 

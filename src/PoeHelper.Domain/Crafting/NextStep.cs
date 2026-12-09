@@ -10,7 +10,8 @@ public static class NextStep
     private static readonly (int Tier, int Min)[] RareOrbLevels = [(0, 0), (1, 35), (2, 50)];
     private static readonly (int Tier, int Min)[] MagicOrbLevels = [(0, 0), (1, 44), (2, 70)];
 
-    public static IReadOnlyList<StepResult> Evaluate(CraftAnalysis analysis, CraftTarget target, bool chaosOnly = false)
+    // essenceOnly: only Perfect Essences on a rare item (risky essence plans evaluate many filled copies).
+    public static IReadOnlyList<StepResult> Evaluate(CraftAnalysis analysis, CraftTarget target, bool chaosOnly = false, bool essenceOnly = false)
     {
         if (analysis.Item.Corrupted)
             return [];
@@ -20,6 +21,8 @@ public static class NextStep
         var removals = new RemovalSteps(ctx);
         if (ctx.Item.Rarity == "Rare" && chaosOnly)
             return removals.ChaosTiers(RareOrbLevels).ToList();
+        if (ctx.Item.Rarity == "Rare" && essenceOnly)
+            return WithoutUselessOmens(new EssenceSteps(ctx).ForRare().ToList());
 
         var results = ctx.Item.Rarity switch
         {
@@ -57,6 +60,8 @@ public static class NextStep
         }
         ctx.State = normal;
         results.Add(adds.Alchemy());
+        results.Add(adds.AlchemyFill(AffixKind.Prefix));
+        results.Add(adds.AlchemyFill(AffixKind.Suffix));
         return results;
     }
 
@@ -75,6 +80,11 @@ public static class NextStep
             var name = CraftCurrencies.Tiered("Regal Orb", tier);
             ctx.State = magic with { MaxPrefixes = 3, MaxSuffixes = 3 };
             results.Add(adds.Add(name, [name], min, null, rarity: "Rare"));
+            results.Add(adds.Add($"{name} + Sinistral Coronation", [name, "Omen of Sinistral Coronation"], min, AffixKind.Prefix, rarity: "Rare"));
+            results.Add(adds.Add($"{name} + Dextral Coronation", [name, "Omen of Dextral Coronation"], min, AffixKind.Suffix, rarity: "Rare"));
+            foreach (var (side, kind) in Sides)
+                results.Add(adds.Homogenising($"{name} + Homogenising Coronation{side.Label("Coronation")}",
+                    [name, "Omen of Homogenising Coronation", .. side.Omen("Coronation")], min, rarity: "Rare", only: kind));
             ctx.State = magic;
         }
         return results;
@@ -91,6 +101,9 @@ public static class NextStep
             results.Add(adds.Add($"{name} + Sinistral Exaltation", [name, "Omen of Sinistral Exaltation"], min, AffixKind.Prefix, noSlot));
             results.Add(adds.Add($"{name} + Dextral Exaltation", [name, "Omen of Dextral Exaltation"], min, AffixKind.Suffix, noSlot));
             results.Add(adds.GreaterExaltation(name, min));
+            foreach (var (side, kind) in Sides)
+                results.Add(adds.Homogenising($"{name} + Homogenising Exaltation{side.Label("Exaltation")}",
+                    [name, "Omen of Homogenising Exaltation", .. side.Omen("Exaltation")], min, noSlot, only: kind));
         }
         results.AddRange(removals.ChaosTiers(RareOrbLevels));
         results.AddRange(removals.OmenChaosAndAnnulments());
@@ -109,6 +122,20 @@ public static class NextStep
                 [], true, Spec: new StepSpec(StepAction.Divine));
 
     // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable.
+    // Homogenising alone, or with the Sinistral / Dextral omen of the same orb.
+    private sealed record Side(string? Name)
+    {
+        public string Label(string of) => Name == null ? "" : $" + {Name} {of}";
+        public string[] Omen(string of) => Name == null ? [] : [$"Omen of {Name} {of}"];
+    }
+
+    private static readonly (Side Side, AffixKind? Kind)[] Sides =
+    [
+        (new Side(null), null),
+        (new Side("Sinistral"), AffixKind.Prefix),
+        (new Side("Dextral"), AffixKind.Suffix),
+    ];
+
     private static List<StepResult> WithoutUselessOmens(List<StepResult> results)
     {
         var byLabel = results.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.First());
@@ -119,8 +146,12 @@ public static class NextStep
                 return true;
             if (r.Unavailable != null)
                 return false;
+            // Homogenising draws from other mods than the plain orb: the same odds are a coincidence.
+            if (r.Spec?.SameType == true)
+                return true;
+            // An omen that changes how many mods go (Greater Annulment) is not the same action even at the same odds.
             return !(byLabel.TryGetValue(r.Label.Literal![..plus], out var plain) && plain.Unavailable == null
-                     && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9);
+                     && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9 && plain.Spec?.Count == r.Spec?.Count);
         }).ToList();
     }
 }

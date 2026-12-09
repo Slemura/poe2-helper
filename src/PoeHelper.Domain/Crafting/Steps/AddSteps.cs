@@ -29,6 +29,40 @@ internal sealed class AddSteps(StepContext ctx, MissLoops loops, ExaltOutcomes e
             Loops: missTakesSlot ? MissLoopsFor(currencies, minLevel, only, 1) : null);
     }
 
+    // Homogenising Exaltation / Coronation: the added mod shares a tag with a mod already on the item.
+    // only: with Sinistral/Dextral Exaltation or Coronation the mod also goes to that side.
+    public StepResult Homogenising(Phrase label, string[] currencies, int minLevel, Phrase? unavailable = null, string? rarity = null,
+        AffixKind? only = null)
+    {
+        if (unavailable != null)
+            return new StepResult(label, currencies, 0, 0, StepGoal.Target, unavailable, [], false);
+        var tags = CraftSim.SameTypeTags(ctx.Analysis);
+        if (only != null && !ctx.State.Free(only.Value))
+            return new StepResult(label, currencies, 0, 0, StepGoal.Target,
+                Phrase.Of(only == AffixKind.Prefix ? PhraseKey.NoFreePrefix : PhraseKey.NoFreeSuffix), [], false);
+        if (ctx.AddOne(ctx.State, minLevel, only, allow: m => m.Tags.Any(tags.Contains)) is not { } r)
+            return new StepResult(label, currencies, 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NoSameTypeMods), [], false);
+        return new StepResult(label, currencies, r.Hit, 0, StepGoal.Target, null, ctx.Top(r.Dist), false,
+            Spec: new StepSpec(StepAction.Add, minLevel, only, Rarity: rarity, SameType: true));
+    }
+
+    // Sinistral / Dextral Alchemy: the most mods of that kind. Odds by simulation (the order of kinds is fixed).
+    public StepResult AlchemyFill(AffixKind kind)
+    {
+        var omen = kind == AffixKind.Prefix ? "Omen of Sinistral Alchemy" : "Omen of Dextral Alchemy";
+        var label = $"Orb of Alchemy + {(kind == AffixKind.Prefix ? "Sinistral" : "Dextral")} Alchemy";
+        string[] currencies = ["Orb of Alchemy", omen];
+        var spec = new StepSpec(StepAction.Add, Count: 4, Rarity: "Rare", Fill: kind);
+        const int runs = 300;
+        var rng = new Random(17);
+        var reached = NextStep.Reached(ctx.Analysis, ctx.Target);
+        var hits = 0;
+        for (var i = 0; i < runs; i++)
+            if (NextStep.Reached(CraftAnalysis.Create(CraftSim.Apply(ctx.Analysis, spec, rng).Item, ctx.Pool), ctx.Target) > reached)
+                hits++;
+        return new StepResult(label, currencies, hits / (double)runs, 0, StepGoal.Target, null, [], false, Approximate: true, Spec: spec);
+    }
+
     public StepResult GreaterExaltation(string orb, int min)
     {
         var state = ctx.State;
@@ -52,7 +86,10 @@ internal sealed class AddSteps(StepContext ctx, MissLoops loops, ExaltOutcomes e
         var empty = new SlotState([], rarePrefixes, rareSuffixes);
         if (ctx.Candidates(empty, 0, null).Count == 0)
             return new StepResult("Orb of Alchemy", ["Orb of Alchemy"], 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NoSuitableMods), [], false);
-        var good = 1 - exalts.Miss(empty, 4, []);
+        // 1 - miss: a target Alchemy cannot roll (essence, desecrated) leaves a float residue instead of 0.
+        var good = Math.Max(0, 1 - exalts.Miss(empty, 4, []));
+        if (good < 1e-9)
+            good = 0;
         return new StepResult("Orb of Alchemy", ["Orb of Alchemy"], good, 0, StepGoal.Target, null, [], false,
             Spec: new StepSpec(StepAction.Add, Count: 4, Rarity: "Rare"));
     }

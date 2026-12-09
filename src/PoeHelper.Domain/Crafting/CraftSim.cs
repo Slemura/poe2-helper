@@ -26,7 +26,10 @@ public static partial class CraftSim
 
         bool Free(AffixKind kind) => mods.Count(m => m.Mod.Kind == kind) < (kind == AffixKind.Prefix ? maxPrefixes : maxSuffixes);
         HashSet<string> Taken() => mods.Where(m => m.Match != null).SelectMany(m => m.Match!.Families).ToHashSet();
-        List<AffixMod> Candidates(int min, AffixKind? only) => ModCandidates.Normal(pool, ilvl, Taken(), Free, min, only);
+        // Homogenising omens: only mods sharing a tag with a mod already on the item.
+        var sameTags = spec.SameType ? SameTypeTags(analysis) : null;
+        List<AffixMod> Candidates(int min, AffixKind? only) => ModCandidates.Normal(pool, ilvl, Taken(), Free, min, only)
+            .Where(m => sameTags == null || m.Tags.Any(sameTags.Contains)).ToList();
 
         bool AddOne(int min, AffixKind? only)
         {
@@ -47,8 +50,12 @@ public static partial class CraftSim
         {
             case StepAction.Add:
                 for (var i = 0; i < spec.Count; i++)
-                    if (!AddOne(spec.MinLevel, spec.Only))
+                {
+                    // Sinistral/Dextral Alchemy: that kind up to its maximum, the rest of the other kind.
+                    var only = spec.Fill is { } fill ? (Free(fill) ? fill : fill == AffixKind.Prefix ? AffixKind.Suffix : AffixKind.Prefix) : spec.Only;
+                    if (!AddOne(spec.MinLevel, only))
                         break;
+                }
                 break;
 
             case StepAction.Chaos:
@@ -58,6 +65,10 @@ public static partial class CraftSim
                     return new SimResult(item, Phrase.Of(PhraseKey.SimNothingToRemove));
                 var removed = removable[rng.Next(removable.Count)];
                 mods.Remove(removed);
+                // Greater Annulment removes a second mod.
+                for (var extra = 1; spec.Action == StepAction.Annul && extra < spec.Count; extra++)
+                    if (Removable(mods, spec.Remove) is { Count: > 0 } more)
+                        mods.Remove(more[rng.Next(more.Count)]);
                 if (spec.Action == StepAction.Chaos && Candidates(spec.MinLevel, null).Count == 0)
                     return new SimResult(item, spec.MinLevel > 0 ? Phrase.Of(PhraseKey.NoModsOfLevel, spec.MinLevel, ilvl) : Phrase.Of(PhraseKey.NoSuitableModsSim));
                 notes.Add(Phrase.Of(PhraseKey.SimRemoved, Describe(removed.Mod)));
@@ -189,6 +200,17 @@ public static partial class CraftSim
     private static int Decimals(string number) => number.IndexOf('.') is var dot and >= 0 ? number.Length - dot - 1 : 0;
 
     // Fractured mods are never removed, as in NextStep.
+    public static HashSet<string> SameTypeTags(CraftAnalysis analysis) =>
+        analysis.Mods.Where(m => m.Match != null).SelectMany(m => m.Match!.Tags).ToHashSet();
+
+    // Indexes of the item's mods (in analysis order) that a removal with this rule can take: Whittling, Erasure, omens of Annulment.
+    public static IReadOnlyList<int> RemovalCandidates(CraftAnalysis analysis, RemoveRule rule)
+    {
+        var mods = analysis.Mods.Select(i => (i.Mod, i.Match)).ToList();
+        var picked = Removable(mods, rule);
+        return mods.Select((m, i) => (m, i)).Where(x => picked.Contains(x.m)).Select(x => x.i).ToList();
+    }
+
     private static List<(CraftMod Mod, AffixMod? Match)> Removable(List<(CraftMod Mod, AffixMod? Match)> mods, RemoveRule rule)
     {
         var removable = mods.Where(m => m.Mod.Origin != ModOrigin.Fractured).ToList();

@@ -47,7 +47,7 @@ public static class ItemModRowFactory
         return (detail, tooltip);
     }
 
-    public static CraftModRow ModRow(ModInfo info, IReadOnlySet<string> targets, IReadOnlySet<string> normalOnly, int topTiers,
+    public static CraftModRow ModRow(ModInfo info, IReadOnlySet<string> targets, IReadOnlySet<string> normalOnly,
         IReadOnlyDictionary<string, int> tierPick, IReadOnlyDictionary<string, double> minValues)
     {
         var mod = info.Mod;
@@ -108,10 +108,10 @@ public static class ItemModRowFactory
         {
             var pick = tierPick.GetValueOrDefault(ladder);
             var reached = info.TierCount == null ||
-                          (pick > 0 ? info.Match!.Tier <= pick : topTiers == 0 || info.Match!.Tier - (info.BestTierAtIlvl ?? info.Match.Tier) < topTiers);
+                          (pick == 0 || info.Match!.Tier <= pick);
             targetBrush = reached ? CraftColors.BestText : CraftColors.NearText;
             targetTip = reached ? Strings.Item_TargetMet
-                : pick > 0 ? UiText.Format(Strings.Item_TargetBelowPick, pick) : UiText.Format(Strings.Item_TargetBelowTop, topTiers);
+                : UiText.Format(Strings.Item_TargetBelowPick, pick);
             // Tier passes but the value is below the threshold: Divine Orb.
             if (reached && minValues.TryGetValue(ladder, out var min) && DivineOdds.FirstRoll(mod.Lines) is { } value)
             {

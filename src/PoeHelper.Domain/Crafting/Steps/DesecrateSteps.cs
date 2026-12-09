@@ -37,12 +37,21 @@ internal sealed class DesecrateSteps
             yield return Desecrate(name, [name], min, null, tooHigh);
             yield return Desecrate($"{name} + Sinistral Necromancy", [name, "Omen of Sinistral Necromancy"], min, AffixKind.Prefix, tooHigh);
             yield return Desecrate($"{name} + Dextral Necromancy", [name, "Omen of Dextral Necromancy"], min, AffixKind.Suffix, tooHigh);
-            yield return Desecrate($"{name} + Abyssal Echoes", [name, "Omen of Abyssal Echoes"], min, null, tooHigh, echo: true);
+            // Abyssal Echoes stacks with the other bone omens: the reveal options can be rerolled once.
+            const string echoes = "Omen of Abyssal Echoes";
+            yield return Desecrate($"{name} + Abyssal Echoes", [name, echoes], min, null, tooHigh, echo: true);
+            yield return Desecrate($"{name} + Sinistral Necromancy + Abyssal Echoes", [name, "Omen of Sinistral Necromancy", echoes], min,
+                AffixKind.Prefix, tooHigh, echo: true);
+            yield return Desecrate($"{name} + Dextral Necromancy + Abyssal Echoes", [name, "Omen of Dextral Necromancy", echoes], min,
+                AffixKind.Suffix, tooHigh, echo: true);
             if (bone == "Rib")
                 continue;
             foreach (var lord in _lordTargets.Select(AffixSources.Lord).OfType<string>().Distinct())
                 if (CraftCurrencies.LordOmen(lord) is { } omen)
+                {
                     yield return Lord($"{name} + {omen}", [name, omen], min, lord, tooHigh);
+                    yield return Lord($"{name} + {omen} + Abyssal Echoes", [name, omen, echoes], min, lord, tooHigh, echo: true);
+                }
         }
     }
 
@@ -60,7 +69,10 @@ internal sealed class DesecrateSteps
         var good = _lordWarning != null ? 0 : _bones.Hit(state, min, only, echo);
         var warning = _lordWarning ?? (add.Dist.Any(d => _ctx.Hit(d.Mod) && !_ctx.DesecrateHit(d.Mod))
             ? Phrase.Of(PhraseKey.NormalOnlyTargetWarning) : null);
-        return new StepResult(label, currencies, good, 0, StepGoal.Target, null, _ctx.Top(add.Dist), false, true,
+        // What the reveal ends with (3 options, a target taken when offered; Abyssal Echoes rerolls them once),
+        // not what a plain mod roll would give.
+        var revealed = _bones.Mods(state, min, only, echo)?.SelectMany(o => o.Item2.Select(m => (m, o.Item1))).ToList();
+        return new StepResult(label, currencies, good, 0, StepGoal.Target, null, _ctx.Top(revealed ?? add.Dist), false, true,
             new StepSpec(StepAction.Desecrate, min, only, Echo: echo), warning,
             Loops: good <= 0 ? [] : StepContext.Loops(PlainAnnulLoop(currencies, min, only, echo), MissLoops.Light(currencies, good)));
     }
@@ -71,7 +83,7 @@ internal sealed class DesecrateSteps
             ? null
             : _loops.Annul(currencies, s => _bones.Mods(s, min, only, echo), _loops.AnnulRisk(1), desecrated: true);
 
-    private StepResult Lord(Phrase label, string[] currencies, int min, string lord, Phrase? unavailable)
+    private StepResult Lord(Phrase label, string[] currencies, int min, string lord, Phrase? unavailable, bool echo = false)
     {
         var state = _ctx.State;
         unavailable ??= _hasDesecrated ? Phrase.Of(PhraseKey.SecondDesecration)
@@ -87,10 +99,12 @@ internal sealed class DesecrateSteps
         double miss = 1;
         for (var i = 0; i < Math.Min(3, ladders.Count); i++)
             miss *= (double)(ladders.Count - hits - i) / (ladders.Count - i);
-        var good = hits == 0 ? 0 : 1 - Math.Max(0, miss);
+        // Abyssal Echoes: a second independent set of options when the first misses.
+        miss = Math.Max(0, miss);
+        var good = hits == 0 ? 0 : 1 - (echo ? miss * miss : miss);
         var each = 1.0 / ladders.Count;
         var outcomes = ladders.OrderByDescending(_ctx.Hit).Take(4).Select(m => (m.Text, Math.Min(1, 3 * each))).ToList();
         return new StepResult(label, currencies, good, 0, StepGoal.Target, null, outcomes, false, true,
-            Loops: StepContext.Loops(MissLoops.Light(currencies, good)), Spec: new StepSpec(StepAction.Desecrate, min, Lord: lord));
+            Loops: StepContext.Loops(MissLoops.Light(currencies, good)), Spec: new StepSpec(StepAction.Desecrate, min, Lord: lord, Echo: echo));
     }
 }

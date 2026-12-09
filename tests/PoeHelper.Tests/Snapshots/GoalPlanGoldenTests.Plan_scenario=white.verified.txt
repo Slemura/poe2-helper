@@ -1,40 +1,40 @@
 ﻿item Normal ilvl 82: ; max targets 3
 ## fracture auto
-start 0 goal 3 total 7226.188413 stopped - samples 12 failed 0
-spent 52.9029756 .. 70922.56401 (12)
-1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 11.90552908
+start 0 goal 3 total 3406.13687 stopped - samples 12 failed 0
+spent 69.2730216 .. 13408.04164 (12)
+1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 5.9368999
    expected [70.35416667 Orb of Transmutation]
    after Magic ilvl 82: Normal T1 +47(47-50) to Spirit
 2. +#% to Fire Resistance: Greater Essence of Insulation [Fresh] fill 0 risk 0 choice 12.00072 => reached 2 cost 12.00072
    expected [1 Greater Essence of Insulation]
    after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance
-3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy [LightLoop] fill 0 risk 0 choice 7202.282164 => reached 3 cost 7202.282164
-   expected [2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
+3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2801.311161 => reached 3 cost 3388.19925
+   expected [1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]
    after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance | Desecrated T2 +106(100-119) to maximum Life
-totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
+totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]
 ## fracture False
-start 0 goal 3 total 7226.188413 stopped - samples 12 failed 0
-spent 52.9029756 .. 70922.56401 (12)
-1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 11.90552908
+start 0 goal 3 total 3406.13687 stopped - samples 12 failed 0
+spent 69.2730216 .. 13408.04164 (12)
+1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 5.9368999
    expected [70.35416667 Orb of Transmutation]
    after Magic ilvl 82: Normal T1 +47(47-50) to Spirit
 2. +#% to Fire Resistance: Greater Essence of Insulation [Fresh] fill 0 risk 0 choice 12.00072 => reached 2 cost 12.00072
    expected [1 Greater Essence of Insulation]
    after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance
-3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy [LightLoop] fill 0 risk 0 choice 7202.282164 => reached 3 cost 7202.282164
-   expected [2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
+3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2801.311161 => reached 3 cost 3388.19925
+   expected [1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]
    after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance | Desecrated T2 +106(100-119) to maximum Life
-totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
+totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]
 ## fracture True
-start 0 goal 3 total 7226.188413 stopped - samples 12 failed 0
-spent 52.9029756 .. 70922.56401 (12)
-1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 11.90552908
+start 0 goal 3 total 3406.13687 stopped - samples 12 failed 0
+spent 69.2730216 .. 13408.04164 (12)
+1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 11.90552908 => reached 1 cost 5.9368999
    expected [70.35416667 Orb of Transmutation]
    after Magic ilvl 82: Normal T1 +47(47-50) to Spirit
 2. +#% to Fire Resistance: Greater Essence of Insulation [Fresh] fill 0 risk 0 choice 12.00072 => reached 2 cost 12.00072
    expected [1 Greater Essence of Insulation]
    after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance
-3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy [LightLoop] fill 0 risk 0 choice 7202.282164 => reached 3 cost 7202.282164
-   expected [2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
-   after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance | Desecrated T4 +77(70-84) to maximum Life
-totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 2.617966899 Preserved Collarbone, 2.617966899 Omen of Sinistral Necromancy, 1.617966899 Orb of Annulment, 1.617966899 Omen of Light]
+3. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2801.311161 => reached 3 cost 3388.19925
+   expected [1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]
+   after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Essence T3 +31(31-35)% to Fire Resistance | Desecrated T1 +136(120-149) to maximum Life
+totals [70.35416667 Orb of Transmutation, 1 Greater Essence of Insulation, 1.618002313 Preserved Collarbone, 1.618002313 Omen of Sinistral Necromancy, 1.618002313 Omen of Abyssal Echoes, 0.6180023132 Orb of Annulment, 0.6180023132 Omen of Light]

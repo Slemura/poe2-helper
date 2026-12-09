@@ -13,7 +13,25 @@ public class GoalPlanGoldenTests
 
     private static CraftTarget SpellAndSpirit => AmuletLab.Target("to Level of all Spell Skills", "to Spirit");
 
-    public static TheoryData<string> Scenarios => new() { "white", "rare", "white-spell-spirit", "lone-spirit", "white-life-value" };
+    // The player's amulet craft: Spirit fixed by Fracturing first, then Spell Skills, Armour, Perfect Essence of Enhancement
+    // and Kurgal's Quality (a lord mod, so no other target may take the desecration slot).
+    internal static CraftTarget FractureSpiritFive
+    {
+        get
+        {
+            var pool = AmuletLab.Pool;
+            var spirit = AmuletLab.Ladders("to Spirit");
+            var armour = pool.Normal.Where(m => m.Text.EndsWith("% increased Armour", StringComparison.Ordinal)).Select(m => m.LadderKey).ToHashSet();
+            var spell = AmuletLab.Ladders("Level of all Spell Skills");
+            var essence = pool.Essence.First(m => m.Name == "Perfect Essence of Enhancement").LadderKey;
+            var quality = pool.Desecrated.Where(m => m.Text.Contains("Quality of all Skills", StringComparison.Ordinal)).Select(m => m.LadderKey);
+            var t1 = spirit.Concat(armour).Concat(spell).ToDictionary(k => k, _ => 1);
+            return new CraftTarget(spirit.Concat(armour).Concat(spell).Append(essence).Concat(quality).ToHashSet(), MaxTier: t1,
+                Fracture: spirit.Single());
+        }
+    }
+
+    public static TheoryData<string> Scenarios => new() { "white", "rare", "white-spell-spirit", "lone-spirit", "white-life-value", "white-fracture-spirit-five" };
 
     [Theory]
     [MemberData(nameof(Scenarios))]
@@ -26,6 +44,7 @@ public class GoalPlanGoldenTests
             "white-spell-spirit" => (Lab.White, SpellAndSpirit),
             "lone-spirit" => (LoneSpirit, SpellAndSpirit),
             "white-life-value" => (Lab.White, NextStepGoldenTests.TargetFor("life-min-value")),
+            "white-fracture-spirit-five" => (Lab.White, FractureSpiritFive),
             _ => throw new ArgumentOutOfRangeException(nameof(scenario)),
         };
         var analysis = AmuletLab.Analyze(item);

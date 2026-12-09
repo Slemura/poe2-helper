@@ -73,11 +73,11 @@
 
             <Grid Grid.Column="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="12"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition x:Name="CraftTablesRow" Height="*" MinHeight="120"/>
+                <RowDefinition x:Name="CraftRowsGap" Height="12"/>
+                <RowDefinition x:Name="CraftStepsRow" Height="*" MinHeight="160"/>
             </Grid.RowDefinitions>
-            <materialDesign:Card UniformCornerRadius="12" Padding="8">
+            <materialDesign:Card x:Name="CraftTablesCard" UniformCornerRadius="12" Padding="8">
                 <Grid x:Name="CraftTables" SizeChanged="OnTablesSizeChanged">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -95,6 +95,29 @@
                                       Accent="{StaticResource SuffixBrush}" Fill="{StaticResource SuffixFill}"/>
                 </Grid>
             </materialDesign:Card>
+
+            <GridSplitter x:Name="CraftRowsSplitter" Grid.Row="1" Height="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" Focusable="False"
+                          MouseDoubleClick="OnRowsSplitterReset" ToolTip="{x:Static res:Strings.Craft_RowsSplitterTip}">
+                <GridSplitter.Template>
+                    <ControlTemplate TargetType="GridSplitter">
+                        <Border Background="Transparent">
+                            <Border x:Name="Grip" Height="3" Width="48" CornerRadius="1.5" HorizontalAlignment="Center"
+                                    Background="{DynamicResource MaterialDesign.Brush.Foreground}" Opacity="0.15"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Grip" Property="Opacity" Value="0.5"/>
+                                <Setter TargetName="Grip" Property="Width" Value="96"/>
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="Grip" Property="Opacity" Value="0.7"/>
+                                <Setter TargetName="Grip" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </GridSplitter.Template>
+            </GridSplitter>
 
             <views:CraftStepsPanel Grid.Row="2"/>
             </Grid>

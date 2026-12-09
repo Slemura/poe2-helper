@@ -18,6 +18,7 @@ public partial class CraftView
         {
             table.TargetChanged += (ladder, on) => Model?.Catalog.SetTarget(ladder, on);
             table.NormalOnlyChanged += (ladder, on) => Model?.Catalog.SetNormalOnly(ladder, on);
+            table.FractureChanged += (ladder, on) => Model?.Catalog.SetFracture(ladder, on);
             table.TierChanged += (ladder, tier) => Model?.Catalog.SetTier(ladder, tier);
             table.MinValueChanged += (ladder, text) => Model?.Catalog.SetMinValue(ladder, text);
         }
@@ -43,6 +44,26 @@ public partial class CraftView
     {
         if (e.PropertyName == nameof(CraftState.KindIndex))
             LayoutTables();
+        if (e.PropertyName == nameof(CraftState.TablesHidden))
+            ShowTables();
+    }
+
+    // The prefix and suffix tables can be hidden for a while: the next-step panel takes the whole column.
+    private void ShowTables()
+    {
+        var hidden = Model?.State.TablesHidden == true;
+        var visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+        (CraftTablesCard.Visibility, CraftRowsSplitter.Visibility) = (visibility, visibility);
+        CraftTablesRow.MinHeight = hidden ? 0 : 120;
+        CraftTablesRow.Height = hidden ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        CraftRowsGap.Height = new GridLength(hidden ? 0 : 12);
+        CraftStepsRow.Height = new GridLength(1, GridUnitType.Star);
+    }
+
+    private void OnRowsSplitterReset(object sender, MouseButtonEventArgs e)
+    {
+        CraftTablesRow.Height = new GridLength(1, GridUnitType.Star);
+        CraftStepsRow.Height = new GridLength(1, GridUnitType.Star);
     }
 
     private AffixTable TableFor(AffixKind kind) => kind == AffixKind.Prefix ? CraftPrefixTable : CraftSuffixTable;

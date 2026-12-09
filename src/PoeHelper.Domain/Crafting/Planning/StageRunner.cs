@@ -2,9 +2,12 @@ namespace PoeHelper.Domain.Crafting;
 
 // One sandbox run of a stage: the action is repeated (cleaning up misses like the model does) until the item has
 // more targets than at the start. Null when it does not get there within MaxSteps actions.
-public sealed class StageRunner
+public sealed partial class StageRunner
 {
     private const int MaxSteps = 50_000;
+    // A stage that strips collected targets again and again (Chaos with half of the mods being targets) does not get
+    // there; every recovery is a search of its own, so past this many the run counts as failed.
+    private const int MaxRecoveries = 25;
 
     private readonly CraftAnalysis _start;
     private readonly PlanChoice _choice;
@@ -19,6 +22,7 @@ public sealed class StageRunner
     private CraftItem _item;
     private int _startReached;
     private int _reached;
+    private int _recoveries;
     private string[] _currencies;
 
     private StageRunner(CraftAnalysis start, PlanChoice choice, CraftTarget target, Random rng,
@@ -49,7 +53,7 @@ public sealed class StageRunner
     private StageRun? Execute()
     {
         if (_choice.Policy == StagePolicy.Divine)
-            return RunDivine();
+            return DivineRun.Run(_start, _target, _rng, MaxSteps);
         if (_choice.Policy == StagePolicy.Fracture)
             return FracturePlan.Run(_start, _target, 1, _rng, _ct) is { } f ? new StageRun(f.Item, f.Used) : null;
 
@@ -61,6 +65,8 @@ public sealed class StageRunner
                 return Result;
             _currencies = [_choice.Expected.First(x => x.Currency.Contains("Chaos", StringComparison.Ordinal)).Currency];
         }
+        if (_choice.Policy == StagePolicy.RiskyOnce && Fill())
+            return Result;
         for (var n = 0; n < MaxSteps; n++)
         {
             if ((n & 255) == 0)
@@ -86,24 +92,13 @@ public sealed class StageRunner
         StagePolicy.Fresh => Fresh(),
         StagePolicy.Repeat => Repeat(),
         StagePolicy.RiskyRepeat => RiskyRepeat(),
+        StagePolicy.RiskyOnce => RiskyOnce(),
+        StagePolicy.ClearSlot => ClearSlot(),
         StagePolicy.LightLoop => LightLoop(),
         StagePolicy.AnnulLoop or StagePolicy.AnnulKindLoop => AnnulLoop(),
         StagePolicy.Strategy => Strategy(),
         _ => Flow.Check,
     };
-
-    private StageRun? RunDivine()
-    {
-        var rolled = _start.Item;
-        for (var k = 0; k < MaxSteps; k++)
-        {
-            Spend("Divine Orb");
-            rolled = Apply(rolled, new StepSpec(StepAction.Divine));
-            if (DivineOdds.Odds(A(rolled), _target) is not { Met: false })
-                return new StageRun(rolled, _used);
-        }
-        return null;
-    }
 
     private Flow Once()
     {
@@ -141,13 +136,33 @@ public sealed class StageRunner
         var lost = had.Except(NextStep.ReachedLadders(A(_item), _target)).ToHashSet();
         if (lost.Count == 0 || R(_item) >= _startReached || _price == null || _depth >= 2)
             return Flow.Check;
-        if (PlanChoices.ForStage(A(_item), _target, lost, _price, out var backTarget, risky: false) is not { } back ||
-            Run(A(_item), back, backTarget, _rng, _price, _depth + 1, _ct) is not { } returned)
+        if (!Recover(lost))
             return Flow.Failed;
+        return Fill() ? Flow.Done : Flow.Check;
+    }
+
+    // One action that may strip a collected target (Perfect Essence, an Annulment that frees a slot): bring the target back;
+    // the essence mod or the free slot stays, so that ends the stage.
+    private Flow RiskyOnce()
+    {
+        Spend(_currencies);
+        var (before, had) = (_item, NextStep.ReachedLadders(A(_item), _target));
+        _item = Attempt(_item);
+        var lost = had.Except(NextStep.ReachedLadders(A(_item), _target)).ToHashSet();
+        return ReferenceEquals(before, _item) ? Flow.Failed : lost.Count == 0 || Recover(lost) ? Flow.Done : Flow.Failed;
+    }
+
+    // The cheapest safe action for the stripped targets, run as a nested stage; false when there is none.
+    private bool Recover(IReadOnlySet<string> lost)
+    {
+        if (_price == null || _depth >= 2 || ++_recoveries > MaxRecoveries ||
+            PlanChoices.ForStage(A(_item), _target, lost, _price, out var backTarget, risky: false) is not { } back ||
+            Run(A(_item), back, backTarget, _rng, _price, _depth + 1, _ct) is not { } returned)
+            return false;
         foreach (var (currency, count) in returned.Used)
             _used[currency] = _used.GetValueOrDefault(currency) + count;
         _item = returned.Item;
-        return Fill() ? Flow.Done : Flow.Check;
+        return true;
     }
 
     private Flow LightLoop()
@@ -237,22 +252,6 @@ public sealed class StageRunner
             _item = Apply(_item, new StepSpec(StepAction.Chaos, StageRules.MinLevel(chaos)));
         }
         return Flow.Check;
-    }
-
-    // RiskyRepeat: Exalted up to FillTo mods at the start and after every recovery (it may roll a target itself).
-    private bool Fill()
-    {
-        while (_item.Mods.Count < _choice.FillTo)
-        {
-            Spend("Exalted Orb");
-            var added = Apply(_item, new StepSpec(StepAction.Add));
-            if (added.Mods.Count == _item.Mods.Count)
-                break;
-            _item = added;
-            if (R(_item) > _startReached)
-                return true;
-        }
-        return false;
     }
 
     private CraftItem Attempt(CraftItem i)

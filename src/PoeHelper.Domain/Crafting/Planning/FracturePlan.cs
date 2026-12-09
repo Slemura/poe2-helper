@@ -15,7 +15,9 @@ public static class FracturePlan
             price(Fracturing) is not { } fracturing || price("Exalted Orb") is not { } exalted)
             return null;
         var kept = NextStep.ReachedLadders(current, target);
-        var targets = current.Mods.Count(m => m.Match != null && kept.Contains(m.Match.LadderKey));
+        var targets = target.Fracture is { } fix
+            ? (kept.Contains(fix) ? 1 : 0)
+            : current.Mods.Count(m => m.Match != null && kept.Contains(m.Match.LadderKey));
         var (maxPrefixes, maxSuffixes) = CraftAnalysis.Slots(item);
         if (targets == 0 || maxPrefixes + maxSuffixes < 4)
             return null;
@@ -69,7 +71,8 @@ public static class FracturePlan
             item = CraftSim.Apply(CraftAnalysis.Create(item, pool), new StepSpec(StepAction.Fracture), rng).Item;
             var after = CraftAnalysis.Create(item, pool);
             var kept = NextStep.ReachedLadders(after, target);
-            if (after.Mods.Any(m => m.Mod.Origin == ModOrigin.Fractured && m.Match != null && kept.Contains(m.Match.LadderKey)))
+            if (after.Mods.Any(m => m.Mod.Origin == ModOrigin.Fractured && m.Match != null && kept.Contains(m.Match.LadderKey) &&
+                                    (target.Fracture == null || m.Match.LadderKey == target.Fracture)))
                 return (item, used, true);
             miss = item;
         }

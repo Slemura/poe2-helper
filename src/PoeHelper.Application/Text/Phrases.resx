@@ -366,8 +366,17 @@
   <data name="MakeRareGoal" xml:space="preserve">
     <value>сделать редким</value>
   </data>
+  <data name="ClearPrefixGoal" xml:space="preserve">
+    <value>освободить префикс</value>
+  </data>
+  <data name="ClearSuffixGoal" xml:space="preserve">
+    <value>освободить суффикс</value>
+  </data>
   <data name="NoRerunReachedGoal" xml:space="preserve">
     <value>ни один повторный прогон этого порядка не дошёл до цели</value>
+  </data>
+  <data name="FillKindThen" xml:space="preserve">
+    <value>{0} × Exalted Orb + {1}, затем {2}</value>
   </data>
   <data name="FillThen" xml:space="preserve">
     <value>Exalted Orb до {0} модов, затем {1}</value>
@@ -653,5 +662,11 @@
   </data>
   <data name="SandboxJewelBase" xml:space="preserve">
     <value>Песочница {0}</value>
+  </data>
+  <data name="NoSameTypeMods" xml:space="preserve">
+    <value>нет модов того же типа, что уже на предмете</value>
+  </data>
+  <data name="NeedTwoRemovable" xml:space="preserve">
+    <value>нужно хотя бы два снимаемых мода</value>
   </data>
 </root>

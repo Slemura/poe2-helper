@@ -81,6 +81,13 @@
                                                   ToolTip="{x:Static res:Strings.Affix_NormalOnlyTip}">
                                             <TextBlock Text="{x:Static res:Strings.Affix_NormalOnly}" FontSize="12" Opacity="0.8"/>
                                         </CheckBox>
+                                        <CheckBox IsChecked="{Binding IsFracture, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                  Visibility="{Binding FractureVisibility}" Checked="OnFractureChanged" Unchecked="OnFractureChanged"
+                                                  AutomationProperties.AutomationId="FractureTarget" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                  materialDesign:CheckBoxAssist.CheckBoxSize="16"
+                                                  ToolTip="{x:Static res:Strings.Affix_FractureTip}">
+                                            <TextBlock Text="{x:Static res:Strings.Affix_Fracture}" FontSize="12" Opacity="0.8"/>
+                                        </CheckBox>
                                         <ComboBox ItemsSource="{Binding TierChoices}" DisplayMemberPath="Label" SelectedValuePath="Tier"
                                                   SelectedValue="{Binding SelectedTier, Mode=OneWay}" Tag="{Binding LadderKey}"
                                                   Visibility="{Binding TierPickVisibility}" SelectionChanged="OnTierChanged"

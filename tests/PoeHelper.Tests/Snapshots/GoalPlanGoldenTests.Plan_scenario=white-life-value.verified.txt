@@ -1,55 +1,49 @@
 ﻿item Normal ilvl 82: ; max targets 2
 ## fracture auto
-start 0 goal 2 total 14993.06369 stopped - samples 12 failed 0
-spent 3663.335249 .. 35578.22724 (12)
-1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 28.57326978
+start 0 goal 2 total 15106.13427 stopped - samples 12 failed 0
+spent 1952.582095 .. 41206.95035 (12)
+1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 32.716408
    expected [168.85 Orb of Transmutation]
    after Magic ilvl 82: Normal T1 +145(120-149) to maximum Life
 2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 2.819016
    expected [1 Regal Orb]
    after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance
-3. закрепить цель (шанс 25 %): дальше Chaos и Annulment её не снимут; закрепится не цель — новая основа и этапы заново (в цене учтено): Exalted Orb до 4 модов + Fracturing Orb [Fracture] fill 0 risk 0 choice 13484.37954 => reached 1 cost 13031.97765
-   expected [7.666666667 Exalted Orb, 3.833333333 Fracturing Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Normal T5 +18(17-20) to Dexterity | Normal T6 19(15-20)% increased Evasion Rating
-4. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 2692.480898 => reached 2 cost 1743.693761
-   expected [58.21347269 Chaos Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T2 +37(36-40)% to Cold Resistance | Normal T8 3.5(3.1-4) Life Regeneration per second | Normal T5 +30(30-33) to Spirit
-5. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 186
-   expected [0.5 Divine Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T2 +37(36-40)% to Cold Resistance | Normal T8 3.5(3.1-4) Life Regeneration per second | Normal T5 +30(30-33) to Spirit
-totals [168.85 Orb of Transmutation, 1 Regal Orb, 7.666666667 Exalted Orb, 3.833333333 Fracturing Orb, 58.21347269 Chaos Orb, 0.5 Divine Orb]
-## fracture False
-start 0 goal 2 total 29277.7477 stopped - samples 12 failed 0
-spent 3774.043862 .. 77228.08782 (12)
-1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 28.57326978
-   expected [168.85 Orb of Transmutation]
-   after Magic ilvl 82: Normal T1 +145(120-149) to maximum Life
-2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 2.819016
-   expected [1 Regal Orb]
-   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance
-3. +# to Spirit: Preserved Collarbone + Sinistral Necromancy [LightLoop] fill 0 risk 0 choice 30376.43784 => reached 2 cost 27014.35541
-   expected [7.091244485 Preserved Collarbone, 7.091244485 Omen of Sinistral Necromancy, 6.091244485 Orb of Annulment, 6.091244485 Omen of Light]
-   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T5 +30(30-33) to Spirit
-4. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 2232
+3. +# to Spirit: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 14246.63215 => reached 2 cost 12280.59885
+   expected [3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T3 +41(38-42) to Spirit
+4. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 2790
    expected [6 Divine Orb]
-   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T5 +30(30-33) to Spirit
-totals [168.85 Orb of Transmutation, 1 Regal Orb, 7.091244485 Preserved Collarbone, 7.091244485 Omen of Sinistral Necromancy, 6.091244485 Orb of Annulment, 6.091244485 Omen of Light, 6 Divine Orb]
-## fracture True
-start 0 goal 2 total 14993.06369 stopped - samples 12 failed 0
-spent 3663.335249 .. 35578.22724 (12)
-1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 28.57326978
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T3 +41(38-42) to Spirit
+totals [168.85 Orb of Transmutation, 1 Regal Orb, 3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light, 6 Divine Orb]
+## fracture False
+start 0 goal 2 total 15106.13427 stopped - samples 12 failed 0
+spent 1952.582095 .. 41206.95035 (12)
+1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 32.716408
    expected [168.85 Orb of Transmutation]
    after Magic ilvl 82: Normal T1 +145(120-149) to maximum Life
 2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 2.819016
    expected [1 Regal Orb]
    after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance
-3. закрепить цель (шанс 25 %): дальше Chaos и Annulment её не снимут; закрепится не цель — новая основа и этапы заново (в цене учтено): Exalted Orb до 4 модов + Fracturing Orb [Fracture] fill 0 risk 0 choice 13484.37954 => reached 1 cost 13031.97765
-   expected [7.666666667 Exalted Orb, 3.833333333 Fracturing Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Normal T5 +18(17-20) to Dexterity | Normal T6 19(15-20)% increased Evasion Rating
-4. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 2692.480898 => reached 2 cost 1743.693761
-   expected [58.21347269 Chaos Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T2 +37(36-40)% to Cold Resistance | Normal T8 3.5(3.1-4) Life Regeneration per second | Normal T5 +30(30-33) to Spirit
-5. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 186
-   expected [0.5 Divine Orb]
-   after Rare ilvl 82: Fractured T1 +145(120-149) to maximum Life | Normal T2 +37(36-40)% to Cold Resistance | Normal T8 3.5(3.1-4) Life Regeneration per second | Normal T5 +30(30-33) to Spirit
-totals [168.85 Orb of Transmutation, 1 Regal Orb, 7.666666667 Exalted Orb, 3.833333333 Fracturing Orb, 58.21347269 Chaos Orb, 0.5 Divine Orb]
+3. +# to Spirit: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 14246.63215 => reached 2 cost 12280.59885
+   expected [3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T3 +41(38-42) to Spirit
+4. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 2790
+   expected [6 Divine Orb]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T3 +41(38-42) to Spirit
+totals [168.85 Orb of Transmutation, 1 Regal Orb, 3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light, 6 Divine Orb]
+## fracture True
+start 0 goal 2 total 15106.13427 stopped - samples 12 failed 0
+spent 1952.582095 .. 41206.95035 (12)
+1. +# to maximum Life: Orb of Transmutation [Fresh] fill 0 risk 0 choice 28.57326978 => reached 1 cost 32.716408
+   expected [168.85 Orb of Transmutation]
+   after Magic ilvl 82: Normal T1 +145(120-149) to maximum Life
+2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 2.819016
+   expected [1 Regal Orb]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance
+3. +# to Spirit: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 14246.63215 => reached 2 cost 12280.59885
+   expected [3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T5 +32(30-33) to Spirit
+4. значения целей не ниже порогов: Divine Orb [Divine] fill 0 risk 0 choice 2232 => reached 2 cost 2790
+   expected [6 Divine Orb]
+   after Rare ilvl 82: Normal T1 +145(120-149) to maximum Life | Normal T8 +10(6-10)% to Cold Resistance | Desecrated T5 +32(30-33) to Spirit
+totals [168.85 Orb of Transmutation, 1 Regal Orb, 3.814748969 Preserved Collarbone, 3.814748969 Omen of Sinistral Necromancy, 3.814748969 Omen of Abyssal Echoes, 2.814748969 Orb of Annulment, 2.814748969 Omen of Light, 6 Divine Orb]

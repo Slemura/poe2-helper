@@ -1,0 +1,88 @@
+﻿item Normal ilvl 82: ; max targets 5
+## fracture auto
+start 0 goal 5 total 548796.8696 stopped - samples 12 failed 0
+spent 87184.25393 .. 1322398.49 (12)
+1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 71.43317445 => reached 1 cost 188.4436897
+   expected [422.125 Orb of Transmutation]
+   after Magic ilvl 82: Normal T1 +47(47-50) to Spirit
+2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 7.752294
+   expected [1 Regal Orb]
+   after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity
+3. закрепить цель (шанс 25 %): дальше Chaos и Annulment её не снимут; закрепится не цель — новая основа и этапы заново (в цене учтено): Exalted Orb до 4 модов + Fracturing Orb [Fracture] fill 0 risk 0 choice 13646.83343 => reached 1 cost 9263.649648
+   expected [8 Exalted Orb, 4 Fracturing Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity | Normal T2 5(5-6)% increased maximum Mana | Normal T7 +15(11-15)% to Cold Resistance
+4. освободить суффикс: Orb of Annulment [ClearSlot] fill 2 risk 0 choice 294.7356 => reached 1 cost 212.8646
+   expected [1.125 Orb of Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity | Normal T2 5(5-6)% increased maximum Mana
+5. +# to Level of all Spell Skills: Chaos Orb [Repeat] fill 0 risk 0 choice 37900.54855 => reached 2 cost 50199.46932
+   expected [1513.386179 Chaos Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T7 +80(80-89) to maximum Mana | Normal T1 +3 to Level of all Spell Skills
+6. освободить префикс: Orb of Annulment + Sinistral Annulment [ClearSlot] fill 2 risk 0 choice 20361.9408 => reached 2 cost 4242.071
+   expected [0.4166666667 Orb of Annulment, 0.4166666667 Omen of Sinistral Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills
+7. #% increased Armour: Perfect Exalted Orb + Sinistral Exaltation [AnnulKindLoop] fill 0 risk 0 choice 290034.4292 => reached 3 cost 311929.1718
+   expected [24.32450533 Perfect Exalted Orb, 23.28333333 Omen of Sinistral Exaltation, 24.28234399 Orb of Annulment, 24.28234399 Omen of Sinistral Annulment, 1.041171994 Omen of Greater Exaltation]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour
+8. #% increased Global Armour, Evasion and Energy Shield: 2 × Exalted Orb + Omen of Dextral Exaltation, затем Perfect Essence of Enhancement + Dextral Crystallisation [RiskyOnce] fill 5 risk 0.3333333333 choice 1060635.018 => reached 4 cost 169878.3608
+   expected [1.5 Exalted Orb, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 104.7277778 Perfect Exalted Orb, 104.4777778 Orb of Annulment, 102.6111111 Omen of Dextral Annulment, 1.5 Omen of Dextral Exaltation, 1.866666667 Omen of Sinistral Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour | Normal T7 +8(8-10) to all Attributes | Essence T1 22(20-30)% increased Global Armour, Evasion and Energy Shield
+9. +#% to Quality of all Skills: Preserved Collarbone + Omen of the Blackblooded + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2868.282917 => reached 5 cost 2875.08632
+   expected [1.614996115 Preserved Collarbone, 1.614996115 Omen of the Blackblooded, 1.614996115 Omen of Abyssal Echoes, 26.71916278 Orb of Annulment, 0.614996115 Omen of Light, 26.10416667 Omen of Dextral Annulment, 25.9375 Perfect Exalted Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour | Normal T7 +8(8-10) to all Attributes | Essence T1 22(20-30)% increased Global Armour, Evasion and Energy Shield | Desecrated T1 +3(3-5)% to Quality of all Skills
+totals [422.125 Orb of Transmutation, 1 Regal Orb, 9.5 Exalted Orb, 4 Fracturing Orb, 157.0209512 Orb of Annulment, 1513.386179 Chaos Orb, 26.56567732 Omen of Sinistral Annulment, 154.9897831 Perfect Exalted Orb, 23.28333333 Omen of Sinistral Exaltation, 1.041171994 Omen of Greater Exaltation, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 128.7152778 Omen of Dextral Annulment, 1.5 Omen of Dextral Exaltation, 1.614996115 Preserved Collarbone, 1.614996115 Omen of the Blackblooded, 1.614996115 Omen of Abyssal Echoes, 0.614996115 Omen of Light]
+## fracture False
+start 0 goal 5 total 10387264.51 stopped - samples 12 failed 0
+spent 3105499.547 .. 23369671.08 (12)
+1. +# to Level of all Spell Skills: Orb of Transmutation [Fresh] fill 0 risk 0 choice 285.7326978 => reached 1 cost 351.6590803
+   expected [1688.5 Orb of Transmutation]
+   after Magic ilvl 82: Normal T1 +3 to Level of all Spell Skills
+2. +# to Spirit: Greater Orb of Augmentation [AnnulKindLoop] fill 0 risk 0 choice 883307.916 => reached 2 cost 668632.9984
+   expected [87.75 Greater Orb of Augmentation, 86.75 Orb of Annulment, 86.75 Omen of Sinistral Annulment]
+   after Magic ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T1 +47(47-50) to Spirit
+3. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 2 cost 2.819016
+   expected [1 Regal Orb]
+   after Rare ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T1 +47(47-50) to Spirit | Normal T3 +69(62-70) to maximum Energy Shield
+4. #% increased Armour: Perfect Exalted Orb + Sinistral Exaltation [AnnulKindLoop] fill 0 risk 0 choice 2283493.776 => reached 3 cost 4863365.332
+   expected [212.4603303 Perfect Exalted Orb, 212.4603303 Omen of Sinistral Exaltation, 210.9211889 Orb of Annulment, 210.9211889 Omen of Sinistral Annulment]
+   after Rare ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T2 +173(165-179) to maximum Mana | Normal T1 47(45-50)% increased Armour | Normal T1 +49(47-50) to Spirit
+5. освободить префикс: Orb of Annulment + Sinistral Annulment [ClearSlot] fill 1 risk 0.6666666667 choice 5537046.973 => reached 3 cost 4851252.784
+   expected [493.1072444 Orb of Annulment, 493.1072444 Omen of Sinistral Annulment, 492.1072444 Perfect Exalted Orb, 492.1072444 Omen of Sinistral Exaltation]
+   after Rare ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T1 47(45-50)% increased Armour | Normal T1 +49(47-50) to Spirit
+6. #% increased Global Armour, Evasion and Energy Shield: 1 × Exalted Orb + Omen of Dextral Exaltation, затем Perfect Essence of Enhancement + Dextral Crystallisation [RiskyOnce] fill 5 risk 0.3333333333 choice 949387.5803 => reached 4 cost 308.462586
+   expected [1.416666667 Exalted Orb, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 102.9097222 Perfect Exalted Orb, 102.5763889 Orb of Annulment, 102.5763889 Omen of Dextral Annulment, 1.416666667 Omen of Dextral Exaltation]
+   after Rare ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T1 47(45-50)% increased Armour | Normal T1 +49(47-50) to Spirit | Normal T3 +27(25-27) to Strength | Essence T1 28(20-30)% increased Global Armour, Evasion and Energy Shield
+7. +#% to Quality of all Skills: Preserved Collarbone + Omen of the Blackblooded + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2868.282917 => reached 5 cost 3350.45427
+   expected [1.628010878 Preserved Collarbone, 1.628010878 Omen of the Blackblooded, 1.628010878 Omen of Abyssal Echoes, 0.628010878 Orb of Annulment, 0.628010878 Omen of Light]
+   after Rare ilvl 82: Normal T1 +3 to Level of all Spell Skills | Normal T1 47(45-50)% increased Armour | Normal T1 +49(47-50) to Spirit | Normal T3 +27(25-27) to Strength | Essence T1 28(20-30)% increased Global Armour, Evasion and Energy Shield | Desecrated T1 +4(3-5)% to Quality of all Skills
+totals [1688.5 Orb of Transmutation, 87.75 Greater Orb of Augmentation, 893.9828331 Orb of Annulment, 790.7784334 Omen of Sinistral Annulment, 1 Regal Orb, 807.477297 Perfect Exalted Orb, 704.5675748 Omen of Sinistral Exaltation, 1.416666667 Exalted Orb, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 102.5763889 Omen of Dextral Annulment, 1.416666667 Omen of Dextral Exaltation, 1.628010878 Preserved Collarbone, 1.628010878 Omen of the Blackblooded, 1.628010878 Omen of Abyssal Echoes, 0.628010878 Omen of Light]
+## fracture True
+start 0 goal 5 total 548796.8696 stopped - samples 12 failed 0
+spent 87184.25393 .. 1322398.49 (12)
+1. +# to Spirit: Orb of Transmutation [Fresh] fill 0 risk 0 choice 71.43317445 => reached 1 cost 188.4436897
+   expected [422.125 Orb of Transmutation]
+   after Magic ilvl 82: Normal T1 +47(47-50) to Spirit
+2. сделать редким: Regal Orb [Once] fill 0 risk 0 choice 2.819016 => reached 1 cost 7.752294
+   expected [1 Regal Orb]
+   after Rare ilvl 82: Normal T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity
+3. закрепить цель (шанс 25 %): дальше Chaos и Annulment её не снимут; закрепится не цель — новая основа и этапы заново (в цене учтено): Exalted Orb до 4 модов + Fracturing Orb [Fracture] fill 0 risk 0 choice 13646.83343 => reached 1 cost 9263.649648
+   expected [8 Exalted Orb, 4 Fracturing Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity | Normal T2 5(5-6)% increased maximum Mana | Normal T7 +15(11-15)% to Cold Resistance
+4. освободить суффикс: Orb of Annulment [ClearSlot] fill 2 risk 0 choice 294.7356 => reached 1 cost 212.8646
+   expected [1.125 Orb of Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T2 +29(28-30) to Dexterity | Normal T2 5(5-6)% increased maximum Mana
+5. +# to Level of all Spell Skills: Chaos Orb [Repeat] fill 0 risk 0 choice 37900.54855 => reached 2 cost 50199.46932
+   expected [1513.386179 Chaos Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T7 +80(80-89) to maximum Mana | Normal T1 +3 to Level of all Spell Skills
+6. освободить префикс: Orb of Annulment + Sinistral Annulment [ClearSlot] fill 2 risk 0 choice 20361.9408 => reached 2 cost 4242.071
+   expected [0.4166666667 Orb of Annulment, 0.4166666667 Omen of Sinistral Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills
+7. #% increased Armour: Perfect Exalted Orb + Sinistral Exaltation [AnnulKindLoop] fill 0 risk 0 choice 290034.4292 => reached 3 cost 311929.1718
+   expected [24.32450533 Perfect Exalted Orb, 23.28333333 Omen of Sinistral Exaltation, 24.28234399 Orb of Annulment, 24.28234399 Omen of Sinistral Annulment, 1.041171994 Omen of Greater Exaltation]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour
+8. #% increased Global Armour, Evasion and Energy Shield: 2 × Exalted Orb + Omen of Dextral Exaltation, затем Perfect Essence of Enhancement + Dextral Crystallisation [RiskyOnce] fill 5 risk 0.3333333333 choice 1060635.018 => reached 4 cost 169878.3608
+   expected [1.5 Exalted Orb, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 104.7277778 Perfect Exalted Orb, 104.4777778 Orb of Annulment, 102.6111111 Omen of Dextral Annulment, 1.5 Omen of Dextral Exaltation, 1.866666667 Omen of Sinistral Annulment]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour | Normal T7 +8(8-10) to all Attributes | Essence T1 22(20-30)% increased Global Armour, Evasion and Energy Shield
+9. +#% to Quality of all Skills: Preserved Collarbone + Omen of the Blackblooded + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2868.282917 => reached 5 cost 2875.08632
+   expected [1.614996115 Preserved Collarbone, 1.614996115 Omen of the Blackblooded, 1.614996115 Omen of Abyssal Echoes, 26.71916278 Orb of Annulment, 0.614996115 Omen of Light, 26.10416667 Omen of Dextral Annulment, 25.9375 Perfect Exalted Orb]
+   after Rare ilvl 82: Fractured T1 +47(47-50) to Spirit | Normal T1 +3 to Level of all Spell Skills | Normal T1 49(45-50)% increased Armour | Normal T7 +8(8-10) to all Attributes | Essence T1 22(20-30)% increased Global Armour, Evasion and Energy Shield | Desecrated T1 +3(3-5)% to Quality of all Skills
+totals [422.125 Orb of Transmutation, 1 Regal Orb, 9.5 Exalted Orb, 4 Fracturing Orb, 157.0209512 Orb of Annulment, 1513.386179 Chaos Orb, 26.56567732 Omen of Sinistral Annulment, 154.9897831 Perfect Exalted Orb, 23.28333333 Omen of Sinistral Exaltation, 1.041171994 Omen of Greater Exaltation, 1 Perfect Essence of Enhancement, 1 Omen of Dextral Crystallisation, 128.7152778 Omen of Dextral Annulment, 1.5 Omen of Dextral Exaltation, 1.614996115 Preserved Collarbone, 1.614996115 Omen of the Blackblooded, 1.614996115 Omen of Abyssal Echoes, 0.614996115 Omen of Light]

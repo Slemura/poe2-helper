@@ -40,19 +40,26 @@ internal sealed class PlanAverager
     {
         var samples = new SampleRun[Samples];
         Parallel.For(0, Samples, new ParallelOptions { CancellationToken = Ct }, k => samples[k] = RunSample(k));
-        var runs = samples.Where(s => s.Choices != null).Select(s => s.Choices!).ToList();
+        var done = samples.Where(s => s.Choices != null).ToList();
+        var runs = done.Select(s => s.Choices!).ToList();
         var failed = Samples - runs.Count;
         if (runs.Count == 0)
             return _path with { Stopped = _path.Stopped ?? Phrase.Of(PhraseKey.NoRerunReachedGoal), Samples = Samples, Failed = failed };
         // Targets topped up after the path go into the cost of the last stage with a goal.
         var tailTaken = samples.Where(s => s.Choices != null).SelectMany(s => s.Tail).ToList();
+        var cleared = samples.Where(s => s.Choices != null).SelectMany(s => s.Cleared).ToList();
         var lastGoal = _order.Select((s, i) => (s, i)).LastOrDefault(x => x.s.GoalLadders.Count > 0).i;
         var stages = _order.Select((stage, i) =>
         {
             var taken = runs.Select(r => r[i]).OfType<PlanChoice>().ToList();
             var typical = taken.GroupBy(c => c.Step.Label).OrderByDescending(g => g.Count()).Select(g => g.First()).FirstOrDefault() ?? stage.Choice;
-            var extra = i == lastGoal ? tailTaken : [];
-            var cost = (taken.Sum(c => c.Cost!.Value) + extra.Sum(c => c.Cost!.Value)) / runs.Count;
+            // A slot freed on the way to this stage (the run rolled more junk than the path did) is part of its cost.
+            var extra = (i == lastGoal ? tailTaken : []).Concat(cleared.Where(c => c.Stage == i).Select(c => c.Choice)).ToList();
+            // What the runs spent on this stage, recoveries of stripped targets and new bases included; the actions'
+            // own estimates leave out what a stripped target costs later on, so they only stand in when a price is missing.
+            var spent = done.Select(s => s.StageSpent[i]).ToList();
+            var cost = spent.All(double.IsFinite) ? spent.Average()
+                : (taken.Sum(c => c.Cost!.Value) + extra.Sum(c => c.Cost!.Value)) / runs.Count;
             var expected = taken.Concat(extra).SelectMany(c => c.Expected).GroupBy(x => x.Currency)
                 .Select(g => (g.Key, g.Sum(x => x.Count) / runs.Count)).ToList();
             return stage with { Choice = typical, Cost = cost, Expected = expected };
@@ -72,10 +79,11 @@ internal sealed class PlanAverager
         var run = new Sample(this, new Random(_seed * 7919 + k));
         var ok = run.Walk();
         var choices = ok && NextStep.Reached(run.Current, Target) >= _need ? run.Choices : null;
-        return new SampleRun(choices, run.Tail, choices != null && !double.IsNaN(run.Cost) ? run.Cost : null);
+        return new SampleRun(choices, run.Tail, run.Cleared, choices != null && !double.IsNaN(run.Cost) ? run.Cost : null, run.StageSpent);
     }
 
-    private sealed record SampleRun(PlanChoice?[]? Choices, List<PlanChoice> Tail, double? Spent);
+    private sealed record SampleRun(PlanChoice?[]? Choices, List<PlanChoice> Tail, List<(int Stage, PlanChoice Choice)> Cleared, double? Spent,
+        double[] StageSpent);
 
     private sealed class Sample(PlanAverager plan, Random rng)
     {
@@ -85,7 +93,10 @@ internal sealed class PlanAverager
         public CraftAnalysis Current { get; private set; } = plan.Analysis;
         public PlanChoice?[] Choices { get; } = new PlanChoice?[plan._order.Count];
         public List<PlanChoice> Tail { get; } = [];
+        public List<(int Stage, PlanChoice Choice)> Cleared { get; } = [];
         public double Cost { get; private set; }
+        public double[] StageSpent { get; } = new double[plan._order.Count];
+        private int _stage;
 
         public bool Walk()
         {
@@ -94,6 +105,7 @@ internal sealed class PlanAverager
             {
                 plan.Ct.ThrowIfCancellationRequested();
                 var stage = order[i];
+                _stage = i;
                 if (stage.Choice.Policy == StagePolicy.Divine && !TopUp())
                     return false;
                 if (stage.Choice.Policy == StagePolicy.Fracture)
@@ -111,11 +123,14 @@ internal sealed class PlanAverager
                 if (StageAction(stage) is not { } action)
                     continue;
                 var (choice, stageTarget) = action;
+                if (choice == null && Clear(i, stage) && StageAction(stage) is { } again)
+                    (choice, stageTarget) = again;
                 if (choice == null || StageRunner.Run(Current, choice, stageTarget, rng, plan.Price, ct: plan.Ct) is not { } run)
                     return false;
                 Choices[i] = choice;
                 Advance(run);
             }
+            _stage = Math.Max(0, order.Select((s, i) => (s, i)).LastOrDefault(x => x.s.GoalLadders.Count > 0).i);
             return order[^1].Choice.Policy == StagePolicy.Divine || TopUp();
         }
 
@@ -125,12 +140,36 @@ internal sealed class PlanAverager
             var target = plan.Target;
             if (stage.Choice.Policy == StagePolicy.Divine)
                 return PlanChoices.Divine(Current, target, plan.Price) is { } dc ? (dc, target) : null;
+            if (stage.Choice.Policy == StagePolicy.ClearSlot)
+            {
+                var kept = target with { Ladders = NextStep.ReachedLadders(Current, target).ToHashSet(), Whole = target.Ladders };
+                return ClearSlot.Choice(Current, kept, stage.Choice.FillKind!.Value, plan.Price, stage.Choice.FillTo) is { } clear ? (clear, kept) : null;
+            }
             if (stage.Choice.Policy == StagePolicy.Once)
                 return Current.Item.Rarity == "Magic" ? (stage.Choice, target) : null;
             if (NextStep.ReachedLadders(Current, target).Overlaps(stage.GoalLadders))
                 return null;
-            var choice = PlanChoices.ForStage(Current, target, stage.GoalLadders, plan.Price, out var stageTarget);
+            // The planned action, picked again for this item (the search chose it for slot discipline, not only the price);
+            // the cheapest one when it no longer applies.
+            var stageTarget = target with { Ladders = NextStep.ReachedLadders(Current, target).Concat(stage.GoalLadders).ToHashSet(), Whole = target.Ladders };
+            var all = PlanChoices.All(Current, stageTarget, plan.Price, Current.Item.Rarity == "Normal",
+                PlanChoices.Recovery(Current, target, plan.Price), target).Where(c => c.Cost != null).ToList();
+            var choice = PlanChoices.Like(stage.Choice, all) ?? all.MinBy(c => c.Cost!.Value);
             return (choice, stageTarget);
+        }
+
+        // The stage has no action because its kind is full of junk: free a slot of that kind first.
+        private bool Clear(int i, PlanStage stage)
+        {
+            var target = plan.Target;
+            var kept = target with { Ladders = NextStep.ReachedLadders(Current, target).ToHashSet(), Whole = target.Ladders };
+            if (stage.GoalLadders.Count == 0 || ClearSlot.KindOf(Current, new TargetGroup([.. stage.GoalLadders], stage.Goal)) is not { } kind ||
+                ClearSlot.Choice(Current, kept, kind, plan.Price) is not { } clear ||
+                StageRunner.Run(Current, clear, kept, rng, plan.Price, ct: plan.Ct) is not { } run)
+                return false;
+            Cleared.Add((i, clear));
+            Advance(run);
+            return true;
         }
 
         // False: done with this stage; true: start over on a new base; null: the run failed.
@@ -142,7 +181,9 @@ internal sealed class PlanAverager
             if (FracturePlan.Run(Current, plan.Target, 1, rng, plan.Ct) is not { } fr ||
                 (!fr.Hit && !plan.Restart && PlanTargets.MaxTargets(CraftAnalysis.Create(fr.Item, pool), plan.Target) < plan.Goal))
                 return null;
-            Cost += PlanChoices.Sum(fr.Used, plan.Price) ?? double.NaN;
+            var used = PlanChoices.Sum(fr.Used, plan.Price) ?? double.NaN;
+            Cost += used;
+            StageSpent[i] += used;
             if (!fr.Hit && plan.Restart)
             {
                 if (++_restarts > MaxRestarts)
@@ -176,7 +217,9 @@ internal sealed class PlanAverager
 
         private void Advance(StageRun run)
         {
-            Cost += PlanChoices.Sum(run.Used, plan.Price) ?? double.NaN;
+            var used = PlanChoices.Sum(run.Used, plan.Price) ?? double.NaN;
+            Cost += used;
+            StageSpent[_stage] += used;
             Current = CraftAnalysis.Create(run.Item, plan.Analysis.Pool);
         }
     }

@@ -1,25 +1,25 @@
 ﻿item Rare ilvl 82: Normal T3 +38(38-42) to Spirit; max targets 2
 ## fracture auto
-start 1 goal 2 total 69206.81963 stopped - samples 12 failed 0
-spent 3839.04 .. 70485.444 (12)
-1. +# to Level of all Spell Skills: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.1666666667 choice 69206.81963 => reached 2 cost 69206.81963
-   expected [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 298.8885599 Preserved Collarbone, 298.8885599 Omen of Sinistral Necromancy, 266.0508454 Orb of Annulment]
-   after Rare ilvl 82: Normal T4 +79(70-84) to maximum Life | Normal T2 +44(43-46) to Spirit | Normal T5 12(10-12)% of Damage taken Recouped as Life | Normal T2 26(23-26)% increased Spell Damage | Normal T7 +10(9-12) to Dexterity | Normal T3 +1 to Level of all Spell Skills
-totals [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 298.8885599 Preserved Collarbone, 298.8885599 Omen of Sinistral Necromancy, 266.0508454 Orb of Annulment]
+start 1 goal 2 total 16937.67931 stopped - samples 12 failed 2
+spent 3839.04 .. 34092.0144 (10)
+1. +# to Level of all Spell Skills: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.1666666667 choice 39157.5134 => reached 2 cost 16937.67931
+   expected [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 158.1308905 Preserved Collarbone, 158.1308905 Omen of Sinistral Necromancy, 158.1308905 Omen of Abyssal Echoes, 125.293176 Orb of Annulment]
+   after Rare ilvl 82: Normal T9 +61(55-64) to maximum Mana | Normal T2 +43(43-46) to Spirit | Normal T2 +103(100-119) to maximum Life | Normal T7 +11(9-12) to Dexterity | Normal T7 5.2(4.1-6) Life Regeneration per second | Normal T2 +2 to Level of all Spell Skills
+totals [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 158.1308905 Preserved Collarbone, 158.1308905 Omen of Sinistral Necromancy, 158.1308905 Omen of Abyssal Echoes, 125.293176 Orb of Annulment]
 ## fracture False
-start 1 goal 2 total 69206.81963 stopped - samples 12 failed 0
-spent 3839.04 .. 70485.444 (12)
-1. +# to Level of all Spell Skills: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.1666666667 choice 69206.81963 => reached 2 cost 69206.81963
-   expected [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 298.8885599 Preserved Collarbone, 298.8885599 Omen of Sinistral Necromancy, 266.0508454 Orb of Annulment]
-   after Rare ilvl 82: Normal T4 +79(70-84) to maximum Life | Normal T2 +44(43-46) to Spirit | Normal T5 12(10-12)% of Damage taken Recouped as Life | Normal T2 26(23-26)% increased Spell Damage | Normal T7 +10(9-12) to Dexterity | Normal T3 +1 to Level of all Spell Skills
-totals [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 298.8885599 Preserved Collarbone, 298.8885599 Omen of Sinistral Necromancy, 266.0508454 Orb of Annulment]
+start 1 goal 2 total 16937.67931 stopped - samples 12 failed 2
+spent 3839.04 .. 34092.0144 (10)
+1. +# to Level of all Spell Skills: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.1666666667 choice 39157.5134 => reached 2 cost 16937.67931
+   expected [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 158.1308905 Preserved Collarbone, 158.1308905 Omen of Sinistral Necromancy, 158.1308905 Omen of Abyssal Echoes, 125.293176 Orb of Annulment]
+   after Rare ilvl 82: Normal T9 +61(55-64) to maximum Mana | Normal T2 +43(43-46) to Spirit | Normal T2 +103(100-119) to maximum Life | Normal T7 +11(9-12) to Dexterity | Normal T7 5.2(4.1-6) Life Regeneration per second | Normal T2 +2 to Level of all Spell Skills
+totals [169.1885727 Exalted Orb, 197.0262872 Chaos Orb, 158.1308905 Preserved Collarbone, 158.1308905 Omen of Sinistral Necromancy, 158.1308905 Omen of Abyssal Echoes, 125.293176 Orb of Annulment]
 ## fracture True
-start 1 goal 2 total 70934.26945 stopped - samples 12 failed 0
-spent 4088.482368 .. 140329.4499 (12)
+start 1 goal 2 total 34223.09262 stopped - samples 12 failed 2
+spent 3398.095008 .. 127190.1718 (10)
 1. закрепить цель (шанс 25 %): дальше Chaos и Annulment её не снимут; закрепится не цель — без закрепления дальше: Exalted Orb до 4 модов + Fracturing Orb [Fracture] fill 0 risk 0 choice 3369.599808 => reached 1 cost 3369.599808
    expected [3 Exalted Orb, 1 Fracturing Orb]
    after Rare ilvl 82: Fractured T3 +38(38-42) to Spirit | Normal T7 +38(30-39) to maximum Life | Normal T4 27(27-32)% increased maximum Energy Shield | Normal T4 +29(26-30)% to Fire Resistance
-2. +# to Level of all Spell Skills: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.2 choice 68222.99934 => reached 2 cost 67564.66964
-   expected [1184.668466 Chaos Orb, 38.6901794 Exalted Orb, 27.88950439 Preserved Collarbone, 21.49662572 Omen of Sinistral Necromancy, 28.88619523 Orb of Annulment, 6.392878669 Omen of Abyssal Echoes, 6.059545336 Omen of Light]
-   after Rare ilvl 82: Fractured T3 +38(38-42) to Spirit | Normal T4 37(30-39)% increased Mana Regeneration Rate | Normal T4 +18(17-18) to all Attributes | Normal T3 +1 to Level of all Spell Skills
-totals [41.6901794 Exalted Orb, 1 Fracturing Orb, 1184.668466 Chaos Orb, 27.88950439 Preserved Collarbone, 21.49662572 Omen of Sinistral Necromancy, 28.88619523 Orb of Annulment, 6.392878669 Omen of Abyssal Echoes, 6.059545336 Omen of Light]
+2. +# to Level of all Spell Skills: Preserved Collarbone + Dextral Necromancy + Abyssal Echoes [AnnulLoop] fill 0 risk 0 choice 4286.395132 => reached 2 cost 30853.49281
+   expected [53.07579072 Preserved Collarbone, 11.46836073 Omen of Dextral Necromancy, 53.07579072 Omen of Abyssal Echoes, 54.45873331 Orb of Annulment, 21.64138655 Exalted Orb, 52.60346638 Chaos Orb, 41.60742999 Omen of Sinistral Necromancy, 5.762446888 Omen of Light]
+   after Rare ilvl 82: Fractured T3 +38(38-42) to Spirit | Desecrated T3 +1 to Level of all Spell Skills
+totals [24.64138655 Exalted Orb, 1 Fracturing Orb, 53.07579072 Preserved Collarbone, 11.46836073 Omen of Dextral Necromancy, 53.07579072 Omen of Abyssal Echoes, 54.45873331 Orb of Annulment, 52.60346638 Chaos Orb, 41.60742999 Omen of Sinistral Necromancy, 5.762446888 Omen of Light]

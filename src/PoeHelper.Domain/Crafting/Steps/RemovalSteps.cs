@@ -41,6 +41,19 @@ internal sealed class RemovalSteps(StepContext ctx)
             Spec: new StepSpec(StepAction.Annul, Remove: rule));
     }
 
+    // Omen of Greater Annulment: two random mods go; the risk is that either is a target.
+    private StepResult GreaterAnnul(List<PresentMod> removable)
+    {
+        Phrase label = "Orb of Annulment + Greater Annulment";
+        string[] currencies = ["Orb of Annulment", "Omen of Greater Annulment"];
+        if (removable.Count < 2)
+            return new StepResult(label, currencies, 0, 0, StepGoal.RemoveExtra, Phrase.Of(PhraseKey.NeedTwoRemovable), [], false);
+        double n = removable.Count, junk = removable.Count(r => !ctx.IsTarget(r));
+        var safe = junk * (junk - 1) / (n * (n - 1));
+        return new StepResult(label, currencies, safe, 1 - safe, StepGoal.RemoveExtra, null, [], false,
+            Spec: new StepSpec(StepAction.Annul, Count: 2));
+    }
+
     public StepResult Fracture()
     {
         string[] currencies = ["Fracturing Orb"];
@@ -76,6 +89,7 @@ internal sealed class RemovalSteps(StepContext ctx)
         yield return Annul("Orb of Annulment", ["Orb of Annulment"], removable, RemoveRule.Any);
         yield return Annul("Orb of Annulment + Sinistral Annulment", ["Orb of Annulment", "Omen of Sinistral Annulment"], prefixes, RemoveRule.Prefix);
         yield return Annul("Orb of Annulment + Dextral Annulment", ["Orb of Annulment", "Omen of Dextral Annulment"], suffixes, RemoveRule.Suffix);
+        yield return GreaterAnnul(removable);
         yield return Annul("Orb of Annulment + Light", ["Orb of Annulment", "Omen of Light"], removable.Where(m => m.Desecrated).ToList(), RemoveRule.Desecrated);
     }
 }

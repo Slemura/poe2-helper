@@ -2,11 +2,12 @@ using System.Globalization;
 
 namespace PoeHelper.App.ViewModels.Craft;
 
-// Craft targets per poe2db page: ladders, "normal mod only" marks, picked tiers and minimum values.
+// Craft targets per poe2db page: ladders, "normal mod only" marks, the target to fracture, picked tiers and minimum values.
 public sealed class CraftGoals
 {
     private readonly Dictionary<string, HashSet<string>> _targets = [];
     private readonly Dictionary<string, HashSet<string>> _normalOnly = [];
+    private readonly Dictionary<string, string> _fracture = [];
     private readonly Dictionary<string, Dictionary<string, int>> _tierPick = [];
     private readonly Dictionary<string, Dictionary<string, double>> _minValues = [];
 
@@ -14,10 +15,12 @@ public sealed class CraftGoals
     public HashSet<string> NormalOnly(string page) => Get(_normalOnly, page);
     public Dictionary<string, int> TierPick(string page) => Get(_tierPick, page);
     public Dictionary<string, double> MinValues(string page) => Get(_minValues, page);
+    public string? Fracture(string page) => _fracture.GetValueOrDefault(page);
 
-    public CraftTarget Target(ModPool pool, int topTiers) =>
+    public CraftTarget Target(ModPool pool) =>
         DivineOdds.WithMinValues(
-            new(Targets(pool.Page), topTiers, NormalOnly(pool.Page), TierPick(pool.Page)),
+            new(Targets(pool.Page), 0, NormalOnly(pool.Page), TierPick(pool.Page),
+                Fracture: Fracture(pool.Page) is { } fix && Targets(pool.Page).Contains(fix) ? fix : null),
             pool, MinValues(pool.Page).Where(x => Targets(pool.Page).Contains(x.Key)).ToDictionary());
 
     public bool SetTarget(string page, string ladder, bool on)
@@ -29,11 +32,25 @@ public sealed class CraftGoals
             NormalOnly(page).Remove(ladder);
             TierPick(page).Remove(ladder);
             MinValues(page).Remove(ladder);
+            SetFracture(page, ladder, false);
         }
         return true;
     }
 
     public bool SetNormalOnly(string page, string ladder, bool on) => on ? NormalOnly(page).Add(ladder) : NormalOnly(page).Remove(ladder);
+
+    // One fractured mod per item: marking a target replaces the previous mark.
+    public bool SetFracture(string page, string ladder, bool on)
+    {
+        if (on)
+        {
+            if (Fracture(page) == ladder)
+                return false;
+            _fracture[page] = ladder;
+            return true;
+        }
+        return Fracture(page) == ladder && _fracture.Remove(page);
+    }
 
     public bool SetTier(string page, string ladder, int tier)
     {

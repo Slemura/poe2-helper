@@ -3,14 +3,14 @@ reached 0 max 2
 Orb of Transmutation [Orb of Transmutation]
   good 0.002368966538 (цель) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Magic lord - essence -/- echo False
-  outcome 0.01421379923 +(47–50) to Spirit
+  outcome 0.002368966538 +(47–50) to Spirit
   outcome 0.0769914125 +(180–189) to maximum Mana
   outcome 0.05922416346 +(80–89) to maximum Energy Shield
   outcome 0.05922416346 (29.1–33) Life Regeneration per second
 Greater Orb of Transmutation [Greater Orb of Transmutation]
   good 0.005085823268 (цель) risk 0 repeatable False approximate False
   spec: Add min 44 only - x1 remove Any rarity Magic lord - essence -/- echo False
-  outcome 0.01144310235 +(47–50) to Spirit
+  outcome 0.005085823268 +(47–50) to Spirit
   outcome 0.08900190718 +(180–189) to maximum Mana
   outcome 0.06357279085 +(80–89) to maximum Energy Shield
   outcome 0.05085823268 +(31–33) to Strength
@@ -24,10 +24,16 @@ Perfect Orb of Transmutation [Perfect Orb of Transmutation]
 Orb of Alchemy [Orb of Alchemy]
   good 0.01027619338 (цель) risk 0 repeatable False approximate False
   spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
+Orb of Alchemy + Sinistral Alchemy [Orb of Alchemy, Omen of Sinistral Alchemy]
+  good 0.02666666667 (цель) risk 0 repeatable False approximate True
+  spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
+Orb of Alchemy + Dextral Alchemy [Orb of Alchemy, Omen of Dextral Alchemy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
 Стратегия: Transmutation и Regal, Annulment до одного мода, затем Chaos Orb до цели [Orb of Transmutation, Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.002368966538 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Magic lord - essence -/- echo False
-  outcome 0.01421379923 +(47–50) to Spirit
+  outcome 0.002368966538 +(47–50) to Spirit
   outcome 0.0769914125 +(180–189) to maximum Mana
   outcome 0.05922416346 +(80–89) to maximum Energy Shield
   outcome 0.05922416346 (29.1–33) Life Regeneration per second
@@ -35,7 +41,7 @@ Orb of Alchemy [Orb of Alchemy]
 Стратегия: Transmutation и Regal, Annulment до одного мода, затем Greater Chaos Orb до цели [Orb of Transmutation, Regal Orb, Orb of Annulment, Greater Chaos Orb]
   good 0.004481792717 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Magic lord - essence -/- echo False
-  outcome 0.01008403361 +(47–50) to Spirit
+  outcome 0.004481792717 +(47–50) to Spirit
   outcome 0.08963585434 +(180–189) to maximum Mana
   outcome 0.05602240896 +(41–45)% to Fire Resistance
   outcome 0.05602240896 +(41–45)% to Cold Resistance
@@ -65,17 +71,85 @@ Perfect Orb of Augmentation [Perfect Orb of Augmentation]
 Regal Orb [Regal Orb]
   good 0.002648129758 (цель) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.01588877855 +(47–50) to Spirit
+  outcome 0.002648129758 +(47–50) to Spirit
   outcome 0.06620324396 +(80–89) to maximum Energy Shield
   outcome 0.06620324396 (29.1–33) Life Regeneration per second
   outcome 0.05958291956 +(120–149) to maximum Life
+Regal Orb + Sinistral Coronation [Regal Orb, Omen of Sinistral Coronation]
+  good 0.006756756757 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.006756756757 +(47–50) to Spirit
+  outcome 0.1689189189 +(80–89) to maximum Energy Shield
+  outcome 0.152027027 +(120–149) to maximum Life
+  outcome 0.1182432432 (45–50)% increased Armour
+Regal Orb + Dextral Coronation [Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1088731628 (29.1–33) Life Regeneration per second
+  outcome 0.08709853021 +(31–33) to Strength
+  outcome 0.08709853021 +(31–33) to Dexterity
+  outcome 0.08709853021 +(31–33) to Intelligence
+Regal Orb + Homogenising Coronation [Regal Orb, Omen of Homogenising Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1745200698 (29.1–33) Life Regeneration per second
+  outcome 0.1570680628 +(120–149) to maximum Life
+  outcome 0.1396160558 +(41–45)% to Fire Resistance
+  outcome 0.1396160558 +(41–45)% to Cold Resistance
+Regal Orb + Homogenising Coronation + Sinistral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.8333333333 +(120–149) to maximum Life
+  outcome 0.08333333333 (7–8)% increased maximum Life
+  outcome 0.08333333333 (7–8)% increased maximum Mana
+Regal Orb + Homogenising Coronation + Dextral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.2150537634 (29.1–33) Life Regeneration per second
+  outcome 0.1720430108 +(41–45)% to Fire Resistance
+  outcome 0.1720430108 +(41–45)% to Cold Resistance
+  outcome 0.1720430108 +(41–45)% to Lightning Resistance
 Greater Regal Orb [Greater Regal Orb]
   good 0.005124919923 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.01153106983 +(47–50) to Spirit
+  outcome 0.005124919923 +(47–50) to Spirit
   outcome 0.06406149904 +(41–45)% to Fire Resistance
   outcome 0.06406149904 +(41–45)% to Cold Resistance
   outcome 0.06406149904 +(41–45)% to Lightning Resistance
+Greater Regal Orb + Sinistral Coronation [Greater Regal Orb, Omen of Sinistral Coronation]
+  good 0.01337792642 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.01337792642 +(47–50) to Spirit
+  outcome 0.1672240803 +(80–89) to maximum Energy Shield
+  outcome 0.1337792642 +(120–149) to maximum Life
+  outcome 0.1337792642 (45–50)% increased Armour
+Greater Regal Orb + Dextral Coronation [Greater Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1038421599 +(41–45)% to Fire Resistance
+  outcome 0.1038421599 +(41–45)% to Cold Resistance
+  outcome 0.1038421599 +(41–45)% to Lightning Resistance
+  outcome 0.1038421599 (29.1–33) Life Regeneration per second
+Greater Regal Orb + Homogenising Coronation [Greater Regal Orb, Omen of Homogenising Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1506024096 +(41–45)% to Fire Resistance
+  outcome 0.1506024096 +(41–45)% to Cold Resistance
+  outcome 0.1506024096 +(41–45)% to Lightning Resistance
+  outcome 0.1506024096 (29.1–33) Life Regeneration per second
+Greater Regal Orb + Homogenising Coronation + Sinistral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.7692307692 +(120–149) to maximum Life
+  outcome 0.1153846154 (7–8)% increased maximum Life
+  outcome 0.1153846154 (7–8)% increased maximum Mana
+Greater Regal Orb + Homogenising Coronation + Dextral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1785714286 +(41–45)% to Fire Resistance
+  outcome 0.1785714286 +(41–45)% to Cold Resistance
+  outcome 0.1785714286 +(41–45)% to Lightning Resistance
+  outcome 0.1785714286 (29.1–33) Life Regeneration per second
 Perfect Regal Orb [Perfect Regal Orb]
   good 0.007707129094 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -83,10 +157,44 @@ Perfect Regal Orb [Perfect Regal Orb]
   outcome 0.07707129094 +(41–45)% to Cold Resistance
   outcome 0.07707129094 +(80–89) to maximum Energy Shield
   outcome 0.06165703276 +(23–24) to all Attributes
+Perfect Regal Orb + Sinistral Coronation [Perfect Regal Orb, Omen of Sinistral Coronation]
+  good 0.0202020202 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.0202020202 +(47–50) to Spirit
+  outcome 0.202020202 +(80–89) to maximum Energy Shield
+  outcome 0.1515151515 (45–50)% increased Armour
+  outcome 0.1515151515 (45–50)% increased Evasion Rating
+Perfect Regal Orb + Dextral Coronation [Perfect Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1246105919 +(41–45)% to Cold Resistance
+  outcome 0.09968847352 +(23–24) to all Attributes
+  outcome 0.09345794393 +(31–33) to Strength
+  outcome 0.09345794393 +(31–33) to Dexterity
+Perfect Regal Orb + Homogenising Coronation [Perfect Regal Orb, Omen of Homogenising Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1822323462 +(41–45)% to Cold Resistance
+  outcome 0.1366742597 +(41–45)% to Fire Resistance
+  outcome 0.1366742597 +(41–45)% to Lightning Resistance
+  outcome 0.1366742597 (29.1–33) Life Regeneration per second
+Perfect Regal Orb + Homogenising Coronation + Sinistral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.625 +(120–149) to maximum Life
+  outcome 0.1875 (7–8)% increased maximum Life
+  outcome 0.1875 (7–8)% increased maximum Mana
+Perfect Regal Orb + Homogenising Coronation + Dextral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.2133333333 +(41–45)% to Cold Resistance
+  outcome 0.16 +(41–45)% to Fire Resistance
+  outcome 0.16 +(41–45)% to Lightning Resistance
+  outcome 0.16 (29.1–33) Life Regeneration per second
 Стратегия: Regal, Annulment до одного мода, затем Chaos Orb до цели [Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.002368966538 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.01421379923 +(47–50) to Spirit
+  outcome 0.002368966538 +(47–50) to Spirit
   outcome 0.0769914125 +(180–189) to maximum Mana
   outcome 0.05922416346 +(80–89) to maximum Energy Shield
   outcome 0.05922416346 (29.1–33) Life Regeneration per second
@@ -94,7 +202,7 @@ Perfect Regal Orb [Perfect Regal Orb]
 Стратегия: Regal, Annulment до одного мода, затем Greater Chaos Orb до цели [Regal Orb, Orb of Annulment, Greater Chaos Orb]
   good 0.004481792717 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.01008403361 +(47–50) to Spirit
+  outcome 0.004481792717 +(47–50) to Spirit
   outcome 0.08963585434 +(180–189) to maximum Mana
   outcome 0.05602240896 +(41–45)% to Fire Resistance
   outcome 0.05602240896 +(41–45)% to Cold Resistance
@@ -117,6 +225,28 @@ Exalted Orb [Exalted Orb]
   outcome 0.09024252679 +(31–33) to Dexterity
   outcome 0.09024252679 +(41–45)% to Fire Resistance
   loop Orb of Annulment: [290.7383577 Exalted Orb, 289.7383577 Orb of Annulment] risk 0
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1128031585 (29.1–33) Life Regeneration per second
+  outcome 0.09024252679 +(31–33) to Strength
+  outcome 0.09024252679 +(31–33) to Dexterity
+  outcome 0.09024252679 +(41–45)% to Fire Resistance
+  loop Orb of Annulment: [135.6200566 Exalted Orb, 135.6200566 Omen of Greater Exaltation, 269.2401131 Orb of Annulment] risk 0
+Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.2043944813 (29.1–33) Life Regeneration per second
+  outcome 0.1635155851 +(31–33) to Strength
+  outcome 0.1635155851 +(31–33) to Dexterity
+  outcome 0.1471640266 +(23–24) to all Attributes
+Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.2043944813 (29.1–33) Life Regeneration per second
+  outcome 0.1635155851 +(31–33) to Strength
+  outcome 0.1635155851 +(31–33) to Dexterity
+  outcome 0.1471640266 +(23–24) to all Attributes
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -125,6 +255,28 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1055966209 +(41–45)% to Lightning Resistance
   outcome 0.1055966209 (29.1–33) Life Regeneration per second
   loop Orb of Annulment: [147.8946204 Greater Exalted Orb, 146.8946204 Orb of Annulment] risk 0
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1055966209 +(41–45)% to Fire Resistance
+  outcome 0.1055966209 +(41–45)% to Cold Resistance
+  outcome 0.1055966209 +(41–45)% to Lightning Resistance
+  outcome 0.1055966209 (29.1–33) Life Regeneration per second
+  loop Orb of Annulment: [68.07299655 Greater Exalted Orb, 68.07299655 Omen of Greater Exaltation, 134.1459931 Orb of Annulment] risk 0
+Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1982160555 (29.1–33) Life Regeneration per second
+  outcome 0.1585728444 +(31–33) to Strength
+  outcome 0.1585728444 +(31–33) to Dexterity
+  outcome 0.1585728444 +(23–24) to all Attributes
+Greater Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1982160555 (29.1–33) Life Regeneration per second
+  outcome 0.1585728444 +(31–33) to Strength
+  outcome 0.1585728444 +(31–33) to Dexterity
+  outcome 0.1585728444 +(23–24) to all Attributes
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -133,17 +285,39 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.09523809524 +(31–33) to Strength
   outcome 0.09523809524 +(31–33) to Dexterity
   loop Orb of Annulment: [97.95179181 Perfect Exalted Orb, 96.95179181 Orb of Annulment] risk 0
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.126984127 +(41–45)% to Cold Resistance
+  outcome 0.1015873016 +(23–24) to all Attributes
+  outcome 0.09523809524 +(31–33) to Strength
+  outcome 0.09523809524 +(31–33) to Dexterity
+  loop Orb of Annulment: [44.60212876 Perfect Exalted Orb, 44.60212876 Omen of Greater Exaltation, 87.20425753 Orb of Annulment] risk 0
+Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1810466761 +(23–24) to all Attributes
+  outcome 0.1697312588 +(31–33) to Strength
+  outcome 0.1697312588 +(31–33) to Dexterity
+  outcome 0.1697312588 (29.1–33) Life Regeneration per second
+Perfect Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1810466761 +(23–24) to all Attributes
+  outcome 0.1697312588 +(31–33) to Strength
+  outcome 0.1697312588 +(31–33) to Dexterity
+  outcome 0.1697312588 (29.1–33) Life Regeneration per second
 Chaos Orb [Chaos Orb]
   good 0.002091306367 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.0125478382 +(47–50) to Spirit
+  outcome 0.002091306367 +(47–50) to Spirit
   outcome 0.07814918787 (29.1–33) Life Regeneration per second
   outcome 0.0625193503 +(31–33) to Strength
   outcome 0.0625193503 +(31–33) to Dexterity
 Greater Chaos Orb [Greater Chaos Orb]
   good 0.003989944332 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.008977374746 +(47–50) to Spirit
+  outcome 0.003989944332 +(47–50) to Spirit
   outcome 0.07421705001 +(41–45)% to Fire Resistance
   outcome 0.07421705001 +(41–45)% to Cold Resistance
   outcome 0.07421705001 +(41–45)% to Lightning Resistance
@@ -157,14 +331,14 @@ Perfect Chaos Orb [Perfect Chaos Orb]
 Chaos Orb + Whittling [Chaos Orb, Omen of Whittling]
   good 0.002839900603 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Lowest rarity - lord - essence -/- echo False
-  outcome 0.01703940362 +(47–50) to Spirit
+  outcome 0.002839900603 +(47–50) to Spirit
   outcome 0.07099751509 +(80–89) to maximum Energy Shield
   outcome 0.07099751509 (29.1–33) Life Regeneration per second
   outcome 0.06389776358 +(120–149) to maximum Life
 Chaos Orb + Sinistral Erasure [Chaos Orb, Omen of Sinistral Erasure]
   good 0.002788408489 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Prefix rarity - lord - essence -/- echo False
-  outcome 0.01673045093 +(47–50) to Spirit
+  outcome 0.002788408489 +(47–50) to Spirit
   outcome 0.06971021222 +(80–89) to maximum Energy Shield
   outcome 0.06971021222 (29.1–33) Life Regeneration per second
   outcome 0.062739191 +(120–149) to maximum Life
@@ -178,6 +352,9 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -208,7 +385,7 @@ Ancient Collarbone [Ancient Collarbone]
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.002368966538 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.01421379923 +(47–50) to Spirit
+  outcome 0.002368966538 +(47–50) to Spirit
   outcome 0.0769914125 +(180–189) to maximum Mana
   outcome 0.05922416346 +(80–89) to maximum Energy Shield
   outcome 0.05922416346 (29.1–33) Life Regeneration per second
@@ -216,7 +393,7 @@ Ancient Collarbone [Ancient Collarbone]
 Стратегия: Annulment до одного мода, затем Greater Chaos Orb до цели [Orb of Annulment, Greater Chaos Orb]
   good 0.004481792717 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.01008403361 +(47–50) to Spirit
+  outcome 0.004481792717 +(47–50) to Spirit
   outcome 0.08963585434 +(180–189) to maximum Mana
   outcome 0.05602240896 +(41–45)% to Fire Resistance
   outcome 0.05602240896 +(41–45)% to Cold Resistance
@@ -239,6 +416,34 @@ Exalted Orb [Exalted Orb]
   outcome 0.06398862424 +(120–149) to maximum Life
   outcome 0.05687877711 +(31–33) to Dexterity
   loops: none computable
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.07109847138 +(80–89) to maximum Energy Shield
+  outcome 0.07109847138 (29.1–33) Life Regeneration per second
+  outcome 0.06398862424 +(120–149) to maximum Life
+  outcome 0.05687877711 +(31–33) to Dexterity
+  loops: none computable
+Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1242236025 (29.1–33) Life Regeneration per second
+  outcome 0.1118012422 +(120–149) to maximum Life
+  outcome 0.09937888199 +(31–33) to Dexterity
+  outcome 0.09937888199 +(31–33) to Intelligence
+Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Prefix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.8333333333 +(120–149) to maximum Life
+  outcome 0.08333333333 (7–8)% increased maximum Life
+  outcome 0.08333333333 (7–8)% increased maximum Mana
+Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.143472023 (29.1–33) Life Regeneration per second
+  outcome 0.1147776184 +(31–33) to Dexterity
+  outcome 0.1147776184 +(31–33) to Intelligence
+  outcome 0.1147776184 +(41–45)% to Fire Resistance
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -247,6 +452,34 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.06835269993 +(41–45)% to Lightning Resistance
   outcome 0.06835269993 +(80–89) to maximum Energy Shield
   loops: none computable
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.06835269993 +(41–45)% to Fire Resistance
+  outcome 0.06835269993 +(41–45)% to Cold Resistance
+  outcome 0.06835269993 +(41–45)% to Lightning Resistance
+  outcome 0.06835269993 +(80–89) to maximum Energy Shield
+  loops: none computable
+Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.110619469 +(41–45)% to Fire Resistance
+  outcome 0.110619469 +(41–45)% to Cold Resistance
+  outcome 0.110619469 +(41–45)% to Lightning Resistance
+  outcome 0.110619469 (29.1–33) Life Regeneration per second
+Greater Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Prefix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.7692307692 +(120–149) to maximum Life
+  outcome 0.1153846154 (7–8)% increased maximum Life
+  outcome 0.1153846154 (7–8)% increased maximum Mana
+Greater Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.125 +(41–45)% to Fire Resistance
+  outcome 0.125 +(41–45)% to Cold Resistance
+  outcome 0.125 +(41–45)% to Lightning Resistance
+  outcome 0.125 (29.1–33) Life Regeneration per second
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -255,17 +488,45 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.06597938144 +(23–24) to all Attributes
   outcome 0.0618556701 +(31–33) to Dexterity
   loops: none computable
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.0824742268 +(41–45)% to Cold Resistance
+  outcome 0.0824742268 +(80–89) to maximum Energy Shield
+  outcome 0.06597938144 +(23–24) to all Attributes
+  outcome 0.0618556701 +(31–33) to Dexterity
+  loops: none computable
+Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1284109149 +(41–45)% to Cold Resistance
+  outcome 0.1027287319 +(23–24) to all Attributes
+  outcome 0.0963081862 +(31–33) to Dexterity
+  outcome 0.0963081862 +(31–33) to Intelligence
+Perfect Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Prefix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.625 +(120–149) to maximum Life
+  outcome 0.1875 (7–8)% increased maximum Life
+  outcome 0.1875 (7–8)% increased maximum Mana
+Perfect Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x1 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1431127013 +(41–45)% to Cold Resistance
+  outcome 0.114490161 +(23–24) to all Attributes
+  outcome 0.1073345259 +(31–33) to Dexterity
+  outcome 0.1073345259 +(31–33) to Intelligence
 Chaos Orb [Chaos Orb]
   good 0.000699056274 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.004194337644 +(47–50) to Spirit
+  outcome 0.000699056274 +(47–50) to Spirit
   outcome 0.0677532181 +(80–89) to maximum Energy Shield
   outcome 0.0677532181 (29.1–33) Life Regeneration per second
   outcome 0.06097789629 +(120–149) to maximum Life
 Greater Chaos Orb [Greater Chaos Orb]
   good 0.001350438893 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.003038487508 +(47–50) to Spirit
+  outcome 0.001350438893 +(47–50) to Spirit
   outcome 0.06485823447 +(41–45)% to Fire Resistance
   outcome 0.06485823447 +(41–45)% to Cold Resistance
   outcome 0.06485823447 +(41–45)% to Lightning Resistance
@@ -286,7 +547,7 @@ Chaos Orb + Whittling [Chaos Orb, Omen of Whittling]
 Chaos Orb + Sinistral Erasure [Chaos Orb, Omen of Sinistral Erasure]
   good 0.001398112548 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Prefix rarity - lord - essence -/- echo False
-  outcome 0.008388675288 +(47–50) to Spirit
+  outcome 0.001398112548 +(47–50) to Spirit
   outcome 0.0674943041 +(80–89) to maximum Energy Shield
   outcome 0.0674943041 (29.1–33) Life Regeneration per second
   outcome 0.06074487369 +(120–149) to maximum Life
@@ -300,6 +561,9 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -325,12 +589,12 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.07423904974 +(80–89) to maximum Energy Shield
   outcome 0.05939123979 +(31–33) to Dexterity
   outcome 0.05939123979 +(31–33) to Intelligence
-  outcome 0.05939123979 +(23–24) to all Attributes
+  outcome 0.05939123979 +(41–45)% to Fire Resistance
   loops: none computable
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.002368966538 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.01421379923 +(47–50) to Spirit
+  outcome 0.002368966538 +(47–50) to Spirit
   outcome 0.0769914125 +(180–189) to maximum Mana
   outcome 0.05922416346 +(80–89) to maximum Energy Shield
   outcome 0.05922416346 (29.1–33) Life Regeneration per second
@@ -338,7 +602,7 @@ Ancient Collarbone [Ancient Collarbone]
 Стратегия: Annulment до одного мода, затем Greater Chaos Orb до цели [Orb of Annulment, Greater Chaos Orb]
   good 0.004481792717 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.01008403361 +(47–50) to Spirit
+  outcome 0.004481792717 +(47–50) to Spirit
   outcome 0.08963585434 +(180–189) to maximum Mana
   outcome 0.05602240896 +(41–45)% to Fire Resistance
   outcome 0.05602240896 +(41–45)% to Cold Resistance

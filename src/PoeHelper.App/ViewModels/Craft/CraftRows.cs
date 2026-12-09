@@ -3,8 +3,25 @@ using System.Windows.Media;
 
 namespace PoeHelper.App.ViewModels.Craft;
 
-public sealed class CraftModRow
+public sealed class CraftModRow : System.ComponentModel.INotifyPropertyChanged
 {
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+
+    // Hovering the apply button of a step that removes a mod by a rule (Whittling...): this mod may be the one to go.
+    public bool Removal
+    {
+        get => _removal;
+        set
+        {
+            if (_removal == value)
+                return;
+            _removal = value;
+            PropertyChanged?.Invoke(this, new(nameof(RemovalVisibility)));
+        }
+    }
+    private bool _removal;
+    public Visibility RemovalVisibility => Removal ? Visibility.Visible : Visibility.Collapsed;
+
     public required AffixKind Kind { get; init; }
     public required IReadOnlyList<string> Lines { get; init; }
     public string Detail { get; init; } = "";
@@ -95,8 +112,21 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     public bool CanTarget => LadderKey != null;
     // Desecration does not count for this target (its slot is for something else).
     public bool IsNormalOnly { get; set; }
+    public bool IsFracture { get; set; }
     public IReadOnlyList<TierChoice> TierChoices { get; set; } = [];
-    public int SelectedTier { get; set; }
+    // Notifies: a tier tab (any / top 3 / top 2 / best) resets the picks of all rows.
+    public int SelectedTier
+    {
+        get => _selectedTier;
+        set
+        {
+            if (_selectedTier == value)
+                return;
+            _selectedTier = value;
+            PropertyChanged?.Invoke(this, new(nameof(SelectedTier)));
+        }
+    }
+    private int _selectedTier;
     public Visibility TierPickVisibility => IsTarget && TierChoices.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
     public bool HasRange { get; set; }
     public string MinValueText { get; set; } = "";
@@ -104,6 +134,10 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     public Visibility NormalOnlyVisibility =>
         IsTarget && SourceOptions.Any(o => o.Kind == SourceKind.Desecration) && SourceOptions.Any(o => o.Kind != SourceKind.Desecration)
             ? Visibility.Visible : Visibility.Collapsed;
+
+    // Fracturing fixes a mod that orbs rolled, not an essence or a lord mod.
+    public Visibility FractureVisibility =>
+        IsTarget && SourceOptions.Any(o => o.Kind == SourceKind.Orbs) ? Visibility.Visible : Visibility.Collapsed;
 
     public string Key => $"{Group.Order}|{Kind}|{Ladder}|{LadderKey}|{string.Join(",", SourceOptions.Select(o => o.Label))}";
 
@@ -114,8 +148,17 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
         IsTarget = on;
         PropertyChanged?.Invoke(this, new(nameof(IsTarget)));
         PropertyChanged?.Invoke(this, new(nameof(NormalOnlyVisibility)));
+        PropertyChanged?.Invoke(this, new(nameof(FractureVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(TierPickVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(MinValueVisibility)));
+    }
+
+    public void SetFracture(bool on)
+    {
+        if (IsFracture == on)
+            return;
+        IsFracture = on;
+        PropertyChanged?.Invoke(this, new(nameof(IsFracture)));
     }
 
     public void CopyFrom(CraftRow other)
@@ -134,6 +177,7 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
         Sources = other.Sources;
         IsTarget = other.IsTarget;
         IsNormalOnly = other.IsNormalOnly;
+        IsFracture = other.IsFracture;
         TierChoices = other.TierChoices;
         SelectedTier = other.SelectedTier;
         HasRange = other.HasRange;
