@@ -20,6 +20,17 @@ public partial class TextTests
     }
 
     [Fact]
+    public void EveryComboCurrencyAndStatusHasText()
+    {
+        Assert.All(CraftCombos.Currencies, c =>
+        {
+            Assert.NotEmpty(PhraseText.Template($"ComboCurrency_{c}"));
+            Assert.NotEmpty(PhraseText.Template($"ComboCurrencyHint_{c}"));
+        });
+        Assert.All(Enum.GetValues<ComboStatus>(), s => Assert.NotEqual(s.ToString(), s.Text()));
+    }
+
+    [Fact]
     public void EveryPageHasAName() =>
         Assert.All(ModPages.All, p => Assert.Matches("^[А-Яа-яЁё][^_]*$", p.Label.Text()));
 

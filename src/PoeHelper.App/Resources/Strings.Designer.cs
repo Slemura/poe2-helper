@@ -449,6 +449,12 @@ public static class Strings
     public static string Steps_SortTip => Get(nameof(Steps_SortTip));
     public static string Plan_Toggle => Get(nameof(Plan_Toggle));
     public static string Plan_ToggleTip => Get(nameof(Plan_ToggleTip));
+    public static string Combo_Button => Get(nameof(Combo_Button));
+    public static string Combo_ButtonTip => Get(nameof(Combo_ButtonTip));
+    public static string Combo_Title => Get(nameof(Combo_Title));
+    public static string Combo_Intro => Get(nameof(Combo_Intro));
+    public static string Combo_Plain => Get(nameof(Combo_Plain));
+    public static string Combo_Ignored => Get(nameof(Combo_Ignored));
     public static string Plan_Fold => Get(nameof(Plan_Fold));
     public static string Plan_Unfold => Get(nameof(Plan_Unfold));
     public static string Craft_RowsSplitterTip => Get(nameof(Craft_RowsSplitterTip));

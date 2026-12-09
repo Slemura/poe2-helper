@@ -4,14 +4,6 @@ public static class CraftCurrencies
 {
     public static string Tiered(string name, int tier) => tier switch { 1 => $"Greater {name}", 2 => $"Perfect {name}", _ => name };
 
-    public static string? LordOmen(string lord) => lord switch
-    {
-        "Kurgal" => "Omen of the Blackblooded",
-        "Amanamu" => "Omen of the Liege",
-        "Ulaman" => "Omen of the Sovereign",
-        _ => null,
-    };
-
     public static string? Bone(string itemClass) => itemClass switch
     {
         "Amulets" or "Rings" or "Belts" => "Collarbone",

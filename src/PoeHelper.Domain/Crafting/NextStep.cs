@@ -59,9 +59,8 @@ public static class NextStep
             results.Add(adds.Add(name, [name], min, null, rarity: "Magic"));
         }
         ctx.State = normal;
-        results.Add(adds.Alchemy());
-        results.Add(adds.AlchemyFill(AffixKind.Prefix));
-        results.Add(adds.AlchemyFill(AffixKind.Suffix));
+        foreach (var combo in Computed(ComboCurrency.Alchemy))
+            results.Add(combo.Side is { } side ? adds.AlchemyFill(side) : adds.Alchemy());
         return results;
     }
 
@@ -79,12 +78,10 @@ public static class NextStep
         {
             var name = CraftCurrencies.Tiered("Regal Orb", tier);
             ctx.State = magic with { MaxPrefixes = 3, MaxSuffixes = 3 };
-            results.Add(adds.Add(name, [name], min, null, rarity: "Rare"));
-            results.Add(adds.Add($"{name} + Sinistral Coronation", [name, "Omen of Sinistral Coronation"], min, AffixKind.Prefix, rarity: "Rare"));
-            results.Add(adds.Add($"{name} + Dextral Coronation", [name, "Omen of Dextral Coronation"], min, AffixKind.Suffix, rarity: "Rare"));
-            foreach (var (side, kind) in Sides)
-                results.Add(adds.Homogenising($"{name} + Homogenising Coronation{side.Label("Coronation")}",
-                    [name, "Omen of Homogenising Coronation", .. side.Omen("Coronation")], min, rarity: "Rare", only: kind));
+            foreach (var combo in Computed(ComboCurrency.Regal))
+                results.Add(combo.Has(OmenRole.Pool)
+                    ? adds.Homogenising(combo.Label(name), combo.Currencies(name), min, rarity: "Rare", only: combo.Side)
+                    : adds.Add(combo.Label(name), combo.Currencies(name), min, combo.Side, rarity: "Rare"));
             ctx.State = magic;
         }
         return results;
@@ -97,13 +94,13 @@ public static class NextStep
         foreach (var (tier, min) in RareOrbLevels)
         {
             var name = CraftCurrencies.Tiered("Exalted Orb", tier);
-            results.Add(adds.Add(name, [name], min, null, noSlot));
-            results.Add(adds.Add($"{name} + Sinistral Exaltation", [name, "Omen of Sinistral Exaltation"], min, AffixKind.Prefix, noSlot));
-            results.Add(adds.Add($"{name} + Dextral Exaltation", [name, "Omen of Dextral Exaltation"], min, AffixKind.Suffix, noSlot));
-            results.Add(adds.GreaterExaltation(name, min));
-            foreach (var (side, kind) in Sides)
-                results.Add(adds.Homogenising($"{name} + Homogenising Exaltation{side.Label("Exaltation")}",
-                    [name, "Omen of Homogenising Exaltation", .. side.Omen("Exaltation")], min, noSlot, only: kind));
+            foreach (var combo in Computed(ComboCurrency.Exalted))
+            {
+                var (label, currencies) = (combo.Label(name), combo.Currencies(name));
+                results.Add(combo.Has(OmenRole.Pool) ? adds.Homogenising(label, currencies, min, noSlot, only: combo.Side)
+                    : combo.Has(OmenRole.Count) ? adds.GreaterExaltation(label, currencies, min, combo.Side)
+                    : adds.Add(label, currencies, min, combo.Side, noSlot));
+            }
         }
         results.AddRange(removals.ChaosTiers(RareOrbLevels));
         results.AddRange(removals.OmenChaosAndAnnulments());
@@ -121,21 +118,9 @@ public static class NextStep
                 : divine.Chance <= 0 ? Phrase.Of(PhraseKey.ThresholdAboveTier) : null,
                 [], true, Spec: new StepSpec(StepAction.Divine));
 
+    internal static IEnumerable<CraftCombo> Computed(ComboCurrency currency) => CraftCombos.For(currency).Where(c => c.Computed);
+
     // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable.
-    // Homogenising alone, or with the Sinistral / Dextral omen of the same orb.
-    private sealed record Side(string? Name)
-    {
-        public string Label(string of) => Name == null ? "" : $" + {Name} {of}";
-        public string[] Omen(string of) => Name == null ? [] : [$"Omen of {Name} {of}"];
-    }
-
-    private static readonly (Side Side, AffixKind? Kind)[] Sides =
-    [
-        (new Side(null), null),
-        (new Side("Sinistral"), AffixKind.Prefix),
-        (new Side("Dextral"), AffixKind.Suffix),
-    ];
-
     private static List<StepResult> WithoutUselessOmens(List<StepResult> results)
     {
         var byLabel = results.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.First());

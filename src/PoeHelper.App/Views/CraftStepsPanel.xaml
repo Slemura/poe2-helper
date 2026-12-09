@@ -19,6 +19,9 @@
                     <ListBoxItem Content="{x:Static res:Strings.Steps_SortChance}" Padding="8,4"/>
                     <ListBoxItem Content="{x:Static res:Strings.Steps_SortAttempt}" Padding="8,4"/>
                 </ListBox>
+                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Combo_Button}" Click="OnCatalogClick"
+                        ToolTip="{x:Static res:Strings.Combo_ButtonTip}" Style="{StaticResource MaterialDesignFlatButton}"
+                        Padding="8,2" Height="28" Margin="0,0,8,0" VerticalAlignment="Center"/>
                 <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Plan_Toggle}" IsChecked="{Binding Plan.Enabled}"
                           ToolTip="{x:Static res:Strings.Plan_ToggleTip}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <Button DockPanel.Dock="Right" Content="{Binding State.TablesToggleText}" Command="{Binding State.ToggleTablesCommand}"

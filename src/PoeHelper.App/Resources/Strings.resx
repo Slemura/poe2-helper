@@ -1332,4 +1332,22 @@
   <data name="Steps_SortTip" xml:space="preserve">
     <value>Порядок действий: по цене за попадание, по шансу попасть в цель или по цене одной попытки. Недоступные действия всегда внизу.</value>
   </data>
+  <data name="Combo_Button" xml:space="preserve">
+    <value>Справочник</value>
+  </data>
+  <data name="Combo_ButtonTip" xml:space="preserve">
+    <value>Все сочетания валюты и оменов, из которых строятся шаги: что каждое делает и какие не считаются.</value>
+  </data>
+  <data name="Combo_Title" xml:space="preserve">
+    <value>Справочник комбинаций</value>
+  </data>
+  <data name="Combo_Intro" xml:space="preserve">
+    <value>Шаги крафта строятся из этого списка: к валюте добавляется не больше одного омена каждого вида (сторона, два мода, пул, переролл). «Не считается» — игра, возможно, позволяет такое сочетание, но как омены действуют вместе, неизвестно.</value>
+  </data>
+  <data name="Combo_Plain" xml:space="preserve">
+    <value>без оменов</value>
+  </data>
+  <data name="Combo_Ignored" xml:space="preserve">
+    <value>Омены, которые не учитываются</value>
+  </data>
 </root>

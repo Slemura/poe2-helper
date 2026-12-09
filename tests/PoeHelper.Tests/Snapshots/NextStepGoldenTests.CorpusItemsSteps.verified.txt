@@ -576,6 +576,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -759,6 +765,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -892,6 +904,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1025,6 +1043,22 @@ Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
   outcome 0.1064962726 +(125–149) to maximum Mana
   outcome 0.09584664537 Allies in your Presence Regenerate (23.1–29) Life per second
   loop Orb of Annulment: [6.03050922 Exalted Orb, 6.03050922 Omen of Greater Exaltation, 10.06101844 Orb of Annulment] risk 0
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0.4113391447 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Prefix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1122994652 Allies in your Presence deal (75–89)% increased Damage
+  outcome 0.09893048128 Allies in your Presence deal (16–20) to (25–31) added Attack Cold Damage
+  outcome 0.2673796791 +(125–149) to maximum Mana
+  outcome 0.1122994652 (51–55)% increased Spirit
+  loop Orb of Annulment: [2.431083968 Exalted Orb, 2.431083968 Omen of Greater Exaltation, 2.431083968 Omen of Sinistral Exaltation, 2.862167936 Orb of Annulment] risk 0
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1592920354 Allies in your Presence Regenerate (23.1–29) Life per second
+  outcome 0.09292035398 +(28–30) to Intelligence
+  outcome 0.08849557522 35% reduced Attribute Requirements
+  outcome 0.08849557522 (50–59)% increased Mana Regeneration Rate
+  loops: none computable
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.06157965194 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1057,6 +1091,22 @@ Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater E
   outcome 0.1338688086 +(125–149) to maximum Mana
   outcome 0.1070950469 Allies in your Presence Regenerate (23.1–29) Life per second
   loop Orb of Annulment: [8.082307628 Greater Exalted Orb, 8.082307628 Omen of Greater Exaltation, 14.16461526 Orb of Annulment] risk 0
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0.3381815691 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Prefix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1197183099 Allies in your Presence deal (16–20) to (25–31) added Attack Cold Damage
+  outcome 0.04225352113 Allies in your Presence deal (75–89)% increased Damage
+  outcome 0.3521126761 +(125–149) to maximum Mana
+  outcome 0.1197183099 Allies in your Presence deal (10–15) to (18–26) added Attack Physical Damage
+  loop Orb of Annulment: [2.956991426 Greater Exalted Orb, 2.956991426 Omen of Greater Exaltation, 2.956991426 Omen of Sinistral Exaltation, 3.913982851 Orb of Annulment] risk 0
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1727861771 Allies in your Presence Regenerate (23.1–29) Life per second
+  outcome 0.1295896328 35% reduced Attribute Requirements
+  outcome 0.1036717063 Allies in your Presence have +(15–16)% to all Elemental Resistances
+  outcome 0.09719222462 +(28–30) to Intelligence
+  loops: none computable
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0.06588235294 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1089,6 +1139,22 @@ Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater E
   outcome 0.1411764706 +(125–149) to maximum Mana
   outcome 0.09411764706 35% reduced Attribute Requirements
   loop Orb of Annulment: [7.553251074 Perfect Exalted Orb, 7.553251074 Omen of Greater Exaltation, 13.10650215 Orb of Annulment] risk 0
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0.3507226739 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Prefix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1428571429 Allies in your Presence deal (16–20) to (25–31) added Attack Cold Damage
+  outcome 0.02380952381 Allies in your Presence deal (75–89)% increased Damage
+  outcome 0.3571428571 +(125–149) to maximum Mana
+  outcome 0.1428571429 Allies in your Presence deal (10–15) to (18–26) added Attack Physical Damage
+  loop Orb of Annulment: [2.851255634 Perfect Exalted Orb, 2.851255634 Omen of Greater Exaltation, 2.851255634 Omen of Sinistral Exaltation, 3.702511269 Orb of Annulment] risk 0
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1556420233 35% reduced Attribute Requirements
+  outcome 0.1556420233 Allies in your Presence Regenerate (23.1–29) Life per second
+  outcome 0.1245136187 Allies in your Presence have +(15–16)% to all Elemental Resistances
+  outcome 0.1167315175 +(28–30) to Intelligence
+  loops: none computable
 Chaos Orb [Chaos Orb]
   good 0 (цель) risk 0 repeatable True approximate False
   unavailable: нечего убирать
@@ -1269,6 +1335,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1344,6 +1416,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1447,6 +1525,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1550,6 +1634,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1653,6 +1743,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1756,6 +1852,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1859,6 +1961,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -1995,6 +2103,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2195,6 +2309,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2357,6 +2477,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2519,6 +2645,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2663,6 +2795,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2812,6 +2950,12 @@ Orb of Annulment [Orb of Annulment]
 Orb of Annulment + Greater Annulment [Orb of Annulment, Omen of Greater Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Sinistral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Sinistral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Prefix rarity - lord - essence -/- echo False
+Orb of Annulment + Greater Annulment + Dextral Annulment [Orb of Annulment, Omen of Greater Annulment, Omen of Dextral Annulment]
+  good 1 (убрать лишнее) risk 0 repeatable False approximate False
+  spec: Annul min 0 only - x2 remove Suffix rarity - lord - essence -/- echo False
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False

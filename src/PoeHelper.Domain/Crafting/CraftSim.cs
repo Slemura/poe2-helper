@@ -101,7 +101,7 @@ public static partial class CraftSim
                 if (spec.Lord is { } lord)
                 {
                     // Lord omen: three different mods of that lord, equally likely as their weights are unknown.
-                    var lordMods = ModCandidates.Lord(pool, ilvl, Taken(), Free, spec.MinLevel, lord);
+                    var lordMods = ModCandidates.Lord(pool, ilvl, Taken(), k => Free(k) && (spec.Only == null || k == spec.Only), spec.MinLevel, lord);
                     if (lordMods.Count == 0)
                         return new SimResult(item, Phrase.Of(PhraseKey.NoLordMods, lord));
                     sample = lordMods[rng.Next(lordMods.Count)];

@@ -63,21 +63,21 @@ internal sealed class AddSteps(StepContext ctx, MissLoops loops, ExaltOutcomes e
         return new StepResult(label, currencies, hits / (double)runs, 0, StepGoal.Target, null, [], false, Approximate: true, Spec: spec);
     }
 
-    public StepResult GreaterExaltation(string orb, int min)
+    // Greater Exaltation: two mods; with Sinistral/Dextral Exaltation both go to that side.
+    public StepResult GreaterExaltation(Phrase label, string[] currencies, int min, AffixKind? only)
     {
         var state = ctx.State;
-        var label = $"{orb} + Greater Exaltation";
-        string[] currencies = [orb, "Omen of Greater Exaltation"];
-        var freeSlots = ctx.MaxPrefixes - state.Count(AffixKind.Prefix) + ctx.MaxSuffixes - state.Count(AffixKind.Suffix);
+        int FreeOf(AffixKind kind) => (kind == AffixKind.Prefix ? ctx.MaxPrefixes : ctx.MaxSuffixes) - state.Count(kind);
+        var freeSlots = only is { } side ? FreeOf(side) : FreeOf(AffixKind.Prefix) + FreeOf(AffixKind.Suffix);
         if (freeSlots < 2)
             return new StepResult(label, currencies, 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NeedTwoFreeSlots), [], false);
-        if (ctx.AddOne(state, min, null) is not { } first)
+        if (ctx.AddOne(state, min, only) is not { } first)
             return new StepResult(label, currencies, 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NoSuitableMods), [], false);
-        var good = exalts.TwoModsHit(state, min);
-        var outcomes = ctx.Memo($"two|{min}", s => exalts.TwoMods(s, min));
+        var good = exalts.TwoModsHit(state, min, only);
+        var outcomes = ctx.Memo($"two|{min}|{only}", s => exalts.TwoMods(s, min, only));
         return new StepResult(label, currencies, good, 0, StepGoal.Target, null, ctx.Top(first.Dist), false,
-            Spec: new StepSpec(StepAction.Add, min, Count: 2),
-            Loops: StepContext.Loops(loops.Annul(currencies, outcomes, loops.AnnulRisk(2)), loops.ByKind(currencies, outcomes, null)));
+            Spec: new StepSpec(StepAction.Add, min, only, Count: 2),
+            Loops: StepContext.Loops(loops.Annul(currencies, outcomes, loops.AnnulRisk(2)), loops.ByKind(currencies, outcomes, only)));
     }
 
     public StepResult Alchemy()

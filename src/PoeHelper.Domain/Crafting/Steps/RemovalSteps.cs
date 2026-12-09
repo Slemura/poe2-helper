@@ -41,17 +41,15 @@ internal sealed class RemovalSteps(StepContext ctx)
             Spec: new StepSpec(StepAction.Annul, Remove: rule));
     }
 
-    // Omen of Greater Annulment: two random mods go; the risk is that either is a target.
-    private StepResult GreaterAnnul(List<PresentMod> removable)
+    // Omen of Greater Annulment: two random mods go (of one side with Sinistral/Dextral Annulment); the risk is that either is a target.
+    private StepResult GreaterAnnul(Phrase label, string[] currencies, List<PresentMod> removable, RemoveRule rule)
     {
-        Phrase label = "Orb of Annulment + Greater Annulment";
-        string[] currencies = ["Orb of Annulment", "Omen of Greater Annulment"];
         if (removable.Count < 2)
             return new StepResult(label, currencies, 0, 0, StepGoal.RemoveExtra, Phrase.Of(PhraseKey.NeedTwoRemovable), [], false);
         double n = removable.Count, junk = removable.Count(r => !ctx.IsTarget(r));
         var safe = junk * (junk - 1) / (n * (n - 1));
         return new StepResult(label, currencies, safe, 1 - safe, StepGoal.RemoveExtra, null, [], false,
-            Spec: new StepSpec(StepAction.Annul, Count: 2));
+            Spec: new StepSpec(StepAction.Annul, Count: 2, Remove: rule));
     }
 
     public StepResult Fracture()
@@ -76,20 +74,33 @@ internal sealed class RemovalSteps(StepContext ctx)
         }
     }
 
+    // Chaos Orb with omens (the plain tiers are ChaosTiers) and every Orb of Annulment combination.
     public IEnumerable<StepResult> OmenChaosAndAnnulments()
     {
         var removable = ctx.Removable;
-        var lowest = removable.Count == 0 ? [] : removable.Where(m => m.Level == removable.Min(x => x.Level)).ToList();
-        var prefixes = removable.Where(m => m.Kind == AffixKind.Prefix).ToList();
-        var suffixes = removable.Where(m => m.Kind == AffixKind.Suffix).ToList();
-        yield return Chaos("Chaos Orb + Whittling", ["Chaos Orb", "Omen of Whittling"], 0, lowest, RemoveRule.Lowest);
-        yield return Chaos("Chaos Orb + Sinistral Erasure", ["Chaos Orb", "Omen of Sinistral Erasure"], 0, prefixes, RemoveRule.Prefix);
-        yield return Chaos("Chaos Orb + Dextral Erasure", ["Chaos Orb", "Omen of Dextral Erasure"], 0, suffixes, RemoveRule.Suffix);
-
-        yield return Annul("Orb of Annulment", ["Orb of Annulment"], removable, RemoveRule.Any);
-        yield return Annul("Orb of Annulment + Sinistral Annulment", ["Orb of Annulment", "Omen of Sinistral Annulment"], prefixes, RemoveRule.Prefix);
-        yield return Annul("Orb of Annulment + Dextral Annulment", ["Orb of Annulment", "Omen of Dextral Annulment"], suffixes, RemoveRule.Suffix);
-        yield return GreaterAnnul(removable);
-        yield return Annul("Orb of Annulment + Light", ["Orb of Annulment", "Omen of Light"], removable.Where(m => m.Desecrated).ToList(), RemoveRule.Desecrated);
+        (List<PresentMod> Mods, RemoveRule Rule) Pick(CraftCombo combo)
+        {
+            if (combo.Has(OmenRole.Which))
+                return combo.Currency == ComboCurrency.Chaos
+                    ? (removable.Count == 0 ? [] : removable.Where(m => m.Level == removable.Min(x => x.Level)).ToList(), RemoveRule.Lowest)
+                    : (removable.Where(m => m.Desecrated).ToList(), RemoveRule.Desecrated);
+            return combo.Side switch
+            {
+                AffixKind.Prefix => (removable.Where(m => m.Kind == AffixKind.Prefix).ToList(), RemoveRule.Prefix),
+                AffixKind.Suffix => (removable.Where(m => m.Kind == AffixKind.Suffix).ToList(), RemoveRule.Suffix),
+                _ => (removable, RemoveRule.Any),
+            };
+        }
+        foreach (var combo in NextStep.Computed(ComboCurrency.Chaos).Where(c => c.Omens.Count > 0))
+        {
+            var (mods, rule) = Pick(combo);
+            yield return Chaos(combo.Label("Chaos Orb"), combo.Currencies("Chaos Orb"), 0, mods, rule);
+        }
+        foreach (var combo in NextStep.Computed(ComboCurrency.Annulment))
+        {
+            var (mods, rule) = Pick(combo);
+            var (label, currencies) = (combo.Label("Orb of Annulment"), combo.Currencies("Orb of Annulment"));
+            yield return combo.Has(OmenRole.Count) ? GreaterAnnul(label, currencies, mods, rule) : Annul(label, currencies, mods, rule);
+        }
     }
 }
