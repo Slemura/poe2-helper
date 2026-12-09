@@ -358,7 +358,7 @@
     <value>песочница не дошла до цели</value>
   </data>
   <data name="NoSafeAction" xml:space="preserve">
-    <value>дальше ни одно действие не даёт цель без риска снять уже собранные</value>
+    <value>дальше нет действия, риск которого окупается: собранные цели снимались бы слишком часто или их нечем вернуть</value>
   </data>
   <data name="NoCurrencyPrices" xml:space="preserve">
     <value>нет цен poe.ninja на нужную валюту</value>

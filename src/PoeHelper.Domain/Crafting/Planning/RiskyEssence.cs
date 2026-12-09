@@ -117,7 +117,7 @@ internal static class RiskyEssence
         {
             var key = $"{lost}#{string.Join("|", after.Item.Mods.Select(m => $"{m.Origin}{m.Kind}{m.Name ?? string.Join("/", m.Lines)}"))}";
             if (!backs.TryGetValue(key, out var back))
-                backs[key] = back = PlanChoices.ForStage(after, full, new HashSet<string> { lost }, price, out _, risky: false);
+                backs[key] = back = PlanChoices.ForStage(after, full, new HashSet<string> { lost }, price, out _, risky: false, depth: PlanChoices.MaxDepth);
             if (back is not { Cost: { } c })
                 return null;
             cost += c * n / total;

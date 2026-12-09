@@ -2,6 +2,23 @@ namespace PoeHelper.Domain.Crafting;
 
 public sealed partial class StageRunner
 {
+    // A target the attempt cannot roll (an essence, a lord mod) that an annulment stripped is brought back at once, as priced.
+    private Flow AnnulLoop()
+    {
+        var had = NextStep.ReachedLadders(A(_item), _target);
+        var flow = AnnulLoopStep();
+        if (flow != Flow.Next)
+            return flow;
+        var normal = _start.Pool.Normal.Select(m => m.LadderKey).ToHashSet();
+        var lost = had.Except(NextStep.ReachedLadders(A(_item), _target)).Where(l => !normal.Contains(l)).ToHashSet();
+        if (lost.Count == 0)
+            return flow;
+        if (_depth > 0 || !Recover(lost))
+            return Flow.Failed;
+        _reached = R(_item);
+        return R(_item) > _startReached ? Flow.Done : Flow.Next;
+    }
+
     // ClearSlot: annul a mod of FillKind (any mod, when no target can be stripped) until that kind has FillTo free slots;
     // a stripped target comes back first.
     private Flow ClearSlot()

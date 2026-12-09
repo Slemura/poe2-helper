@@ -157,11 +157,12 @@ public sealed partial class StageRunner
         return ReferenceEquals(before, _item) ? Flow.Failed : lost.Count == 0 || Recover(lost) ? Flow.Done : Flow.Failed;
     }
 
-    // The cheapest safe action for the stripped targets, run as a nested stage; false when there is none.
+    // The cheapest safe action for the stripped targets, run as a nested stage; false when there is none. Bringing a target
+    // back with a risky action does not pay: its failed runs cost more than the safe way (GoalPlanGoldenTests "rare").
     private bool Recover(IReadOnlySet<string> lost)
     {
         if (_price == null || _depth >= 2 || ++_recoveries > _maxRecoveries ||
-            PlanChoices.ForStage(A(_item), _target, lost, _price, out var backTarget, risky: false) is not { } back ||
+            PlanChoices.ForStage(A(_item), _target, lost, _price, out var backTarget, risky: false, depth: _depth + 1) is not { } back ||
             Run(A(_item), back, backTarget, _rng, _price, _depth + 1, _ct) is not { } returned)
             return false;
         foreach (var (currency, count) in returned.Used)
@@ -183,7 +184,7 @@ public sealed partial class StageRunner
         return Flow.Check;
     }
 
-    private Flow AnnulLoop()
+    private Flow AnnulLoopStep()
     {
         if (_bone && _item.Mods.Any(m => m.Origin == ModOrigin.Desecrated))
         {

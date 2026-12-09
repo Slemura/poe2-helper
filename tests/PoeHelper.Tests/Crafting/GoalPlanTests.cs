@@ -77,7 +77,8 @@ public class GoalPlanTests
         Assert.True(row.Good > 0.99);
         Assert.Equal(1, AmuletLab.Reached(_lab.Apply(rare, row.Spec!), target));
         Assert.Equal(2, PlanTargets.MaxTargets(analysis, target));
-        Assert.Equal(2, plan.Stages.Count);
+        // One stage per target (a Fracturing stage that protects Spirit from the essence may come between).
+        Assert.Equal(2, plan.Stages.Count(s => s.GoalLadders.Count > 0));
         Assert.Null(plan.Stopped);
     }
 

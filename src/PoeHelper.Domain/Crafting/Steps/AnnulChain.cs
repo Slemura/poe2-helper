@@ -3,6 +3,8 @@ namespace PoeHelper.Domain.Crafting;
 // Markov chain over "how many junk prefixes/suffixes, which targets, is a desecrated miss on the item":
 // attempt; if the target count grew we are done, otherwise annul every junk mod added (or annul first when full).
 // Solving (I - Q)x = r gives the expected attempts and annulments.
+// A target the attempt cannot roll (an essence or a lord mod) that an annulment strips is brought back another way:
+// the state stays as it was and the strip is counted, so its recovery is priced by the plan.
 internal sealed class AnnulChain
 {
     private const int MaxStates = 400;
@@ -17,6 +19,8 @@ internal sealed class AnnulChain
     private readonly List<PresentMod> _junkSuffixes;
     private readonly int _targetCount;
     private readonly Dictionary<string, PresentMod> _byLadder;
+    private readonly HashSet<string> _unrollable;
+    private readonly List<Dictionary<string, double>> _strips = [];
     private readonly Dictionary<string, int> _keys = new();
     private readonly List<ChainNode> _states = [];
 
@@ -39,9 +43,11 @@ internal sealed class AnnulChain
         var targetMods = mods.Where(m => !m.Fractured && ctx.IsTarget(m)).ToList();
         _targetCount = targetMods.Count;
         _byLadder = targetMods.GroupBy(m => m.Ladder!).ToDictionary(g => g.Key, g => g.First());
+        var normal = ctx.Pool.Normal.Select(m => m.LadderKey).ToHashSet();
+        _unrollable = _byLadder.Keys.Where(l => !normal.Contains(l)).ToHashSet();
     }
 
-    public (double[] Tries, double[] Annuls, double[]? Suffix)? Solve()
+    public (double[] Tries, double[] Annuls, double[]? Suffix, IReadOnlyDictionary<string, double> Strips)? Solve()
     {
         Index(new ChainNode(_junkPrefixes.Count, _junkSuffixes.Count, [.. _byLadder.Keys.Order(StringComparer.Ordinal)], 0));
         for (var i = 0; i < _states.Count; i++)
@@ -58,10 +64,14 @@ internal sealed class AnnulChain
             foreach (var (j, q) in _rows[i])
                 m[i, j] -= q;
         }
-        if (LinearSolver.Solve(m, _byKind ? [[.. _tries], [.. _annuls], [.. _annulsSuffix]] : [[.. _tries], [.. _annuls]]) is not { } solved ||
-            solved[0][0] is not (> 0 and < 1e7))
+        var lost = _unrollable.Order(StringComparer.Ordinal).ToList();
+        double[][] rewards = [[.. _tries], [.. _annuls], .. _byKind ? new[] { _annulsSuffix.ToArray() } : [],
+            .. lost.Select(l => _strips.Select(s => s.GetValueOrDefault(l)).ToArray())];
+        if (LinearSolver.Solve(m, rewards) is not { } solved || solved[0][0] is not (> 0 and < 1e7))
             return null;
-        return (solved[0], solved[1], _byKind ? solved[2] : null);
+        var first = _byKind ? 3 : 2;
+        var strips = lost.Select((l, i) => (l, solved[first + i][0])).Where(x => x.Item2 > 1e-9).ToDictionary(x => x.l, x => x.Item2);
+        return (solved[0], solved[1], _byKind ? solved[2] : null, strips);
     }
 
     private void AddRow(ChainNode x)
@@ -71,6 +81,8 @@ internal sealed class AnnulChain
         AddJunk(concreteMods, _junkPrefixes, x.A, AffixKind.Prefix);
         AddJunk(concreteMods, _junkSuffixes, x.B, AffixKind.Suffix);
         var row = new Dictionary<int, double>();
+        var strips = new Dictionary<string, double>();
+        _strips.Add(strips);
         var outs = _desecrated && x.D != 0 ? null : _outcomes(_ctx.State with { Mods = concreteMods })?.ToList();
         if (outs is not { Count: > 0 })
         {
@@ -78,7 +90,7 @@ internal sealed class AnnulChain
             AffixKind? forced = _byKind ? ForcedKind(x) : null;
             _annuls.Add(forced == AffixKind.Suffix ? 0 : 1);
             _annulsSuffix.Add(forced == AffixKind.Suffix ? 1 : 0);
-            Go(row, 1, x, [forced]);
+            Go(row, strips, 1, x, [forced]);
             _rows.Add(row);
             return;
         }
@@ -91,12 +103,12 @@ internal sealed class AnnulChain
             {
                 expectedAnnuls += g.P * g.Ja;
                 expectedSuffix += g.P * g.Jb;
-                Go(row, g.P, g.Node, [.. Enumerable.Repeat<AffixKind?>(AffixKind.Prefix, g.Ja), .. Enumerable.Repeat<AffixKind?>(AffixKind.Suffix, g.Jb)]);
+                Go(row, strips, g.P, g.Node, [.. Enumerable.Repeat<AffixKind?>(AffixKind.Prefix, g.Ja), .. Enumerable.Repeat<AffixKind?>(AffixKind.Suffix, g.Jb)]);
             }
             else
             {
                 expectedAnnuls += g.P * (g.Ja + g.Jb);
-                Go(row, g.P, g.Node, Enumerable.Repeat<AffixKind?>(null, g.Ja + g.Jb));
+                Go(row, strips, g.P, g.Node, Enumerable.Repeat<AffixKind?>(null, g.Ja + g.Jb));
             }
         }
         _tries.Add(1);
@@ -124,11 +136,21 @@ internal sealed class AnnulChain
         return grouped;
     }
 
-    private void Go(Dictionary<int, double> row, double p, ChainNode to, IEnumerable<AffixKind?> annulments)
+    private void Go(Dictionary<int, double> row, Dictionary<string, double> strips, double p, ChainNode to, IEnumerable<AffixKind?> annulments)
     {
         var dist = new List<(double P, ChainNode S)> { (p, to) };
         foreach (var kind in annulments)
             dist = dist.SelectMany(d => Annul(d.S, kind).Select(a => (d.P * a.P, a.S))).ToList();
+        // A stripped target the attempt cannot roll comes back by its recovery: the state keeps it.
+        dist = dist.Select(d =>
+        {
+            foreach (var l in _unrollable.Where(l => to.T.Contains(l) && !d.S.T.Contains(l)))
+            {
+                strips[l] = strips.GetValueOrDefault(l) + d.P;
+                d.S = d.S with { T = [.. d.S.T.Append(l).Order(StringComparer.Ordinal)] };
+            }
+            return d;
+        }).ToList();
         foreach (var (q, s2) in dist)
         {
             var j = Index(s2);

@@ -62,7 +62,7 @@ public static class ClearSlot
             // Priced on one stripped target: the item it leaves has the freed slot for it.
             var lost = targets[0];
             var without = CraftAnalysis.Create(current.Item with { Mods = current.Item.Mods.Where((_, i) => i != lost.i).ToList() }, current.Pool);
-            if (PlanChoices.ForStage(without, target, new HashSet<string> { lost.m.Match!.LadderKey }, price, out _, risky: false) is not { Cost: { } c } b)
+            if (PlanChoices.ForStage(without, target, new HashSet<string> { lost.m.Match!.LadderKey }, price, out _, risky: false, depth: PlanChoices.MaxDepth) is not { Cost: { } c } b)
                 return null;
             (back, backExpected) = (c, b.Expected);
         }

@@ -12,16 +12,16 @@ internal sealed class MissLoops(StepContext ctx)
     {
         if (new AnnulChain(ctx, outcomes, desecrated, byKind, only).Solve() is not { } solved)
             return null;
-        var (triesOut, annulsOut, suffixOut) = solved;
+        var (triesOut, annulsOut, suffixOut, strips) = solved;
         if (!byKind)
-            return new MissLoop("Orb of Annulment", [.. attempt.Select(c => (c, triesOut[0])), ("Orb of Annulment", annulsOut[0])], risk);
+            return new MissLoop("Orb of Annulment", [.. attempt.Select(c => (c, triesOut[0])), ("Orb of Annulment", annulsOut[0])], risk, strips);
         double prefixAnnuls = Math.Max(0, annulsOut[0]), suffixAnnuls = Math.Max(0, suffixOut![0]);
         List<(string, double)> spent = [.. attempt.Select(c => (c, triesOut[0])), ("Orb of Annulment", prefixAnnuls + suffixAnnuls)];
         if (prefixAnnuls > 1e-9)
             spent.Add(("Omen of Sinistral Annulment", prefixAnnuls));
         if (suffixAnnuls > 1e-9)
             spent.Add(("Omen of Dextral Annulment", suffixAnnuls));
-        return new MissLoop(KindLoop, spent, risk);
+        return new MissLoop(KindLoop, spent, risk, strips);
     }
 
     // Annulment by kind only pays off when targets are on the item; the first clean-up risks the target share of that kind.
