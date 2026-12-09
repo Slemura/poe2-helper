@@ -29,13 +29,11 @@ public class CraftCombosTests
 
     [Theory]
     [InlineData(ComboCurrency.Exalted, "X + Greater Exaltation + Sinistral Exaltation", ComboStatus.Computed)]
-    [InlineData(ComboCurrency.Exalted, "X + Homogenising Exaltation + Dextral Exaltation", ComboStatus.Computed)]
-    [InlineData(ComboCurrency.Exalted, "X + Homogenising Exaltation + Greater Exaltation", ComboStatus.Unverified)]
     [InlineData(ComboCurrency.Chaos, "X + Whittling + Sinistral Erasure", ComboStatus.Unverified)]
     [InlineData(ComboCurrency.Annulment, "X + Greater Annulment + Dextral Annulment", ComboStatus.Computed)]
     [InlineData(ComboCurrency.Annulment, "X + Light + Greater Annulment", ComboStatus.Pointless)]
     [InlineData(ComboCurrency.Bone, "X + Omen of the Liege + Sinistral Necromancy + Abyssal Echoes", ComboStatus.Computed)]
-    [InlineData(ComboCurrency.Regal, "X + Homogenising Coronation + Sinistral Coronation", ComboStatus.Computed)]
+    [InlineData(ComboCurrency.Regal, "X + Sinistral Coronation", ComboStatus.Computed)]
     public void CombinationStatus(ComboCurrency currency, string label, ComboStatus status) =>
         Assert.Equal(status, CraftCombos.For(currency).Single(c => c.Label("X") == label).Status);
 

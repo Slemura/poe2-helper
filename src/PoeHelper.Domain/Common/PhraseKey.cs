@@ -35,7 +35,6 @@ public enum PhraseKey
     NoFreeSlots,
     NoFreePrefix,
     NoFreeSuffix,
-    NoSameTypeMods,
     NeedTwoRemovable,
     NoSuitableMods,
     NeedTwoFreeSlots,
@@ -115,7 +114,6 @@ public enum PhraseKey
     TradeFirstNumber,
     OmenMaxPrefixes,
     OmenMaxSuffixes,
-    OmenSameType,
     OmenAddsPrefix,
     OmenAddsSuffix,
     OmenAddsTwo,
@@ -133,6 +131,7 @@ public enum PhraseKey
     OmenIgnoredUnique,
     OmenIgnoredWaystone,
     OmenIgnoredUnknown,
+    OmenIgnoredRemoved,
     ComboUnverified,
     ComboOneDesecrated,
 }

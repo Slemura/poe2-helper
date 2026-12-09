@@ -26,10 +26,7 @@ public static partial class CraftSim
 
         bool Free(AffixKind kind) => mods.Count(m => m.Mod.Kind == kind) < (kind == AffixKind.Prefix ? maxPrefixes : maxSuffixes);
         HashSet<string> Taken() => mods.Where(m => m.Match != null).SelectMany(m => m.Match!.Families).ToHashSet();
-        // Homogenising omens: only mods sharing a tag with a mod already on the item.
-        var sameTags = spec.SameType ? SameTypeTags(analysis) : null;
-        List<AffixMod> Candidates(int min, AffixKind? only) => ModCandidates.Normal(pool, ilvl, Taken(), Free, min, only)
-            .Where(m => sameTags == null || m.Tags.Any(sameTags.Contains)).ToList();
+        List<AffixMod> Candidates(int min, AffixKind? only) => ModCandidates.Normal(pool, ilvl, Taken(), Free, min, only);
 
         bool AddOne(int min, AffixKind? only)
         {
@@ -200,9 +197,6 @@ public static partial class CraftSim
     private static int Decimals(string number) => number.IndexOf('.') is var dot and >= 0 ? number.Length - dot - 1 : 0;
 
     // Fractured mods are never removed, as in NextStep.
-    public static HashSet<string> SameTypeTags(CraftAnalysis analysis) =>
-        analysis.Mods.Where(m => m.Match != null).SelectMany(m => m.Match!.Tags).ToHashSet();
-
     // Indexes of the item's mods (in analysis order) that a removal with this rule can take: Whittling, Erasure, omens of Annulment.
     public static IReadOnlyList<int> RemovalCandidates(CraftAnalysis analysis, RemoveRule rule)
     {

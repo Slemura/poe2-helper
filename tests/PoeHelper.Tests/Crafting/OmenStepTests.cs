@@ -9,41 +9,6 @@ public class OmenStepTests
     private CraftItem Rare() => _lab.RareOfTwoExalts(i => i.Mods.Count == 4);
 
     [Fact]
-    public void HomogenisingExaltationAddsOnlyModsSharingATag()
-    {
-        var item = Rare();
-        var tags = CraftSim.SameTypeTags(AmuletLab.Analyze(item));
-        var step = NextStep.Evaluate(AmuletLab.Analyze(item), AmuletLab.Target("to Spirit"))
-            .First(r => r.Label == "Exalted Orb + Homogenising Exaltation");
-
-        for (var i = 0; i < 50; i++)
-        {
-            var added = AmuletLab.Analyze(_lab.Apply(item, step.Spec!)).Mods[^1];
-            Assert.Contains(added.Match!.Tags, tags.Contains);
-        }
-    }
-
-    [Theory]
-    [InlineData("Exalted Orb + Homogenising Exaltation + Sinistral Exaltation", AffixKind.Prefix)]
-    [InlineData("Exalted Orb + Homogenising Exaltation + Dextral Exaltation", AffixKind.Suffix)]
-    public void HomogenisingExaltationTakesASide(string label, AffixKind kind)
-    {
-        var target = AmuletLab.Target("to Spirit", "to Fire Resistance");
-        StepResult? Step(CraftItem i) => NextStep.Evaluate(AmuletLab.Analyze(i), target).FirstOrDefault(r => r.Label == label);
-        static CraftItem Two(CraftItem i) => i with { Mods = i.Mods.Take(2).ToList() };
-        var item = Two(_lab.RareOfTwoExalts(i => Step(Two(i)) != null));
-        var tags = CraftSim.SameTypeTags(AmuletLab.Analyze(item));
-        var step = Step(item)!;
-
-        for (var i = 0; i < 30; i++)
-        {
-            var added = AmuletLab.Analyze(_lab.Apply(item, step.Spec!)).Mods[^1];
-            Assert.Equal(kind, added.Mod.Kind);
-            Assert.Contains(added.Match!.Tags, tags.Contains);
-        }
-    }
-
-    [Fact]
     public void GreaterAnnulmentRemovesTwoMods()
     {
         var item = Rare();

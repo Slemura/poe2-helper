@@ -663,9 +663,6 @@
   <data name="SandboxJewelBase" xml:space="preserve">
     <value>Песочница {0}</value>
   </data>
-  <data name="NoSameTypeMods" xml:space="preserve">
-    <value>нет модов того же типа, что уже на предмете</value>
-  </data>
   <data name="NeedTwoRemovable" xml:space="preserve">
     <value>нужно хотя бы два снимаемых мода</value>
   </data>
@@ -674,9 +671,6 @@
   </data>
   <data name="OmenMaxSuffixes" xml:space="preserve">
     <value>Alchemy даст максимум суффиксов</value>
-  </data>
-  <data name="OmenSameType" xml:space="preserve">
-    <value>мод того же типа (тега), что уже есть на предмете</value>
   </data>
   <data name="OmenAddsPrefix" xml:space="preserve">
     <value>добавит только префикс</value>
@@ -728,6 +722,9 @@
   </data>
   <data name="OmenIgnoredUnknown" xml:space="preserve">
     <value>на poe2db нет описания</value>
+  </data>
+  <data name="OmenIgnoredRemoved" xml:space="preserve">
+    <value>убран из игры</value>
   </data>
   <data name="ComboUnverified" xml:space="preserve">
     <value>как омены действуют вместе, неизвестно</value>

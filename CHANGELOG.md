@@ -3,6 +3,8 @@
 ## Не выпущено
 
 ### Крафт: справочник комбинаций
+- Омены Homogenising Exaltation и Homogenising Coronation убраны: их давно нет в игре. В справочнике они
+  в списке неучитываемых с пометкой «убран из игры».
 - Кнопка «Справочник» в шапке «Следующего шага» открывает список всех сочетаний валюты и оменов: что делает каждое,
   на какую редкость, какие тиры. Внизу — омены, которые не учитываются, и почему.
 - Шаги крафта теперь строятся из этого списка, а не перечисляются вручную: к валюте добавляется не больше одного
@@ -10,7 +12,7 @@
 - Новые сочетания в шагах и плане: Exalted + Greater Exaltation + Sinistral/Dextral Exaltation (два мода на одну
   сторону), Orb of Annulment + Greater Annulment + Sinistral/Dextral Annulment (два мода с одной стороны),
   кость + омен лорда + Sinistral/Dextral Necromancy (с Abyssal Echoes и без).
-- Сочетания, где неизвестно, как омены действуют вместе (Greater + Homogenising Exaltation, Whittling + Erasure),
+- Сочетания, где неизвестно, как омены действуют вместе (Whittling + Erasure),
   в справочнике видны, но не считаются; Omen of Light с другими оменами Annulment помечен бессмысленным.
 
 ### Крафт: план до всех целей
@@ -36,8 +38,6 @@
 
 ### Крафт: действия и омены
 - Новые омены в «Следующем шаге» и песочнице:
-  - Homogenising Exaltation и Homogenising Coronation: Exalted или Regal добавляет мод того же типа (с общим тегом),
-    что уже есть на предмете. Вместе с Sinistral/Dextral Exaltation (Coronation) — ещё и на выбранную сторону.
   - Sinistral/Dextral Coronation: Regal добавляет только префикс или только суффикс.
   - Sinistral/Dextral Alchemy: Alchemy даёт 3 префикса и 1 суффикс или наоборот. Шанс — по симуляции.
   - Greater Annulment: Annulment снимает два мода; риск — что хотя бы один из них цель.

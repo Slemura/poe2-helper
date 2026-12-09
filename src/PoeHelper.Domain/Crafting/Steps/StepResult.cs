@@ -15,4 +15,4 @@ public enum RemoveRule { Any, Lowest, Prefix, Suffix, Desecrated }
 
 public sealed record StepSpec(StepAction Action, int MinLevel = 0, AffixKind? Only = null, int Count = 1,
     RemoveRule Remove = RemoveRule.Any, string? Rarity = null, string? Lord = null, AffixMod? Essence = null, bool Echo = false,
-    bool SameType = false, AffixKind? Fill = null);
+    AffixKind? Fill = null);

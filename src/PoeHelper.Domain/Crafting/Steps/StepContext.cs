@@ -52,13 +52,10 @@ internal sealed class StepContext
     public List<AffixMod> Candidates(SlotState s, int minLevel, AffixKind? only) =>
         ModCandidates.Normal(Pool, Ilvl, s.Families, s.Free, minLevel, only);
 
-    // allow: a further limit on the mods (Homogenising omens).
-    public AddDistribution? AddOne(SlotState s, int minLevel, AffixKind? only, Func<AffixMod, bool>? hit = null, Func<AffixMod, bool>? allow = null)
+    public AddDistribution? AddOne(SlotState s, int minLevel, AffixKind? only, Func<AffixMod, bool>? hit = null)
     {
         hit ??= Hit;
         var c = Candidates(s, minLevel, only);
-        if (allow != null)
-            c = c.Where(allow).ToList();
         double total = c.Sum(m => m.Weight!.Value);
         if (total <= 0)
             return null;

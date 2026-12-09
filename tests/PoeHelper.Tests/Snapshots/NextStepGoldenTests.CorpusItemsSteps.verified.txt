@@ -44,23 +44,6 @@ Regal Orb + Dextral Coronation [Regal Orb, Omen of Dextral Coronation]
   outcome 0.1094091904 (50–59)% increased Mana Regeneration Rate
   outcome 0.1094091904 Minions have (41–45)% increased maximum Life
   outcome 0.09846827133 +(25–27) to Intelligence
-Regal Orb + Homogenising Coronation [Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.4347826087 +(125–149) to maximum Mana
-  outcome 0.2173913043 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2173913043 Minions have (41–45)% increased maximum Life
-  outcome 0.1304347826 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
-Regal Orb + Homogenising Coronation + Sinistral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Regal Orb + Homogenising Coronation + Dextral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.3846153846 (50–59)% increased Mana Regeneration Rate
-  outcome 0.3846153846 Minions have (41–45)% increased maximum Life
-  outcome 0.2307692308 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
 Greater Regal Orb [Greater Regal Orb]
   good 0.07578253707 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -82,21 +65,6 @@ Greater Regal Orb + Dextral Coronation [Greater Regal Orb, Omen of Dextral Coron
   outcome 0.1152737752 (50–59)% increased Mana Regeneration Rate
   outcome 0.1152737752 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1152737752 Allies in your Presence have (17–20)% increased Cast Speed
-Greater Regal Orb + Homogenising Coronation [Greater Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5555555556 +(125–149) to maximum Mana
-  outcome 0.2222222222 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2222222222 Minions have (41–45)% increased maximum Life
-Greater Regal Orb + Homogenising Coronation + Sinistral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Greater Regal Orb + Homogenising Coronation + Dextral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Perfect Regal Orb [Perfect Regal Orb]
   good 0.08115942029 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -118,21 +86,6 @@ Perfect Regal Orb + Dextral Coronation [Perfect Regal Orb, Omen of Dextral Coron
   outcome 0.1104972376 (50–59)% increased Mana Regeneration Rate
   outcome 0.1104972376 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1104972376 Allies in your Presence have (17–20)% increased Cast Speed
-Perfect Regal Orb + Homogenising Coronation [Perfect Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.6 +(125–149) to maximum Mana
-  outcome 0.2 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2 Minions have (41–45)% increased maximum Life
-Perfect Regal Orb + Homogenising Coronation + Sinistral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Perfect Regal Orb + Homogenising Coronation + Dextral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Стратегия: Regal, Annulment до одного мода, затем Chaos Orb до цели [Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.08671789243 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -203,23 +156,6 @@ Regal Orb + Dextral Coronation [Regal Orb, Omen of Dextral Coronation]
   outcome 0.1094091904 (50–59)% increased Mana Regeneration Rate
   outcome 0.1094091904 Minions have (41–45)% increased maximum Life
   outcome 0.09846827133 +(25–27) to Intelligence
-Regal Orb + Homogenising Coronation [Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.4347826087 +(125–149) to maximum Mana
-  outcome 0.2173913043 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2173913043 Minions have (41–45)% increased maximum Life
-  outcome 0.1304347826 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
-Regal Orb + Homogenising Coronation + Sinistral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Regal Orb + Homogenising Coronation + Dextral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.3846153846 (50–59)% increased Mana Regeneration Rate
-  outcome 0.3846153846 Minions have (41–45)% increased maximum Life
-  outcome 0.2307692308 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
 Greater Regal Orb [Greater Regal Orb]
   good 0.07578253707 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -241,21 +177,6 @@ Greater Regal Orb + Dextral Coronation [Greater Regal Orb, Omen of Dextral Coron
   outcome 0.1152737752 (50–59)% increased Mana Regeneration Rate
   outcome 0.1152737752 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1152737752 Allies in your Presence have (17–20)% increased Cast Speed
-Greater Regal Orb + Homogenising Coronation [Greater Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5555555556 +(125–149) to maximum Mana
-  outcome 0.2222222222 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2222222222 Minions have (41–45)% increased maximum Life
-Greater Regal Orb + Homogenising Coronation + Sinistral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Greater Regal Orb + Homogenising Coronation + Dextral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Perfect Regal Orb [Perfect Regal Orb]
   good 0.08115942029 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -277,21 +198,6 @@ Perfect Regal Orb + Dextral Coronation [Perfect Regal Orb, Omen of Dextral Coron
   outcome 0.1104972376 (50–59)% increased Mana Regeneration Rate
   outcome 0.1104972376 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1104972376 Allies in your Presence have (17–20)% increased Cast Speed
-Perfect Regal Orb + Homogenising Coronation [Perfect Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.6 +(125–149) to maximum Mana
-  outcome 0.2 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2 Minions have (41–45)% increased maximum Life
-Perfect Regal Orb + Homogenising Coronation + Sinistral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Perfect Regal Orb + Homogenising Coronation + Dextral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Стратегия: Regal, Annulment до одного мода, затем Chaos Orb до цели [Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.08671789243 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -362,23 +268,6 @@ Regal Orb + Dextral Coronation [Regal Orb, Omen of Dextral Coronation]
   outcome 0.1094091904 (50–59)% increased Mana Regeneration Rate
   outcome 0.1094091904 Minions have (41–45)% increased maximum Life
   outcome 0.09846827133 +(25–27) to Intelligence
-Regal Orb + Homogenising Coronation [Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.4347826087 +(125–149) to maximum Mana
-  outcome 0.2173913043 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2173913043 Minions have (41–45)% increased maximum Life
-  outcome 0.1304347826 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
-Regal Orb + Homogenising Coronation + Sinistral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Regal Orb + Homogenising Coronation + Dextral Coronation [Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.3846153846 (50–59)% increased Mana Regeneration Rate
-  outcome 0.3846153846 Minions have (41–45)% increased maximum Life
-  outcome 0.2307692308 (18–22)% increased Mana Regeneration Rate / 15% increased Light Radius
 Greater Regal Orb [Greater Regal Orb]
   good 0.07578253707 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -400,21 +289,6 @@ Greater Regal Orb + Dextral Coronation [Greater Regal Orb, Omen of Dextral Coron
   outcome 0.1152737752 (50–59)% increased Mana Regeneration Rate
   outcome 0.1152737752 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1152737752 Allies in your Presence have (17–20)% increased Cast Speed
-Greater Regal Orb + Homogenising Coronation [Greater Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5555555556 +(125–149) to maximum Mana
-  outcome 0.2222222222 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2222222222 Minions have (41–45)% increased maximum Life
-Greater Regal Orb + Homogenising Coronation + Sinistral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Greater Regal Orb + Homogenising Coronation + Dextral Coronation [Greater Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Perfect Regal Orb [Perfect Regal Orb]
   good 0.08115942029 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -436,21 +310,6 @@ Perfect Regal Orb + Dextral Coronation [Perfect Regal Orb, Omen of Dextral Coron
   outcome 0.1104972376 (50–59)% increased Mana Regeneration Rate
   outcome 0.1104972376 Allies in your Presence have (14–16)% increased Attack Speed
   outcome 0.1104972376 Allies in your Presence have (17–20)% increased Cast Speed
-Perfect Regal Orb + Homogenising Coronation [Perfect Regal Orb, Omen of Homogenising Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.6 +(125–149) to maximum Mana
-  outcome 0.2 (50–59)% increased Mana Regeneration Rate
-  outcome 0.2 Minions have (41–45)% increased maximum Life
-Perfect Regal Orb + Homogenising Coronation + Sinistral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Sinistral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 1 +(125–149) to maximum Mana
-Perfect Regal Orb + Homogenising Coronation + Dextral Coronation [Perfect Regal Orb, Omen of Homogenising Coronation, Omen of Dextral Coronation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
-  outcome 0.5 (50–59)% increased Mana Regeneration Rate
-  outcome 0.5 Minions have (41–45)% increased maximum Life
 Стратегия: Regal, Annulment до одного мода, затем Chaos Orb до цели [Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.08671789243 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -508,24 +367,6 @@ Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
   outcome 0.1463414634 +(30–49) to Stun Threshold
   outcome 0.1219512195 +(11–15)% to Cold Resistance
   loop Orb of Annulment: [6.177514793 Exalted Orb, 6.177514793 Omen of Greater Exaltation, 10.35502959 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0.1428571429 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1428571429 (6–13)% increased Evasion Rating / +(7–10) to maximum Life
-  outcome 0.2857142857 +(11–15)% to Cold Resistance
-  outcome 0.2857142857 +(11–15)% to Lightning Resistance
-  outcome 0.1428571429 (15–26)% increased Evasion Rating
-Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0.5 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.5 (6–13)% increased Evasion Rating / +(7–10) to maximum Life
-  outcome 0.5 (15–26)% increased Evasion Rating
-Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.4 +(11–15)% to Cold Resistance
-  outcome 0.4 +(11–15)% to Lightning Resistance
-  outcome 0.2 Gain Deflection Rating equal to (8–11)% of Evasion Rating
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   unavailable: нет модов уровня 35+ на ilvl 15
@@ -819,20 +660,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.1804123711 +(80–89) to maximum Mana
   outcome 0.1546391753 +(108–141) to Evasion Rating
   loop Orb of Annulment: [16.24444444 Exalted Orb, 15.24444444 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0.1510067114 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.08389261745 Adds (9–10) to (15–17) Cold damage to Attacks
-  outcome 0.06711409396 (18–22)% increased Cold Damage
-  outcome 0.2348993289 +(80–89) to maximum Mana
-  outcome 0.1677852349 Adds (5–7) to (9–13) Physical Damage to Attacks
-Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0.1510067114 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.08389261745 Adds (9–10) to (15–17) Cold damage to Attacks
-  outcome 0.06711409396 (18–22)% increased Cold Damage
-  outcome 0.2348993289 +(80–89) to maximum Mana
-  outcome 0.1677852349 Adds (5–7) to (9–13) Physical Damage to Attacks
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1041666667 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -841,20 +668,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.2083333333 +(80–89) to maximum Mana
   outcome 0.1666666667 +(168–236) to Accuracy Rating
   loop Orb of Annulment: [18.2 Greater Exalted Orb, 17.2 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0.1315789474 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.06578947368 Adds (9–10) to (15–17) Cold damage to Attacks
-  outcome 0.06578947368 (18–22)% increased Cold Damage
-  outcome 0.2631578947 +(80–89) to maximum Mana
-  outcome 0.2105263158 +(168–236) to Accuracy Rating
-Greater Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0.1315789474 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.06578947368 Adds (9–10) to (15–17) Cold damage to Attacks
-  outcome 0.06578947368 (18–22)% increased Cold Damage
-  outcome 0.2631578947 +(80–89) to maximum Mana
-  outcome 0.2105263158 +(168–236) to Accuracy Rating
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   unavailable: нет модов уровня 50+ на ilvl 53
@@ -2015,14 +1828,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.3225806452 +(312–351) to Armour
   outcome 0.2258064516 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [14.5 Exalted Orb, 13.5 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1463414634 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2031,14 +1836,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.3048780488 +(312–351) to Armour
   outcome 0.243902439 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.66666667 Greater Exalted Orb, 11.66666667 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Greater Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0.1509433962 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2047,14 +1844,6 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.2830188679 +(150–174) to maximum Life
   outcome 0.1886792453 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.25 Perfect Exalted Orb, 11.25 Orb of Annulment] risk 0
-Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Perfect Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Chaos Orb [Chaos Orb]
   good 0.09428536998 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2203,20 +1992,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
-Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2225,20 +2000,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
-Greater Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2247,20 +2008,6 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
-Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
-Perfect Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2371,20 +2118,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
-Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2393,20 +2126,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
-Greater Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2415,20 +2134,6 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
-Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
-Perfect Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2539,20 +2244,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.09442060086 (44–49)% increased Cast Speed
   outcome 0.08583690987 35% reduced Attribute Requirements
   loop Orb of Annulment: [10.72 Exalted Orb, 9.72 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
-Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.1454545455 Gain (36–45) Mana per enemy killed
-  outcome 0.1454545455 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1333333333 (44–49)% increased Cast Speed
-  outcome 0.09393939394 (90–109)% increased Critical Hit Chance for Spells
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2561,20 +2252,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1295896328 (90–104)% increased Mana Regeneration Rate
   outcome 0.1079913607 (44–49)% increased Cast Speed
   loop Orb of Annulment: [8.3 Greater Exalted Orb, 7.3 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
-Greater Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2120141343 (90–104)% increased Mana Regeneration Rate
-  outcome 0.2120141343 Gain (36–45) Mana per enemy killed
-  outcome 0.1766784452 (44–49)% increased Cast Speed
-  outcome 0.06183745583 (90–109)% increased Critical Hit Chance for Spells
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2583,20 +2260,6 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.1550387597 (90–104)% increased Mana Regeneration Rate
   outcome 0.1162790698 (44–49)% increased Cast Speed
   loop Orb of Annulment: [7.6 Perfect Exalted Orb, 6.6 Orb of Annulment] risk 0
-Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
-Perfect Exalted Orb + Homogenising Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Dextral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Suffix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 0.2848101266 Gain (36–45) Mana per enemy killed
-  outcome 0.253164557 (90–104)% increased Mana Regeneration Rate
-  outcome 0.1898734177 (44–49)% increased Cast Speed
-  outcome 0.04746835443 (90–109)% increased Critical Hit Chance for Spells
 Chaos Orb [Chaos Orb]
   good 0.03543222256 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2707,14 +2370,6 @@ Exalted Orb [Exalted Orb]
   outcome 0.3225806452 +(312–351) to Armour
   outcome 0.2258064516 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [14.5 Exalted Orb, 13.5 Orb of Annulment] risk 0
-Exalted Orb + Homogenising Exaltation [Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 0 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Greater Exalted Orb [Greater Exalted Orb]
   good 0.1463414634 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2723,14 +2378,6 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.3048780488 +(312–351) to Armour
   outcome 0.243902439 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.66666667 Greater Exalted Orb, 11.66666667 Orb of Annulment] risk 0
-Greater Exalted Orb + Homogenising Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Greater Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 35 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0.1509433962 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -2739,14 +2386,6 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.2830188679 +(150–174) to maximum Life
   outcome 0.1886792453 (101–151) to (152–220) Physical Thorns damage
   loop Orb of Annulment: [12.25 Perfect Exalted Orb, 11.25 Orb of Annulment] risk 0
-Perfect Exalted Orb + Homogenising Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
-Perfect Exalted Orb + Homogenising Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Homogenising Exaltation, Omen of Sinistral Exaltation]
-  good 0 (цель) risk 0 repeatable False approximate False
-  spec: Add min 50 only Prefix x1 remove Any rarity - lord - essence -/- echo False
-  outcome 1 +(150–174) to maximum Life
 Chaos Orb [Chaos Orb]
   good 0.09428536998 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False

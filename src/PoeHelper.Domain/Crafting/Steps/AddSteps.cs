@@ -29,23 +29,6 @@ internal sealed class AddSteps(StepContext ctx, MissLoops loops, ExaltOutcomes e
             Loops: missTakesSlot ? MissLoopsFor(currencies, minLevel, only, 1) : null);
     }
 
-    // Homogenising Exaltation / Coronation: the added mod shares a tag with a mod already on the item.
-    // only: with Sinistral/Dextral Exaltation or Coronation the mod also goes to that side.
-    public StepResult Homogenising(Phrase label, string[] currencies, int minLevel, Phrase? unavailable = null, string? rarity = null,
-        AffixKind? only = null)
-    {
-        if (unavailable != null)
-            return new StepResult(label, currencies, 0, 0, StepGoal.Target, unavailable, [], false);
-        var tags = CraftSim.SameTypeTags(ctx.Analysis);
-        if (only != null && !ctx.State.Free(only.Value))
-            return new StepResult(label, currencies, 0, 0, StepGoal.Target,
-                Phrase.Of(only == AffixKind.Prefix ? PhraseKey.NoFreePrefix : PhraseKey.NoFreeSuffix), [], false);
-        if (ctx.AddOne(ctx.State, minLevel, only, allow: m => m.Tags.Any(tags.Contains)) is not { } r)
-            return new StepResult(label, currencies, 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NoSameTypeMods), [], false);
-        return new StepResult(label, currencies, r.Hit, 0, StepGoal.Target, null, ctx.Top(r.Dist), false,
-            Spec: new StepSpec(StepAction.Add, minLevel, only, Rarity: rarity, SameType: true));
-    }
-
     // Sinistral / Dextral Alchemy: the most mods of that kind. Odds by simulation (the order of kinds is fixed).
     public StepResult AlchemyFill(AffixKind kind)
     {

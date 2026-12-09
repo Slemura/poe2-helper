@@ -4,7 +4,7 @@ namespace PoeHelper.Domain.Crafting;
 public enum ComboCurrency { Transmutation, Augmentation, Alchemy, Regal, Exalted, Chaos, Annulment, PerfectEssence, Bone }
 
 // What an omen changes. One omen of each role at most: two of a role contradict each other (Sinistral and Dextral).
-// The order is the order in labels: "Exalted Orb + Homogenising Exaltation + Sinistral Exaltation".
+// The order is the order in labels: "Exalted Orb + Greater Exaltation + Sinistral Exaltation".
 public enum OmenRole { Which, Pool, Count, Side, Reroll }
 
 public enum ComboStatus
@@ -47,11 +47,9 @@ public static class CraftCombos
         Omen("Sinistral Alchemy", ComboCurrency.Alchemy, OmenRole.Side, P(PhraseKey.OmenMaxPrefixes), AffixKind.Prefix),
         Omen("Dextral Alchemy", ComboCurrency.Alchemy, OmenRole.Side, P(PhraseKey.OmenMaxSuffixes), AffixKind.Suffix),
 
-        Omen("Homogenising Coronation", ComboCurrency.Regal, OmenRole.Pool, P(PhraseKey.OmenSameType)),
         Omen("Sinistral Coronation", ComboCurrency.Regal, OmenRole.Side, P(PhraseKey.OmenAddsPrefix), AffixKind.Prefix),
         Omen("Dextral Coronation", ComboCurrency.Regal, OmenRole.Side, P(PhraseKey.OmenAddsSuffix), AffixKind.Suffix),
 
-        Omen("Homogenising Exaltation", ComboCurrency.Exalted, OmenRole.Pool, P(PhraseKey.OmenSameType)),
         Omen("Greater Exaltation", ComboCurrency.Exalted, OmenRole.Count, P(PhraseKey.OmenAddsTwo)),
         Omen("Sinistral Exaltation", ComboCurrency.Exalted, OmenRole.Side, P(PhraseKey.OmenAddsPrefix), AffixKind.Prefix),
         Omen("Dextral Exaltation", ComboCurrency.Exalted, OmenRole.Side, P(PhraseKey.OmenAddsSuffix), AffixKind.Suffix),
@@ -92,16 +90,17 @@ public static class CraftCombos
         ("Omen of Chaotic Monsters", P(PhraseKey.OmenIgnoredWaystone)),
         ("Omen of Chaotic Effectiveness", P(PhraseKey.OmenIgnoredWaystone)),
         ("Omen of Recombination", P(PhraseKey.OmenIgnoredUnknown)),
+        ("Omen of Homogenising Exaltation", P(PhraseKey.OmenIgnoredRemoved)),
+        ("Omen of Homogenising Coronation", P(PhraseKey.OmenIgnoredRemoved)),
     ];
 
     public static IReadOnlyList<ComboCurrency> Currencies { get; } = Enum.GetValues<ComboCurrency>();
 
     // The order roles are varied in, outermost first: it keeps related rows together in the steps
-    // (all Homogenising variants after the plain and Greater ones).
+    // (all Greater variants after the plain ones).
     private static OmenRole[] Order(ComboCurrency currency) => currency switch
     {
-        ComboCurrency.Exalted => [OmenRole.Pool, OmenRole.Count, OmenRole.Side],
-        ComboCurrency.Regal => [OmenRole.Pool, OmenRole.Side],
+        ComboCurrency.Exalted => [OmenRole.Count, OmenRole.Side],
         ComboCurrency.Chaos => [OmenRole.Side, OmenRole.Which],
         ComboCurrency.Annulment => [OmenRole.Which, OmenRole.Count, OmenRole.Side],
         ComboCurrency.Bone => [OmenRole.Pool, OmenRole.Reroll, OmenRole.Side],
@@ -151,8 +150,6 @@ public static class CraftCombos
         bool Has(OmenRole role) => set.Any(o => o.Role == role);
         return currency switch
         {
-            // Which mod the second Greater Exaltation mod matches (the item's or the first added) is not known.
-            ComboCurrency.Exalted when Has(OmenRole.Pool) && Has(OmenRole.Count) => (ComboStatus.Unverified, P(PhraseKey.ComboUnverified)),
             // Whittling with Erasure: the lowest of all mods or of that side, unknown.
             ComboCurrency.Chaos when Has(OmenRole.Which) && Has(OmenRole.Side) => (ComboStatus.Unverified, P(PhraseKey.ComboUnverified)),
             // An item has one desecrated mod at most: a second omen with Light changes nothing.

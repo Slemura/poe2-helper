@@ -79,9 +79,7 @@ public static class NextStep
             var name = CraftCurrencies.Tiered("Regal Orb", tier);
             ctx.State = magic with { MaxPrefixes = 3, MaxSuffixes = 3 };
             foreach (var combo in Computed(ComboCurrency.Regal))
-                results.Add(combo.Has(OmenRole.Pool)
-                    ? adds.Homogenising(combo.Label(name), combo.Currencies(name), min, rarity: "Rare", only: combo.Side)
-                    : adds.Add(combo.Label(name), combo.Currencies(name), min, combo.Side, rarity: "Rare"));
+                results.Add(adds.Add(combo.Label(name), combo.Currencies(name), min, combo.Side, rarity: "Rare"));
             ctx.State = magic;
         }
         return results;
@@ -97,8 +95,7 @@ public static class NextStep
             foreach (var combo in Computed(ComboCurrency.Exalted))
             {
                 var (label, currencies) = (combo.Label(name), combo.Currencies(name));
-                results.Add(combo.Has(OmenRole.Pool) ? adds.Homogenising(label, currencies, min, noSlot, only: combo.Side)
-                    : combo.Has(OmenRole.Count) ? adds.GreaterExaltation(label, currencies, min, combo.Side)
+                results.Add(combo.Has(OmenRole.Count) ? adds.GreaterExaltation(label, currencies, min, combo.Side)
                     : adds.Add(label, currencies, min, combo.Side, noSlot));
             }
         }
@@ -131,9 +128,6 @@ public static class NextStep
                 return true;
             if (r.Unavailable != null)
                 return false;
-            // Homogenising draws from other mods than the plain orb: the same odds are a coincidence.
-            if (r.Spec?.SameType == true)
-                return true;
             // An omen that changes how many mods go (Greater Annulment) is not the same action even at the same odds.
             return !(byLabel.TryGetValue(r.Label.Literal![..plus], out var plain) && plain.Unavailable == null
                      && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9 && plain.Spec?.Count == r.Spec?.Count);
