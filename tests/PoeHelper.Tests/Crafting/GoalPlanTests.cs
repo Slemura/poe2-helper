@@ -56,11 +56,10 @@ public class GoalPlanTests
 
         Assert.Equal(cheapest, plan.Total, 6);
         Assert.True(plan.Total <= plain.Total + 1e-6);
+        // The fractured path is built (and the plan is the cheaper of the two, above). Since Abyssal Echoes stacks with
+        // Sinistral Necromancy, Spirit by a bone beats fracturing it here, so which path wins is not fixed.
         if (scenario == "spell")
-        {
-            Assert.Contains(plan.Stages, s => s.Choice.Policy == StagePolicy.Fracture);
-            Assert.True(plan.Total < plain.Total * 0.7);
-        }
+            Assert.Contains(fractured.Stages, s => s.Choice.Policy == StagePolicy.Fracture);
     }
 
     [Fact]

@@ -6,8 +6,11 @@ public sealed partial class StageRunner
 {
     private const int MaxSteps = 50_000;
     // A stage that strips collected targets again and again (Chaos with half of the mods being targets) does not get
-    // there; every recovery is a search of its own, so past this many the run counts as failed.
+    // there; every recovery is a search of its own, so past this many the run counts as failed: at least MaxRecoveries,
+    // or several times the recoveries the model expects (Risk x tries), so a cheap recovery planned often still fits.
     private const int MaxRecoveries = 25;
+    private const int RecoverySpread = 4;
+    private readonly int _maxRecoveries;
 
     private readonly CraftAnalysis _start;
     private readonly PlanChoice _choice;
@@ -39,6 +42,8 @@ public sealed partial class StageRunner
         _bone = _spec.Action == StepAction.Desecrate;
         _item = start.Item;
         _currencies = choice.Step.Currencies.ToArray();
+        var tries = choice.Expected.Where(x => choice.Step.Currencies.Contains(x.Currency)).Select(x => x.Count).DefaultIfEmpty(0).Max();
+        _maxRecoveries = Math.Max(MaxRecoveries, (int)Math.Ceiling(RecoverySpread * choice.Risk * tries));
     }
 
     private enum Flow { Check, Next, Done, Failed }
@@ -155,7 +160,7 @@ public sealed partial class StageRunner
     // The cheapest safe action for the stripped targets, run as a nested stage; false when there is none.
     private bool Recover(IReadOnlySet<string> lost)
     {
-        if (_price == null || _depth >= 2 || ++_recoveries > MaxRecoveries ||
+        if (_price == null || _depth >= 2 || ++_recoveries > _maxRecoveries ||
             PlanChoices.ForStage(A(_item), _target, lost, _price, out var backTarget, risky: false) is not { } back ||
             Run(A(_item), back, backTarget, _rng, _price, _depth + 1, _ct) is not { } returned)
             return false;
