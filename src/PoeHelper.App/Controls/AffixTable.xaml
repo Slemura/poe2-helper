@@ -12,7 +12,8 @@
             <DataGrid x:Name="Table" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
                       CanUserResizeRows="False" SelectionMode="Single" GridLinesVisibility="None" Background="Transparent"
                       RowDetailsVisibilityMode="VisibleWhenSelected" HorizontalScrollBarVisibility="Disabled"
-                      VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.VirtualizationMode="Standard"
+                      VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                      VirtualizingPanel.CacheLengthUnit="Page" VirtualizingPanel.CacheLength="0.3,0.3" VirtualizingPanel.VirtualizationMode="Standard"
                       IsSynchronizedWithCurrentItem="False" Margin="0,0,0,6"
                       materialDesign:DataGridAssist.CellPadding="8,6" materialDesign:DataGridAssist.ColumnHeaderPadding="8,6">
                 <DataGrid.GroupStyle>
@@ -74,34 +75,43 @@
                                     <StackPanel>
                                         <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding Detail}" Opacity="0.6" FontSize="13" TextWrapping="Wrap"/>
-                                        <CheckBox IsChecked="{Binding IsNormalOnly, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                  Visibility="{Binding NormalOnlyVisibility}" Checked="OnNormalOnlyChanged" Unchecked="OnNormalOnlyChanged"
-                                                  AutomationProperties.AutomationId="NormalOnly" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                  materialDesign:CheckBoxAssist.CheckBoxSize="16"
-                                                  ToolTip="{x:Static res:Strings.Affix_NormalOnlyTip}">
-                                            <TextBlock Text="{x:Static res:Strings.Affix_NormalOnly}" FontSize="12" Opacity="0.8"/>
-                                        </CheckBox>
-                                        <CheckBox IsChecked="{Binding IsFracture, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                  Visibility="{Binding FractureVisibility}" Checked="OnFractureChanged" Unchecked="OnFractureChanged"
-                                                  AutomationProperties.AutomationId="FractureTarget" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                  materialDesign:CheckBoxAssist.CheckBoxSize="16"
-                                                  ToolTip="{x:Static res:Strings.Affix_FractureTip}">
-                                            <TextBlock Text="{x:Static res:Strings.Affix_Fracture}" FontSize="12" Opacity="0.8"/>
-                                        </CheckBox>
-                                        <ComboBox ItemsSource="{Binding TierChoices}" DisplayMemberPath="Label" SelectedValuePath="Tier"
-                                                  SelectedValue="{Binding SelectedTier, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                  Visibility="{Binding TierPickVisibility}" SelectionChanged="OnTierChanged"
-                                                  AutomationProperties.AutomationId="TargetTier" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                  MaxWidth="420" FontSize="12"
-                                                  ToolTip="{x:Static res:Strings.Affix_TargetTierTip}"/>
-                                        <StackPanel Orientation="Horizontal" Visibility="{Binding MinValueVisibility}" Margin="0,3,0,0"
-                                                    ToolTip="{x:Static res:Strings.Affix_MinValueTip}">
-                                            <TextBlock Text="{x:Static res:Strings.Affix_MinValue}" FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                            <TextBox Text="{Binding MinValueText, Mode=OneWay}" Tag="{Binding LadderKey}" Width="64" FontSize="12"
-                                                     TextChanged="OnMinValueChanged" AutomationProperties.AutomationId="TargetMinValue"
-                                                     VerticalAlignment="Center" Padding="2,0"/>
-                                            <TextBlock Text="(Divine Orb)" FontSize="12" Opacity="0.6" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                                        </StackPanel>
+                                        <!-- Target settings: a template, so rows that are not targets do not create these controls -->
+                                        <ContentControl Content="{Binding}" Visibility="{Binding TargetOptionsVisibility}" Focusable="False" IsTabStop="False">
+                                            <ContentControl.ContentTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel>
+                                                    <CheckBox IsChecked="{Binding IsNormalOnly, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                              Visibility="{Binding NormalOnlyVisibility}" Checked="OnNormalOnlyChanged" Unchecked="OnNormalOnlyChanged"
+                                                              AutomationProperties.AutomationId="NormalOnly" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                              materialDesign:CheckBoxAssist.CheckBoxSize="16"
+                                                              ToolTip="{x:Static res:Strings.Affix_NormalOnlyTip}">
+                                                        <TextBlock Text="{x:Static res:Strings.Affix_NormalOnly}" FontSize="12" Opacity="0.8"/>
+                                                    </CheckBox>
+                                                    <CheckBox IsChecked="{Binding IsFracture, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                              Visibility="{Binding FractureVisibility}" Checked="OnFractureChanged" Unchecked="OnFractureChanged"
+                                                              AutomationProperties.AutomationId="FractureTarget" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                              materialDesign:CheckBoxAssist.CheckBoxSize="16"
+                                                              ToolTip="{x:Static res:Strings.Affix_FractureTip}">
+                                                        <TextBlock Text="{x:Static res:Strings.Affix_Fracture}" FontSize="12" Opacity="0.8"/>
+                                                    </CheckBox>
+                                                    <ComboBox ItemsSource="{Binding TierChoices}" DisplayMemberPath="Label" SelectedValuePath="Tier"
+                                                              SelectedValue="{Binding SelectedTier, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                              Visibility="{Binding TierPickVisibility}" SelectionChanged="OnTierChanged"
+                                                              AutomationProperties.AutomationId="TargetTier" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                              MaxWidth="420" FontSize="12"
+                                                              ToolTip="{x:Static res:Strings.Affix_TargetTierTip}"/>
+                                                    <StackPanel Orientation="Horizontal" Visibility="{Binding MinValueVisibility}" Margin="0,3,0,0"
+                                                                ToolTip="{x:Static res:Strings.Affix_MinValueTip}">
+                                                        <TextBlock Text="{x:Static res:Strings.Affix_MinValue}" FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                        <TextBox Text="{Binding MinValueText, Mode=OneWay}" Tag="{Binding LadderKey}" Width="64" FontSize="12"
+                                                                 TextChanged="OnMinValueChanged" AutomationProperties.AutomationId="TargetMinValue"
+                                                                 VerticalAlignment="Center" Padding="2,0"/>
+                                                        <TextBlock Text="(Divine Orb)" FontSize="12" Opacity="0.6" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                                    </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ContentControl.ContentTemplate>
+                                        </ContentControl>
                                         <ItemsControl ItemsSource="{Binding Sources}" Margin="0,2,0,0">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
