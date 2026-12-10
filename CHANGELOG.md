@@ -1,6 +1,6 @@
 # Изменения PoE Helper
 
-## Не выпущено
+## 0.7.0 — 10.12.2026
 
 ### Крафт: омены Chaos на всех тирах
 - Whittling, Sinistral/Dextral Erasure теперь предлагаются и с Greater, и с Perfect Chaos Orb, а не только с обычным.
