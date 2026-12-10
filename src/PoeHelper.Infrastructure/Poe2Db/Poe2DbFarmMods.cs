@@ -35,8 +35,11 @@ public static class Poe2DbFarmMods
     public static async Task<FarmLocale> LoadLocaleAsync(FarmItemKind item, string language, string cacheDir, TimeSpan maxAge,
         CancellationToken ct = default)
     {
-        var (english, _) = await TablesAsync(item, "us", cacheDir, maxAge, ct);
-        var (local, _) = await TablesAsync(item, language, cacheDir, maxAge, ct);
+        var (local, localAt) = await TablesAsync(item, language, cacheDir, maxAge, ct);
+        var (english, englishAt) = await TablesAsync(item, "us", cacheDir, maxAge, ct);
+        // Rows are paired by position: both pages from the same day, or a patch between them could shift the rows.
+        if (Math.Abs((localAt - englishAt).TotalHours) > 12)
+            (english, _) = await TablesAsync(item, "us", cacheDir, TimeSpan.Zero, ct);
         return new FarmLocale(PairLines(english, local));
     }
 

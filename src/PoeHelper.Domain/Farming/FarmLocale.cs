@@ -36,6 +36,13 @@ public sealed partial class FarmLocale
             ? CraftTranslation.WithValues(localLine, english)
             : null;
 
+    // The mod with its lines in the client's language; Key stays English, presets keep finding it.
+    public FarmMod Localize(FarmMod mod) => mod with
+    {
+        Templates = mod.Templates.Select(t => _local.TryGetValue(t, out var local) ? FarmMods.Template(local) : t).ToList(),
+        Tiers = mod.Tiers.Select(t => t with { Lines = t.Lines.Select(l => Local(l) ?? l).ToList() }).ToList(),
+    };
+
     // Words cut to five letters, without numbers and punctuation.
     private static string Stems(string line) =>
         string.Join(" ", Word().Matches(line.ToLowerInvariant()).Select(m => m.Value.Length > 5 ? m.Value[..5] : m.Value));

@@ -77,4 +77,16 @@ public class RussianFarmTests
         Assert.DoesNotContain("Pack Size", problems);
         Assert.True(ClientText.IsRussian(Item("rare_tablet.txt")));
     }
+    [Fact]
+    public void TheFarmTabShowsModsInRussianWithEnglishKeys()
+    {
+        var pool = Pool(FarmItemKind.Tablet);
+        var mod = pool.Mods.First(m => m.Key == "Map has #% increased chance to contain Strongboxes");
+        var shown = Locale(FarmItemKind.Tablet).Localize(mod);
+        Assert.Equal(mod.Key, shown.Key);
+        Assert.Equal("На карте с увеличенным на (70–100)% шансом можно встретить ларцы", shown.Tiers[^1].Lines[0].Replace('—', '–'));
+        // Every mod gets Russian lines.
+        Assert.All(pool.Mods.Select(Locale(FarmItemKind.Tablet).Localize), m => Assert.Matches("[а-я]", m.Text));
+        Assert.All(Pool(FarmItemKind.Waystone).Mods.Select(Locale(FarmItemKind.Waystone).Localize), m => Assert.Matches("[а-я]", m.Text));
+    }
 }

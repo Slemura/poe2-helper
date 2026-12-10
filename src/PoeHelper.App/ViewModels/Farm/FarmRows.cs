@@ -42,20 +42,24 @@ public sealed record FarmGroupHeader(string Title, ImageSource? Icon, Brush Fore
     public Visibility IconVisibility => Icon != null ? Visibility.Visible : Visibility.Collapsed;
 }
 
-public sealed class FarmModRow(FarmMod mod) : INotifyPropertyChanged
+// Shown: the mod with the game client's lines (Russian); Mod stays English for presets and the regex.
+public sealed class FarmModRow(FarmMod mod, FarmMod? shown = null) : INotifyPropertyChanged
 {
     private FarmRuleMode? _state;
 
     public FarmMod Mod => mod;
-    public IReadOnlyList<string> Lines { get; } = FarmUi.CombinedLines(mod);
+    public IReadOnlyList<string> Lines { get; } = FarmUi.CombinedLines(shown ?? mod);
     public IReadOnlyList<FarmBadge> Badges { get; } = FarmUi.Badges(mod);
     public Visibility ExtraVisibility => Badges.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-    public string TierTip { get; } = FarmUi.TierTip(mod);
+    public string TierTip { get; } = FarmUi.TierTip(shown ?? mod);
     public ImageSource? TabletIcon { get; } = mod.Tablet is { } t ? FarmUi.TabletIcon(t) : null;
     public Visibility TabletVisibility => TabletIcon != null ? Visibility.Visible : Visibility.Collapsed;
     public string TabletTip => UiText.Format(Strings.Farm_TabletOnly, mod.Tablet);
 
-    public string SearchText { get; } = string.Join(" ", FarmUi.CombinedLines(mod)) + " " + FarmUi.Detail(mod) + " " + mod.Tablet +
+    // Both languages: the client's lines and the English ones.
+    public string SearchText { get; } = string.Join(" ", FarmUi.CombinedLines(mod)) + " " +
+                                        (shown == null ? "" : string.Join(" ", FarmUi.CombinedLines(shown)) + " ") +
+                                        FarmUi.Detail(mod) + " " + mod.Tablet +
                                         (mod.Desecrated ? Strings.Farm_DesecratedSearch : "");
 
     public FarmRuleMode? State
