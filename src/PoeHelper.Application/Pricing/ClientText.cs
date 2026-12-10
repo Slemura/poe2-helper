@@ -14,12 +14,13 @@ public static partial class ClientText
         ("Класс предмета: ", "Item Class: "),
         ("Редкость: ", "Rarity: "),
         ("Размер стопки: ", "Stack Size: "),
-        ("Качество: ", "Quality: "), // unverified
+        ("Качество: ", "Quality: "),
         ("Уровень: ", "Level: "), // gem level, unverified
+        ("Гнезда: ", "Sockets: "),
         ("Гнёзда: ", "Sockets: "), // PoE 1, unverified
         ("Уровень предмета: ", "Item Level: "),
-        ("Броня: ", "Armour: "), // unverified
-        ("Уклонение: ", "Evasion Rating: "), // unverified
+        ("Броня: ", "Armour: "),
+        ("Уклонение: ", "Evasion Rating: "),
         ("Энергетический щит: ", "Energy Shield: "), // unverified
         // Waystone properties (FarmMods.PropertyNames)
         ("Доступно возрождений: ", "Revives Available: "),
@@ -71,11 +72,14 @@ public static partial class ClientText
     [GeneratedRegex(@"^\{ (?:(?<origin>Ремесленное|Очернённое|Очерненное|Расколотое) )?(?<kind>Префикс|Суффикс)(?<name> ""[^""]+"")?(?: \(Уровень: (?<tier>\d+)\))?(?<rest>(?: — .+?)?) \}$")]
     private static partial Regex RussianModHeader();
 
+    // { Собственное свойство — Здоровье } -> { Implicit Modifier — Здоровье }
+    [GeneratedRegex(@"^\{ Собственное свойство(?<rest>(?: — .+?)?) \}$")]
+    private static partial Regex RussianImplicitHeader();
+
     private static readonly Dictionary<string, string> RussianLines = new(StringComparer.Ordinal)
     {
         ["Осквернено"] = "Corrupted",
         ["Неопознано"] = "Unidentified", // unverified
-        ["{ Собственное свойство }"] = "{ Implicit Modifier }",
     };
 
     private static readonly Dictionary<string, string> RussianRarities = new(StringComparer.Ordinal)
@@ -121,6 +125,8 @@ public static partial class ClientText
         var trimmed = line.TrimEnd();
         if (RussianLines.TryGetValue(trimmed, out var english))
             return english;
+        if (RussianImplicitHeader().Match(trimmed) is { Success: true } implicitHeader)
+            return $"{{ Implicit Modifier{implicitHeader.Groups["rest"].Value} }}";
         if (RussianModHeader().Match(trimmed) is { Success: true } m)
         {
             var origin = m.Groups["origin"].Value switch

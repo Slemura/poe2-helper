@@ -82,4 +82,19 @@ public class RussianCraftTests
             GameNames.Names = null;
         }
     }
+    [Fact]
+    public void ABodyArmourIsReadWithItsDefencesAndDesecratedMods()
+    {
+        var english = ClientText.ToEnglishLabels(File.ReadAllText(TestData.PathOf("items-ru", "rare_body_armour.txt")));
+        Assert.Contains("{ Implicit Modifier — Здоровье }", english);
+        Assert.Contains("Sockets: S S S", english);
+        var item = CraftItem.Parse(english)!;
+        Assert.Equal("Body Armours", item.ItemClass);
+        Assert.True(item.HasArmour && item.HasEvasion && !item.HasEnergyShield && item.Corrupted);
+        Assert.Equal(82, item.ItemLevel);
+        Assert.Equal(6, item.Mods.Count);
+        Assert.All(item.Mods, m => Assert.Equal(ModOrigin.Desecrated, m.Origin));
+        Assert.Equal(3, item.Mods.Count(m => m.Kind == AffixKind.Prefix));
+        Assert.NotNull(ModPages.For(item));
+    }
 }
