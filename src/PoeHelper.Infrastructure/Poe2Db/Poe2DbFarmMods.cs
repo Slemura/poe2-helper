@@ -27,33 +27,57 @@ public static class Poe2DbFarmMods
     // Falls back to the stale cache on network errors.
     public static async Task<FarmModPool> LoadAsync(FarmItemKind item, string cacheDir, TimeSpan maxAge, CancellationToken ct = default)
     {
+        var (tables, fetchedAt) = await TablesAsync(item, "us", cacheDir, maxAge, ct);
+        return Parse(item, tables, fetchedAt);
+    }
+
+    // Mod lines of the client's language paired with the English ones; poe2db lists the same rows in both.
+    public static async Task<FarmLocale> LoadLocaleAsync(FarmItemKind item, string language, string cacheDir, TimeSpan maxAge,
+        CancellationToken ct = default)
+    {
+        var (english, _) = await TablesAsync(item, "us", cacheDir, maxAge, ct);
+        var (local, _) = await TablesAsync(item, language, cacheDir, maxAge, ct);
+        return new FarmLocale(PairLines(english, local));
+    }
+
+    private static async Task<(string Tables, DateTime FetchedAt)> TablesAsync(FarmItemKind item, string language, string cacheDir,
+        TimeSpan maxAge, CancellationToken ct)
+    {
         Directory.CreateDirectory(cacheDir);
         var page = PageOf(item);
-        var file = Path.Combine(cacheDir, page + ".farm.html");
+        var file = Path.Combine(cacheDir, language == "us" ? page + ".farm.html" : $"{page}.farm.{language}.html");
         if (File.Exists(file) && DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < maxAge)
-            return Parse(item, await File.ReadAllTextAsync(file, ct), File.GetLastWriteTimeUtc(file));
+            return (await File.ReadAllTextAsync(file, ct), File.GetLastWriteTimeUtc(file));
         try
         {
-            var html = await Poe2DbClient.GetPageAsync(page, ct: ct);
+            var html = await Poe2DbClient.GetPageAsync(page, language, ct);
             var tables = ExtractTables(html);
-            var pool = Parse(item, tables, DateTime.UtcNow);
-            if (pool.Mods.Count == 0)
-                throw new InvalidDataException($"poe2db {page}: no mod tables found");
+            if (Rows(tables).Count == 0)
+                throw new InvalidDataException($"poe2db {language}/{page}: no mod tables found");
             await File.WriteAllTextAsync(file, tables, ct);
-            return pool;
+            return (tables, DateTime.UtcNow);
         }
         catch (Exception) when (File.Exists(file) && !ct.IsCancellationRequested)
         {
-            return Parse(item, await File.ReadAllTextAsync(file, ct), File.GetLastWriteTimeUtc(file));
+            return (await File.ReadAllTextAsync(file, ct), File.GetLastWriteTimeUtc(file));
         }
     }
 
+    // Section titles on poe2db's Russian pages (2026-12); "Desecrated Waystone Mods" is not translated there.
+    private static readonly Dictionary<string, string> LocalSections = new(StringComparer.Ordinal)
+    {
+        ["\u041f\u0443\u0442\u0435\u0432\u044b\u0435 \u043a\u0430\u043c\u043d\u0438 Mods"] = "Waystones Mods",
+        ["\u0411\u0430\u0448\u043d\u0438 \u041f\u0440\u0435\u0434\u0442\u0435\u0447 Mods"] = "Precursor Towers Mods",
+    };
+
+    // Sections keep their English titles whatever the page language.
     public static string ExtractTables(string html)
     {
         var parts = new List<string>();
         foreach (var section in Sections)
         {
-            var start = html.IndexOf($"card-header\">{section} /", StringComparison.Ordinal);
+            var title = LocalSections.FirstOrDefault(p => p.Value == section && html.Contains($"card-header\">{p.Key} /", StringComparison.Ordinal)).Key ?? section;
+            var start = html.IndexOf($"card-header\">{title} /", StringComparison.Ordinal);
             if (start < 0)
                 continue;
             var body = html.IndexOf("<tbody", start, StringComparison.Ordinal);
@@ -63,6 +87,40 @@ public static class Poe2DbFarmMods
             parts.Add($"<h5>{section}</h5>\n{html[body..(end + "</tbody>".Length)]}");
         }
         return string.Join("\n", parts);
+    }
+
+    // Visible lines of the same rows of the same sections; rows whose line counts differ are skipped.
+    public static IEnumerable<(string English, string Local)> PairLines(string englishTables, string localTables)
+    {
+        var english = Rows(englishTables);
+        var local = Rows(localTables);
+        foreach (var (section, rows) in english)
+        {
+            if (!local.TryGetValue(section, out var other) || other.Count != rows.Count)
+                continue;
+            for (var i = 0; i < rows.Count; i++)
+                if (rows[i].Count == other[i].Count)
+                    for (var j = 0; j < rows[i].Count; j++)
+                        yield return (rows[i][j], other[i][j]);
+        }
+    }
+
+    private static Dictionary<string, List<List<string>>> Rows(string tables)
+    {
+        var result = new Dictionary<string, List<List<string>>>();
+        foreach (Match section in Regex.Matches(tables, @"<h5>(?<name>[^<]+)</h5>\s*(?<body><tbody.*?</tbody>)", RegexOptions.Singleline))
+        {
+            var rows = new List<List<string>>();
+            foreach (Match row in Regex.Matches(section.Groups["body"].Value, @"<tr>(.*?)</tr>", RegexOptions.Singleline))
+            {
+                var cells = Regex.Matches(row.Groups[1].Value, @"<td>(.*?)</td>", RegexOptions.Singleline).Select(c => c.Groups[1].Value).ToList();
+                rows.Add(cells.Count < 3 ? [] : Regex.Split(cells[2], @"<br\s*/?>")
+                    .Where(part => !part.Contains("class=\"secondary\"", StringComparison.Ordinal))
+                    .Select(CellText).Where(t => t.Length > 0).ToList());
+            }
+            result[section.Groups["name"].Value] = rows;
+        }
+        return result;
     }
 
     public static FarmModPool Parse(FarmItemKind item, string tables, DateTime fetchedAt)

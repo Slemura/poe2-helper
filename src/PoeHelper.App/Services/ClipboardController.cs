@@ -30,8 +30,7 @@ public sealed class ClipboardController(
         var text = ClipboardText.Read();
         if (text == null)
             return;
-        // A copy from the Russian client is read with English labels. Waystones and tablets keep their Russian item
-        // class, so they do not reach the farm check yet.
+        // A copy from the Russian client is read with English labels.
         var english = ClientText.ToEnglishLabels(text);
         if (!ClipboardPriceCheck.IsItemText(english))
             return;

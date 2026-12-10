@@ -61,15 +61,17 @@ public static partial class CraftTranslation
         var english = englishText.Split(" / ");
         if (english.Length != local.Count)
             return english;
-        return english.Select((line, i) =>
-        {
-            var values = Value().Matches(local[i]).Select(m => m.Value).ToList();
-            var slots = Value().Matches(line);
-            if (values.Count != slots.Count)
-                return line;
-            var n = 0;
-            return Value().Replace(line, _ => values[n++]);
-        }).ToList();
+        return english.Select((line, i) => WithValues(local[i], line)).ToList();
+    }
+
+    // The item's values in the other language's line, in order; the line as is when the counts differ.
+    public static string WithValues(string local, string english)
+    {
+        var values = Value().Matches(local).Select(m => m.Value).ToList();
+        if (values.Count != Value().Matches(english).Count)
+            return english;
+        var n = 0;
+        return Value().Replace(english, _ => values[n++]);
     }
 
     // A rolled value with its range ("50(47-50)"), a bare range ("(47–50)") or a bare number.

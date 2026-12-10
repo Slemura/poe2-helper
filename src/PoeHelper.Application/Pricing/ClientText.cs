@@ -21,9 +21,38 @@ public static partial class ClientText
         ("Броня: ", "Armour: "), // unverified
         ("Уклонение: ", "Evasion Rating: "), // unverified
         ("Энергетический щит: ", "Energy Shield: "), // unverified
+        // Waystone properties (FarmMods.PropertyNames)
+        ("Доступно возрождений: ", "Revives Available: "),
+        ("Редкость предметов: ", "Item Rarity: "),
+        ("Размер групп монстров: ", "Pack Size: "),
+        ("Эффективность монстров: ", "Monster Effectiveness: "),
+        ("Шанс выпадения путевого камня: ", "Waystone Drop Chance: "),
+        ("Редкость монстров: ", "Monster Rarity: "), // unverified
     ];
 
-    // Item classes with a poe2db mod page. Waystones and tablets stay Russian until the farm check reads Russian mods.
+    // Waystone properties as the Russian client names them, for farm messages.
+    public static readonly IReadOnlyDictionary<string, string> RussianProperties = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["Waystone Drop Chance"] = "Шанс выпадения путевого камня",
+        ["Item Rarity"] = "Редкость предметов",
+        ["Pack Size"] = "Размер групп монстров",
+        ["Monster Rarity"] = "Редкость монстров",
+        ["Monster Effectiveness"] = "Эффективность монстров",
+    };
+
+    // Tablet bases (the trade site's item names): the farm check finds the tablet type by "Breach Tablet" and so on.
+    private static readonly (string Local, string English)[] RussianTablets =
+    [
+        ("Плитка Бездны", "Abyss Tablet"), ("Плитка Разлома", "Breach Tablet"), ("Плитка Делириума", "Delirium Tablet"),
+        ("Плитка Экспедиции", "Expedition Tablet"), ("Заражённая плитка", "Irradiated Tablet"), ("Плитка Храма", "Temple Tablet"),
+        ("Плитка Смотрителя", "Overseer Tablet"), ("Плитка Ритуала", "Ritual Tablet"),
+    ];
+
+    // "Путевой камень (Ур. 15)" -> "Waystone (Tier 15)".
+    [GeneratedRegex(@"^Путевой камень \(Ур\. (?<tier>\d+)\)$")]
+    private static partial Regex RussianWaystone();
+
+    // Item classes with a poe2db mod page, and waystones and tablets for the farm check.
     private static readonly Dictionary<string, string> RussianClasses = new(StringComparer.Ordinal)
     {
         ["Амулеты"] = "Amulets", ["Кольца"] = "Rings", ["Пояса"] = "Belts",
@@ -35,7 +64,7 @@ public static partial class ClientText
         ["Когти"] = "Claws", ["Кинжалы"] = "Daggers", ["Одноручные мечи"] = "One Hand Swords",
         ["Двуручные мечи"] = "Two Hand Swords", ["Одноручные топоры"] = "One Hand Axes", ["Двуручные топоры"] = "Two Hand Axes",
         ["Ловушки"] = "Traps", ["Самоцветы"] = "Jewels", ["Флаконы жизни"] = "Life Flasks", ["Флаконы маны"] = "Mana Flasks",
-        ["Обереги"] = "Charms",
+        ["Обереги"] = "Charms", ["Путевые камни"] = "Waystones", ["Плитки"] = "Tablet",
     };
 
     // { Очернённое Префикс "Каргала" (Уровень: 1) — Камень } -> { Desecrated Prefix Modifier "Каргала" (Tier: 1) — Камень }
@@ -46,6 +75,7 @@ public static partial class ClientText
     {
         ["Осквернено"] = "Corrupted",
         ["Неопознано"] = "Unidentified", // unverified
+        ["{ Собственное свойство }"] = "{ Implicit Modifier }",
     };
 
     private static readonly Dictionary<string, string> RussianRarities = new(StringComparer.Ordinal)
@@ -66,9 +96,24 @@ public static partial class ClientText
         if (!IsRussian(text))
             return text;
         var lines = text.Replace("\r", "").Split('\n');
+        var header = true;
         for (var i = 0; i < lines.Length; i++)
-            lines[i] = Line(lines[i]);
+        {
+            header &= lines[i].TrimEnd() != "--------";
+            lines[i] = header ? BaseLine(Line(lines[i])) : Line(lines[i]);
+        }
         return string.Join("\n", lines);
+    }
+
+    // Waystone and tablet bases in the first block: the farm check reads the tier and the tablet type from them.
+    private static string BaseLine(string line)
+    {
+        if (RussianWaystone().Match(line.TrimEnd()) is { Success: true } m)
+            return $"Waystone (Tier {m.Groups["tier"].Value})";
+        foreach (var (local, english) in RussianTablets)
+            if (line.Contains(local, StringComparison.Ordinal))
+                return line.Replace(local, english, StringComparison.Ordinal);
+        return line;
     }
 
     private static string Line(string line)

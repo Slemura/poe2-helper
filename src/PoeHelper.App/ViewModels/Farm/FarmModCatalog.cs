@@ -10,6 +10,8 @@ public sealed class FarmModCatalog(FarmLibrary library, FarmStatus status)
 
     public IReadOnlyList<FarmModRow>? Rows(FarmItemKind kind) => _rows.GetValueOrDefault(kind);
 
+    public Task<FarmLocale?> EnsureLocaleAsync(FarmItemKind kind, string language) => library.EnsureLocaleAsync(kind, language);
+
     public async Task<FarmData?> EnsureAsync(FarmItemKind kind)
     {
         if (library.Get(kind) is { } loaded)

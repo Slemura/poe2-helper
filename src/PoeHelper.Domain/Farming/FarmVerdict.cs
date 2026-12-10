@@ -44,7 +44,7 @@ public sealed record FarmVerdict(
             .Select(p => Judge(p, tier, unidentified, props, mods))
             .ToList();
         var best = results.FirstOrDefault(r => r.Ok) ?? results.OrderBy(r => r.Problems.Count).FirstOrDefault();
-        var neutral = mods.Select(x => new FarmItemMod(Text(x.Lines), x.Mod, x.Mod == null ? FarmModMark.Unknown : FarmModMark.Neutral)).ToList();
+        var neutral = mods.Select(x => new FarmItemMod(ShownText(x.Lines), x.Mod, x.Mod == null ? FarmModMark.Unknown : FarmModMark.Neutral)).ToList();
         return new FarmVerdict(kind, item.BaseType, tablet, tier, unidentified, best, results, best?.Mods ?? neutral);
     }
 
@@ -73,10 +73,10 @@ public sealed record FarmVerdict(
         {
             if (part.MinOf(mod.Key) is not { } min || FarmMods.FirstValue(lines) is not { } value || value >= min)
                 return true;
-            low.Add(Phrase.Of(PhraseKey.ValueLow, Text(lines), value, min));
+            low.Add(Phrase.Of(PhraseKey.ValueLow, ShownText(lines), value, min));
             return false;
         }
-        var marked = mods.Select(x => new FarmItemMod(Text(x.Lines), x.Mod,
+        var marked = mods.Select(x => new FarmItemMod(ShownText(x.Lines), x.Mod,
             x.Mod == null ? FarmModMark.Unknown :
             avoid.Contains(x.Mod.Key) ? FarmModMark.Avoid :
             want.Contains(x.Mod.Key) && Enough(x.Lines, x.Mod) ? FarmModMark.Want : FarmModMark.Neutral)).ToList();
@@ -109,6 +109,6 @@ public sealed record FarmVerdict(
     }
 
     // "Monsters deal 21(20-24)% ..." -> "Monsters deal 21% ...".
-    private static string Text(IReadOnlyList<string> lines) =>
+    public static string ShownText(IReadOnlyList<string> lines) =>
         string.Join(" / ", lines.Select(l => Regex.Replace(l, @"\((-?[\d.]+)-(-?[\d.]+)\)", "")));
 }
