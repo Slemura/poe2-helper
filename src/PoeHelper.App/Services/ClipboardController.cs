@@ -28,12 +28,18 @@ public sealed class ClipboardController(
         if (GameWindow.FromForeground() is not { } game)
             return;
         var text = ClipboardText.Read();
-        if (text == null || !ClipboardPriceCheck.IsItemText(text))
+        if (text == null)
+            return;
+        // A copy from the Russian client is priced with English labels. Its item class stays Russian, so it never
+        // reaches the farm check; craft still needs the English client.
+        var localized = ClientText.IsRussian(text);
+        var english = ClientText.ToEnglishLabels(text);
+        if (!ClipboardPriceCheck.IsItemText(english))
             return;
         // A PoE 2 item with affixes goes to the craft tab (a rare one too: no price, but the breakdown is useful).
-        var inCraft = game.Game == "poe2" && craft.Value.Offer(text);
+        var inCraft = game.Game == "poe2" && !localized && craft.Value.Offer(text);
         var copy = new CopyContext(game, AnchorNear(game), Cursor(), eventTs);
-        switch (check.Check(game.Game, text, inCraft))
+        switch (check.Check(game.Game, english, inCraft))
         {
             case FarmItemCopied item:
                 _ = farm.Value.CheckAsync(text, item.Kind, copy);

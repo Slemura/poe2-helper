@@ -28,6 +28,7 @@ public static class AppHost
         services.AddSingleton<ILeagueSettings, LeagueSettings>();
         services.AddSingleton<IPriceSource>(_ => new NinjaPriceSource(AppPaths.NinjaCache));
         services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<ILocalNamesSource>(_ => new TradeNamesSource(AppPaths.NamesCache, AppPaths.NamesMaxAge));
         services.AddSingleton<PriceCatalog>();
         services.AddSingleton<ClipboardPriceCheck>();
         services.AddSingleton<IFarmModSource>(_ => new Poe2DbFarmModSource(AppPaths.Poe2DbCache, AppPaths.Poe2DbMaxAge));

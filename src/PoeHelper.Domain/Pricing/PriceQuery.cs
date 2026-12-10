@@ -37,12 +37,41 @@ public sealed record PriceView(IReadOnlyList<MoneyPart> Parts, string Detail, Pr
 }
 
 // Prices by the header (hover, OCR) or by the full item text (Ctrl+Alt+C).
-public sealed class PriceQuery(PriceIndex index)
+// names: the client is not in English; hover headers are translated to the English names of poe.ninja first.
+public sealed class PriceQuery(PriceIndex index, LocalNames? names = null)
 {
     public PriceIndex Index => index;
 
+    public LocalNames? Names => names;
+
     // Hover only sees the header lines and the text color (rarity).
     public PriceAnswer Passive(string rarity, IReadOnlyList<string> header)
+    {
+        if (names == null || header.Count == 0)
+            return PassiveEnglish(rarity, header);
+        // The plate shows the name as the client writes it.
+        if (rarity == "Unique")
+        {
+            if (header.Count >= 2 && names.Unique(header[0]) is { } unique)
+            {
+                var baseType = names.Base(header[1])?.English ?? header[1];
+                return Localized(PassiveEnglish(rarity, [unique.English, baseType]), unique);
+            }
+            return names.Base(header[0]) is { } unidentified ? PassiveEnglish(rarity, [unidentified.English]) : PassiveEnglish(rarity, header);
+        }
+        // OCR may split a one-line name: then the lines together are the name.
+        if (rarity is "Rare" or "Magic" or "Normal" ||
+            (names.Item(header[0]) ?? (header.Count > 1 ? names.Item(string.Join(" ", header)) : null)) is not { } item)
+            return PassiveEnglish(rarity, header);
+        return Localized(PassiveEnglish(rarity, [item.English, .. header.Skip(1)]), item);
+    }
+
+    private static PriceAnswer Localized(PriceAnswer answer, (string Local, string English) name) =>
+        answer.Name.Literal is { } english && TextCompare.Normalize(english) == TextCompare.Normalize(name.English)
+            ? answer with { Name = name.Local }
+            : answer;
+
+    private PriceAnswer PassiveEnglish(string rarity, IReadOnlyList<string> header)
     {
         if (header.Count == 0)
             return PriceAnswer.NotFound("");
@@ -59,7 +88,32 @@ public sealed class PriceQuery(PriceIndex index)
     }
 
     // The full text gives links, gem level and quality, corruption and stack size.
+    // A copy from a non-English client: the names are translated, the plate shows them as the client writes them.
     public PriceAnswer Active(ClipboardItem item)
+    {
+        if (names == null || item.Header.Length == 0 || item.Rarity is "Rare" or "Magic" or "Normal")
+            return ActiveEnglish(item);
+        if (item.Rarity == "Unique")
+        {
+            if (!item.Unidentified && item.Header.Length >= 2 && names.Unique(item.Header[0]) is { } unique)
+            {
+                var baseType = names.Base(item.Header[1])?.English ?? item.Header[1];
+                return Localized(ActiveEnglish(item with { Header = [unique.English, baseType] }), unique);
+            }
+            return names.Base(item.Header[^1]) is { } unidentified
+                ? ActiveEnglish(item with { Header = [unidentified.English] })
+                : ActiveEnglish(item);
+        }
+        if (names.Item(item.Header[0]) is not { } local)
+            return ActiveEnglish(item);
+        var answer = ActiveEnglish(item with { Header = [local.English, .. item.Header.Skip(1)] });
+        // A stack: "Chaos Orb ×20".
+        return answer.Name.Literal is { } title && title.StartsWith(local.English + " ×", StringComparison.Ordinal)
+            ? answer with { Name = local.Local + title[local.English.Length..] }
+            : Localized(answer, local);
+    }
+
+    private PriceAnswer ActiveEnglish(ClipboardItem item)
     {
         if (item.Header.Length == 0)
             return PriceAnswer.NotFound("");

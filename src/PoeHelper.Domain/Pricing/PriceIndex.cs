@@ -24,15 +24,17 @@ public sealed class NameSet
     public void Add(string? name)
     {
         if (!string.IsNullOrWhiteSpace(name))
-            _byKey.TryAdd(TextCompare.Normalize(name), name);
+            _byKey.TryAdd(TextCompare.NameKey(name), name);
     }
 
     public void Freeze() => _keys = _byKey.Keys.ToArray();
 
     // maxCer: the allowed OCR error rate relative to the matched name length.
-    public NameMatch? Resolve(string text, double maxCer = 0.2)
+    // minLead: the next nearest name must be this much farther, else the text is ambiguous (OCR lost a word that tells
+    // "Refined Catalyst X" from "Refined Catalyst Y") and nothing is returned.
+    public NameMatch? Resolve(string text, double maxCer = 0.2, int minLead = 0)
     {
-        var key = TextCompare.Normalize(text);
+        var key = TextCompare.NameKey(text);
         if (key.Length == 0)
             return null;
         if (_byKey.TryGetValue(key, out var exact))
@@ -40,18 +42,24 @@ public sealed class NameSet
 
         string? best = null;
         var bestDistance = int.MaxValue;
+        var secondDistance = int.MaxValue;
         foreach (var k in _keys)
         {
             // The length difference is a lower bound of the distance.
-            if (Math.Abs(k.Length - key.Length) >= bestDistance)
+            if (Math.Abs(k.Length - key.Length) >= (minLead > 0 ? secondDistance : bestDistance))
                 continue;
             var d = TextCompare.Levenshtein(key, k);
             if (d < bestDistance)
             {
+                secondDistance = bestDistance;
                 bestDistance = d;
                 best = k;
             }
+            else if (d < secondDistance)
+                secondDistance = d;
         }
+        if (minLead > 0 && secondDistance != int.MaxValue && secondDistance - bestDistance < minLead)
+            return null;
         return best != null && bestDistance <= maxCer * best.Length ? new NameMatch(_byKey[best], bestDistance) : null;
     }
 }

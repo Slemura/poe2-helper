@@ -8,7 +8,7 @@ public sealed partial class CatalogViewModel : ObservableObject
     private readonly PriceCatalog _prices;
     private readonly CatalogRowFactory _factory;
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(200) };
-    private PriceIndex? _index;
+    private PriceQuery? _query;
     private List<CatalogRow> _rows = [];
     // The user picked a game: stop following the running one.
     private bool _gameChosen;
@@ -54,9 +54,10 @@ public sealed partial class CatalogViewModel : ObservableObject
     public void Refresh(bool force = false)
     {
         var query = _prices.Query(Game);
-        if (!force && ReferenceEquals(query?.Index, _index))
+        // A new query also comes with the same prices when the client language changes.
+        if (!force && ReferenceEquals(query, _query))
             return;
-        _index = query?.Index;
+        _query = query;
         var game = NinjaGame.For(Game);
         Status = query == null
             ? Strings.Prices_Loading

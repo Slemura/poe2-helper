@@ -28,14 +28,18 @@ internal sealed class CatalogRowFactory(IconCache icons, Dispatcher dispatcher)
             IconsMissing = true;
         var trend = PriceQuery.ShownTrend(new PriceAnswer("Price", e.Name, e.Value, null, null, "") { Change = e.Change, LowData = e.LowData });
         var stash = game.StashTypes.Contains(e.Type);
+        // A non-English client: the name as the client writes it, the English one (poe.ninja, trade) below it.
+        var names = query.Names;
+        var local = names == null ? null : e.IsUnique ? names.LocalUnique(e.Name) : names.LocalItem(e.Name);
+        var detail = Detail(e, names);
         return new CatalogRow
         {
             Type = e.Type,
             IconUrl = e.Icon,
             Icons = icons,
             Dispatcher = dispatcher,
-            Name = e.Name,
-            Detail = Detail(e),
+            Name = local ?? e.Name,
+            Detail = local == null ? detail : string.Join(" · ", new[] { detail, e.Name }.Where(p => p.Length > 0)),
             Value = e.Value,
             Amount = money.Amount,
             CurrencyIcon = icon,
@@ -51,11 +55,11 @@ internal sealed class CatalogRowFactory(IconCache icons, Dispatcher dispatcher)
     }
 
     // Second line: base and links of a unique, level, quality and corruption of a gem.
-    private static string Detail(PriceEntry e)
+    private static string Detail(PriceEntry e, LocalNames? names)
     {
         var parts = new List<string>();
         if (e.IsUnique && e.BaseType != null)
-            parts.Add(e.BaseType);
+            parts.Add(names?.LocalBase(e.BaseType) ?? e.BaseType);
         if (e.Links is >= 5)
             parts.Add($"{e.Links}L");
         if (e.IsGem)

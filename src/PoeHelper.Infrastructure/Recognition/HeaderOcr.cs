@@ -13,11 +13,18 @@ public enum Preprocess
 public sealed class HeaderOcr
 {
     private readonly OcrEngine _engine;
+    private readonly int _pad;
 
-    private HeaderOcr(OcrEngine engine) => _engine = engine;
+    private HeaderOcr(OcrEngine engine, int pad) => (_engine, _pad) = (engine, pad);
+
+    // The Russian engine drops words when the letters nearly touch the crop edges ("Сфера удачи" read as nothing,
+    // "Зеркало Каландры" as "Зеркио"); a white margin fixes it. English keeps the crop it was tuned on.
+    public const int RussianPad = 20;
 
     public static HeaderOcr? TryCreate(string language) =>
-        OcrEngine.TryCreateFromLanguage(new Language(language)) is { } engine ? new HeaderOcr(engine) : null;
+        OcrEngine.TryCreateFromLanguage(new Language(language)) is { } engine
+            ? new HeaderOcr(engine, language.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? 0 : RussianPad)
+            : null;
 
     public static IEnumerable<string> AvailableLanguages() =>
         OcrEngine.AvailableRecognizerLanguages.Select(l => l.LanguageTag);
@@ -40,11 +47,26 @@ public sealed class HeaderOcr
             ? crop
             : crop.Resize((int)Math.Round(crop.Width / scale), (int)Math.Round(crop.Height / scale));
 
-    public async Task<string[]> RecognizeAsync(BgraImage crop)
+    // singleLine: the banner holds one line of text, but OCR may split it (Russian OCR breaks long words off a line):
+    // all words, left to right, make one line.
+    public async Task<string[]> RecognizeAsync(BgraImage crop, bool singleLine = false)
     {
-        using var bitmap = crop.ToSoftwareBitmap();
+        using var bitmap = (_pad > 0 ? Pad(crop, _pad) : crop).ToSoftwareBitmap();
         var result = await _engine.RecognizeAsync(bitmap);
+        if (singleLine && result.Lines.Count > 1)
+            return [string.Join(" ", result.Lines.SelectMany(l => l.Words).OrderBy(w => w.BoundingRect.X).Select(w => w.Text))];
         return result.Lines.Select(l => l.Text).ToArray();
+    }
+
+    // A white margin around a mask (black text on white).
+    public static BgraImage Pad(BgraImage mask, int px)
+    {
+        var width = mask.Width + 2 * px;
+        var pixels = new byte[width * (mask.Height + 2 * px) * 4];
+        Array.Fill(pixels, (byte)255);
+        for (var y = 0; y < mask.Height; y++)
+            Array.Copy(mask.Pixels, y * mask.Width * 4, pixels, ((y + px) * width + px) * 4, mask.Width * 4);
+        return new BgraImage(width, mask.Height + 2 * px, pixels);
     }
 
     public static BgraImage Prepare(BgraImage crop, Preprocess mode) => mode switch

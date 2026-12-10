@@ -5,6 +5,8 @@ namespace PoeHelper.App.ViewModels;
 
 public sealed record PlatePositionOption(PlatePosition Position, string Label);
 
+public sealed record GameLanguageOption(string Code, string Label);
+
 // The plate tab: size and look of the price plate, zone hints, and natural-size samples.
 public sealed partial class PlateViewModel : ObservableObject
 {
@@ -12,11 +14,14 @@ public sealed partial class PlateViewModel : ObservableObject
     private readonly PlatePresenter _plate;
     private readonly PriceCatalog _prices;
     private readonly IconCache _icons;
+    private readonly HoverController _hover;
     private double _dpi = 1;
 
-    public PlateViewModel(SettingsService settings, PlatePresenter plate, PriceCatalog prices, IconCache icons, ZoneHintsController zones)
+    public PlateViewModel(SettingsService settings, PlatePresenter plate, PriceCatalog prices, IconCache icons, ZoneHintsController zones,
+        HoverController hover)
     {
         _settings = settings;
+        _hover = hover;
         _plate = plate;
         _prices = prices;
         _icons = icons;
@@ -27,6 +32,25 @@ public sealed partial class PlateViewModel : ObservableObject
         _opacity = s.Opacity;
         _fadeIn = s.FadeIn;
         _position = Positions.FirstOrDefault(p => p.Position == s.Position) ?? Positions[0];
+        _gameLanguage = GameLanguages.FirstOrDefault(l => l.Code == s.GameLanguage) ?? GameLanguages[0];
+    }
+
+    public static IReadOnlyList<GameLanguageOption> GameLanguages { get; } =
+    [
+        new("en", Strings.GameLanguage_En),
+        new("ru", Strings.GameLanguage_Ru),
+    ];
+
+    [ObservableProperty]
+    private GameLanguageOption _gameLanguage;
+
+    partial void OnGameLanguageChanged(GameLanguageOption value)
+    {
+        if (_settings.Current.GameLanguage == value.Code)
+            return;
+        _settings.Current.GameLanguage = value.Code;
+        _settings.SaveLater();
+        _hover.SetGameLanguage(value.Code);
     }
 
     public static IReadOnlyList<PlatePositionOption> Positions { get; } =

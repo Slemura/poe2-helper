@@ -5,7 +5,9 @@
 A Windows overlay for **Path of Exile 1 and 2**: item prices under the cursor, a crafting advisor and a waystone/tablet
 farming helper for PoE 2. Prices come from [poe.ninja](https://poe.ninja), affix data from [poe2db.tw](https://poe2db.tw).
 
-The app interface is in Russian; the game client must be English.
+The app interface is in Russian; the game client should be English. With a Russian client, hover and Ctrl+Alt+C prices
+work experimentally (choose the client language on the plate tab); crafting, farming and zone hints need the English
+client.
 
 ![Price plates](docs/images/plates.png)
 
