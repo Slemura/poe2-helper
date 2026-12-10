@@ -10,6 +10,8 @@
          the list, columns are a fixed grid in every row. -->
     <UserControl.Resources>
         <Style x:Key="HeaderButton" TargetType="Button">
+            <!-- A bare button takes the system text colour (black): the table's own colour instead -->
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
