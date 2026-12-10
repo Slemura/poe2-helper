@@ -79,7 +79,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
             if (analysis.Prefixes >= analysis.MaxPrefixes) full.Add(AffixKind.Prefix);
             if (analysis.Suffixes >= analysis.MaxSuffixes) full.Add(AffixKind.Suffix);
         }
-        var modSearch = new ModSearch(_state.Search.Trim());
+        var modSearch = new ModSearch((_state.Search ?? "").Trim());
         bool SearchOk(AffixMod m) => modSearch.Matches(m.Text, m.Name);
 
         var essencesByTemplate = pool.Essence.ToLookup(m => (m.Kind, m.Template));
@@ -122,8 +122,10 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
             .Select(g => OtherRow(g.OrderBy(m => m.Tier).ToList(), ilvl)));
 
         var minValues = goals.MinValues(pool.Page);
+        var fracture = goals.Fracture(pool.Page);
         foreach (var row in rows)
         {
+            row.IsFracture = row.LadderKey != null && row.LadderKey == fracture;
             row.HasRange = row.LadderKey != null && DivineOdds.FirstRange(row.Text) != null;
             row.MinValueText = row.LadderKey != null && minValues.TryGetValue(row.LadderKey, out var mv) ? mv.ToString(CultureInfo.InvariantCulture) : "";
         }
@@ -182,6 +184,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
         return UiText.Format(Strings.Catalog_Counts, _state.Page?.Label.Text(), prefixes, suffixes, ilvl == 100 ? Strings.Catalog_AnyIlvl : ilvl) +
                (elsewhere.Count > 0 ? UiText.Format(Strings.Catalog_Elsewhere, string.Join(", ", elsewhere)) : "") +
                Strings.Catalog_ChanceHint +
+               (pool.WeightsGuessed ? Strings.Catalog_WeightsGuessed : "") +
                UiText.Format(Strings.Catalog_Source, Strings.Poe2Db_Source, pool.FetchedAt.ToLocalTime());
     }
 
@@ -199,6 +202,17 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
     {
         if (_state.Pool is { } pool && _state.Goals.SetNormalOnly(pool.Page, ladder, on))
             _state.Refresh(CraftRefresh.Targets);
+    }
+
+    // One mark per item: the rows of the previous one lose it.
+    public void SetFracture(string ladder, bool on)
+    {
+        if (_state.Pool is not { } pool || !_state.Goals.SetFracture(pool.Page, ladder, on))
+            return;
+        var fracture = _state.Goals.Fracture(pool.Page);
+        foreach (var row in AllRows)
+            row.SetFracture(row.LadderKey != null && row.LadderKey == fracture);
+        _state.Refresh(CraftRefresh.Targets);
     }
 
     public void SetTier(string ladder, int tier)

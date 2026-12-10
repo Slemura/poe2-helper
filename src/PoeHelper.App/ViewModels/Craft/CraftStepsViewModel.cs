@@ -33,11 +33,16 @@ public sealed partial class CraftStepsViewModel(CraftState state, CraftPricing p
         var bestPlan = priced.Where(x => x.Result.Plan != null)
             .OrderBy(x => x.PerHit ?? double.MaxValue).ThenByDescending(x => x.Result.Good).Select(x => x.Result).FirstOrDefault();
         priced = priced.Where(x => x.Result.Plan == null || x.Result == bestPlan).ToList();
-        Rows = priced
-            .OrderBy(x => Order(x.Result, hasTargets))
-            .ThenBy(x => hasTargets ? x.PerHit ?? double.MaxValue : 0)
-            .ThenByDescending(x => hasTargets ? x.Result.Good : 0)
-            .ThenBy(x => x.Cost ?? double.MaxValue)
+        var grouped = priced.OrderBy(x => Order(x.Result, hasTargets));
+        // The chosen order inside each group; without targets there is no chance or price per hit to sort by.
+        var sorted = !hasTargets ? grouped.ThenBy(x => x.Cost ?? double.MaxValue)
+            : state.Sort switch
+            {
+                StepSort.Chance => grouped.ThenByDescending(x => x.Result.Good).ThenBy(x => x.PerHit ?? double.MaxValue),
+                StepSort.Attempt => grouped.ThenBy(x => x.Cost ?? double.MaxValue).ThenByDescending(x => x.Result.Good),
+                _ => grouped.ThenBy(x => x.PerHit ?? double.MaxValue).ThenByDescending(x => x.Result.Good).ThenBy(x => x.Cost ?? double.MaxValue),
+            };
+        Rows = sorted
             .Select(x => StepRowFactory.Row(x.Result, x.Cost, x.PerHit, x.Note, x.Loop, hasTargets, v => pricing.Money(v, query),
                 pricing.Icons(x.Result.Currencies, query)))
             .ToList();

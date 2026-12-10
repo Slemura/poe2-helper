@@ -24,6 +24,12 @@ Perfect Orb of Transmutation [Perfect Orb of Transmutation]
 Orb of Alchemy [Orb of Alchemy]
   good 0.06165716027 (цель) risk 0 repeatable False approximate False
   spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
+Orb of Alchemy + Sinistral Alchemy [Orb of Alchemy, Omen of Sinistral Alchemy]
+  good 0.1133333333 (цель) risk 0 repeatable False approximate True
+  spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
+Orb of Alchemy + Dextral Alchemy [Orb of Alchemy, Omen of Dextral Alchemy]
+  good 0.02333333333 (цель) risk 0 repeatable False approximate True
+  spec: Add min 0 only - x4 remove Any rarity Rare lord - essence -/- echo False
 Стратегия: Transmutation и Regal, Annulment до одного мода, затем Chaos Orb до цели [Orb of Transmutation, Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.01421379923 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Magic lord - essence -/- echo False
@@ -69,6 +75,20 @@ Regal Orb [Regal Orb]
   outcome 0.06620324396 +(80–89) to maximum Energy Shield
   outcome 0.06620324396 (29.1–33) Life Regeneration per second
   outcome 0.05958291956 +(120–149) to maximum Life
+Regal Orb + Sinistral Coronation [Regal Orb, Omen of Sinistral Coronation]
+  good 0.04054054054 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.04054054054 +(47–50) to Spirit
+  outcome 0.1689189189 +(80–89) to maximum Energy Shield
+  outcome 0.152027027 +(120–149) to maximum Life
+  outcome 0.1182432432 (45–50)% increased Armour
+Regal Orb + Dextral Coronation [Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1088731628 (29.1–33) Life Regeneration per second
+  outcome 0.08709853021 +(31–33) to Strength
+  outcome 0.08709853021 +(31–33) to Dexterity
+  outcome 0.08709853021 +(31–33) to Intelligence
 Greater Regal Orb [Greater Regal Orb]
   good 0.01153106983 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -76,6 +96,20 @@ Greater Regal Orb [Greater Regal Orb]
   outcome 0.06406149904 +(41–45)% to Fire Resistance
   outcome 0.06406149904 +(41–45)% to Cold Resistance
   outcome 0.06406149904 +(41–45)% to Lightning Resistance
+Greater Regal Orb + Sinistral Coronation [Greater Regal Orb, Omen of Sinistral Coronation]
+  good 0.03010033445 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.03010033445 +(47–50) to Spirit
+  outcome 0.1672240803 +(80–89) to maximum Energy Shield
+  outcome 0.1337792642 +(120–149) to maximum Life
+  outcome 0.1337792642 (45–50)% increased Armour
+Greater Regal Orb + Dextral Coronation [Greater Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1038421599 +(41–45)% to Fire Resistance
+  outcome 0.1038421599 +(41–45)% to Cold Resistance
+  outcome 0.1038421599 +(41–45)% to Lightning Resistance
+  outcome 0.1038421599 (29.1–33) Life Regeneration per second
 Perfect Regal Orb [Perfect Regal Orb]
   good 0.007707129094 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -83,6 +117,20 @@ Perfect Regal Orb [Perfect Regal Orb]
   outcome 0.07707129094 +(41–45)% to Cold Resistance
   outcome 0.07707129094 +(80–89) to maximum Energy Shield
   outcome 0.06165703276 +(23–24) to all Attributes
+Perfect Regal Orb + Sinistral Coronation [Perfect Regal Orb, Omen of Sinistral Coronation]
+  good 0.0202020202 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Prefix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.0202020202 +(47–50) to Spirit
+  outcome 0.202020202 +(80–89) to maximum Energy Shield
+  outcome 0.1515151515 (45–50)% increased Armour
+  outcome 0.1515151515 (45–50)% increased Evasion Rating
+Perfect Regal Orb + Dextral Coronation [Perfect Regal Orb, Omen of Dextral Coronation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x1 remove Any rarity Rare lord - essence -/- echo False
+  outcome 0.1246105919 +(41–45)% to Cold Resistance
+  outcome 0.09968847352 +(23–24) to all Attributes
+  outcome 0.09345794393 +(31–33) to Strength
+  outcome 0.09345794393 +(31–33) to Dexterity
 Стратегия: Regal, Annulment до одного мода, затем Chaos Orb до цели [Regal Orb, Orb of Annulment, Chaos Orb]
   good 0.01421379923 (за Chaos) risk 0 repeatable False approximate False
   spec: Add min 0 only - x1 remove Any rarity Rare lord - essence -/- echo False
@@ -117,6 +165,30 @@ Exalted Orb [Exalted Orb]
   outcome 0.09024252679 +(31–33) to Dexterity
   outcome 0.09024252679 +(41–45)% to Fire Resistance
   loop Orb of Annulment: [49.79109018 Exalted Orb, 48.79109018 Orb of Annulment] risk 0
+Exalted Orb + Sinistral Exaltation [Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1128031585 (29.1–33) Life Regeneration per second
+  outcome 0.09024252679 +(31–33) to Strength
+  outcome 0.09024252679 +(31–33) to Dexterity
+  outcome 0.09024252679 +(41–45)% to Fire Resistance
+  loop Orb of Annulment: [23.43667609 Exalted Orb, 23.43667609 Omen of Greater Exaltation, 44.87335219 Orb of Annulment] risk 0
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1128031585 (29.1–33) Life Regeneration per second
+  outcome 0.09024252679 +(31–33) to Strength
+  outcome 0.09024252679 +(31–33) to Dexterity
+  outcome 0.09024252679 +(41–45)% to Fire Resistance
+  loops: none computable
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -125,6 +197,30 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.1055966209 +(41–45)% to Lightning Resistance
   outcome 0.1055966209 (29.1–33) Life Regeneration per second
   loop Orb of Annulment: [66.63327658 Greater Exalted Orb, 65.63327658 Orb of Annulment] risk 0
+Greater Exalted Orb + Sinistral Exaltation [Greater Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1055966209 +(41–45)% to Fire Resistance
+  outcome 0.1055966209 +(41–45)% to Cold Resistance
+  outcome 0.1055966209 +(41–45)% to Lightning Resistance
+  outcome 0.1055966209 (29.1–33) Life Regeneration per second
+  loop Orb of Annulment: [30.81022069 Greater Exalted Orb, 30.81022069 Omen of Greater Exaltation, 59.62044137 Orb of Annulment] risk 0
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.1055966209 +(41–45)% to Fire Resistance
+  outcome 0.1055966209 +(41–45)% to Cold Resistance
+  outcome 0.1055966209 +(41–45)% to Lightning Resistance
+  outcome 0.1055966209 (29.1–33) Life Regeneration per second
+  loops: none computable
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -133,6 +229,30 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.09523809524 +(31–33) to Strength
   outcome 0.09523809524 +(31–33) to Dexterity
   loop Orb of Annulment: [97.95179181 Perfect Exalted Orb, 96.95179181 Orb of Annulment] risk 0
+Perfect Exalted Orb + Sinistral Exaltation [Perfect Exalted Orb, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нет свободного префикса
+  spec: null
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.126984127 +(41–45)% to Cold Resistance
+  outcome 0.1015873016 +(23–24) to all Attributes
+  outcome 0.09523809524 +(31–33) to Strength
+  outcome 0.09523809524 +(31–33) to Dexterity
+  loop Orb of Annulment: [44.60212876 Perfect Exalted Orb, 44.60212876 Omen of Greater Exaltation, 87.20425753 Orb of Annulment] risk 0
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only Suffix x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.126984127 +(41–45)% to Cold Resistance
+  outcome 0.1015873016 +(23–24) to all Attributes
+  outcome 0.09523809524 +(31–33) to Strength
+  outcome 0.09523809524 +(31–33) to Dexterity
+  loops: none computable
 Chaos Orb [Chaos Orb]
   good 0.0125478382 (цель) risk 0 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -175,9 +295,55 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.08277289188 +(31–33) to Strength
   outcome 0.08277289188 +(31–33) to Dexterity
   outcome 0.08277289188 +(31–33) to Intelligence
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0.01228668942 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.01228668942 +(47–50) to Spirit
+  outcome 0.06825938567 +(41–45)% to Fire Resistance
+  outcome 0.06825938567 +(41–45)% to Cold Resistance
+  outcome 0.06825938567 +(41–45)% to Lightning Resistance
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0.011969833 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.011969833 +(47–50) to Spirit
+  outcome 0.06649907219 +(41–45)% to Fire Resistance
+  outcome 0.06649907219 +(41–45)% to Cold Resistance
+  outcome 0.06649907219 +(41–45)% to Lightning Resistance
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.09737098345 +(41–45)% to Fire Resistance
+  outcome 0.09737098345 +(41–45)% to Cold Resistance
+  outcome 0.09737098345 +(41–45)% to Lightning Resistance
+  outcome 0.09737098345 (29.1–33) Life Regeneration per second
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0.008281573499 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.008281573499 +(47–50) to Spirit
+  outcome 0.08281573499 +(41–45)% to Cold Resistance
+  outcome 0.08281573499 +(80–89) to maximum Energy Shield
+  outcome 0.06625258799 +(23–24) to all Attributes
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0.008014449106 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.008014449106 +(47–50) to Spirit
+  outcome 0.08014449106 +(41–45)% to Cold Resistance
+  outcome 0.08014449106 +(80–89) to maximum Energy Shield
+  outcome 0.06411559285 +(23–24) to all Attributes
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.115942029 +(41–45)% to Cold Resistance
+  outcome 0.09275362319 +(23–24) to all Attributes
+  outcome 0.08695652174 +(31–33) to Strength
+  outcome 0.08695652174 +(31–33) to Dexterity
 Orb of Annulment [Orb of Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -194,6 +360,14 @@ Preserved Collarbone [Preserved Collarbone]
   outcome 0.09024252679 +(31–33) to Dexterity
   outcome 0.09024252679 +(41–45)% to Fire Resistance
   loops: none computable
+Preserved Collarbone + Sinistral Necromancy [Preserved Collarbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Preserved Collarbone + Omen of the Blackblooded [Preserved Collarbone, Omen of the Blackblooded]
   good 0.4285714286 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 0 only - x1 remove Any rarity - lord Kurgal essence -/- echo False
@@ -202,6 +376,38 @@ Preserved Collarbone + Omen of the Blackblooded [Preserved Collarbone, Omen of t
   outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
   outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
   loop Orb of Annulment + Omen of Light: [2.333333333 Preserved Collarbone, 2.333333333 Omen of the Blackblooded, 1.333333333 Orb of Annulment, 1.333333333 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Sinistral Necromancy [Preserved Collarbone, Omen of the Blackblooded, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет модов Kurgal для этого предмета
+  spec: null
+Preserved Collarbone + Omen of the Blackblooded + Dextral Necromancy [Preserved Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy]
+  good 0.4285714286 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo False
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [2.333333333 Preserved Collarbone, 2.333333333 Omen of the Blackblooded, 2.333333333 Omen of Dextral Necromancy, 1.333333333 Orb of Annulment, 1.333333333 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Abyssal Echoes [Preserved Collarbone, Omen of the Blackblooded, Omen of Abyssal Echoes]
+  good 0.6734693878 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only - x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.484848485 Preserved Collarbone, 1.484848485 Omen of the Blackblooded, 1.484848485 Omen of Abyssal Echoes, 0.4848484848 Orb of Annulment, 0.4848484848 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Sinistral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of the Blackblooded, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет модов Kurgal для этого предмета
+  spec: null
+Preserved Collarbone + Omen of the Blackblooded + Dextral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0.6734693878 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.484848485 Preserved Collarbone, 1.484848485 Omen of the Blackblooded, 1.484848485 Omen of Dextral Necromancy, 1.484848485 Omen of Abyssal Echoes, 0.4848484848 Orb of Annulment, 0.4848484848 Omen of Light] risk 0
 Ancient Collarbone [Ancient Collarbone]
   good 0 (цель) risk 0 repeatable False approximate True
   warning: займёт единственное место десекрейта — оно нужно для цели «+(3–5)% to Quality of all Skills» (только десекрейтом лорда)
@@ -211,6 +417,14 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.092272203 +(23–24) to all Attributes
   outcome 0.092272203 +(41–45)% to Fire Resistance
   loops: none computable
+Ancient Collarbone + Sinistral Necromancy [Ancient Collarbone, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
+Ancient Collarbone + Sinistral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет свободного места этого типа
+  spec: null
 Ancient Collarbone + Omen of the Blackblooded [Ancient Collarbone, Omen of the Blackblooded]
   good 0.4285714286 (цель) risk 0 repeatable False approximate True
   spec: Desecrate min 40 only - x1 remove Any rarity - lord Kurgal essence -/- echo False
@@ -219,6 +433,38 @@ Ancient Collarbone + Omen of the Blackblooded [Ancient Collarbone, Omen of the B
   outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
   outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
   loop Orb of Annulment + Omen of Light: [2.333333333 Ancient Collarbone, 2.333333333 Omen of the Blackblooded, 1.333333333 Orb of Annulment, 1.333333333 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Sinistral Necromancy [Ancient Collarbone, Omen of the Blackblooded, Omen of Sinistral Necromancy]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет модов Kurgal для этого предмета
+  spec: null
+Ancient Collarbone + Omen of the Blackblooded + Dextral Necromancy [Ancient Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy]
+  good 0.4285714286 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo False
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [2.333333333 Ancient Collarbone, 2.333333333 Omen of the Blackblooded, 2.333333333 Omen of Dextral Necromancy, 1.333333333 Orb of Annulment, 1.333333333 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Abyssal Echoes [Ancient Collarbone, Omen of the Blackblooded, Omen of Abyssal Echoes]
+  good 0.6734693878 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only - x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.484848485 Ancient Collarbone, 1.484848485 Omen of the Blackblooded, 1.484848485 Omen of Abyssal Echoes, 0.4848484848 Orb of Annulment, 0.4848484848 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Sinistral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of the Blackblooded, Omen of Sinistral Necromancy, Omen of Abyssal Echoes]
+  good 0 (цель) risk 0 repeatable False approximate True
+  unavailable: нет модов Kurgal для этого предмета
+  spec: null
+Ancient Collarbone + Omen of the Blackblooded + Dextral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0.6734693878 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.4285714286 +(3–5)% to Quality of all Skills
+  outcome 0.4285714286 (10–15)% increased Exposure Effect
+  outcome 0.4285714286 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.4285714286 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.484848485 Ancient Collarbone, 1.484848485 Omen of the Blackblooded, 1.484848485 Omen of Dextral Necromancy, 1.484848485 Omen of Abyssal Echoes, 0.4848484848 Orb of Annulment, 0.4848484848 Omen of Light] risk 0
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.01421379923 (за Chaos) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -253,6 +499,22 @@ Exalted Orb [Exalted Orb]
   outcome 0.06398862424 +(120–149) to maximum Life
   outcome 0.05687877711 +(31–33) to Dexterity
   loops: none computable
+Exalted Orb + Greater Exaltation [Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 0 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.07109847138 +(80–89) to maximum Energy Shield
+  outcome 0.07109847138 (29.1–33) Life Regeneration per second
+  outcome 0.06398862424 +(120–149) to maximum Life
+  outcome 0.05687877711 +(31–33) to Dexterity
+  loops: none computable
+Exalted Orb + Greater Exaltation + Sinistral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Exalted Orb + Greater Exaltation + Dextral Exaltation [Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Greater Exalted Orb [Greater Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 35 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -261,6 +523,22 @@ Greater Exalted Orb [Greater Exalted Orb]
   outcome 0.06835269993 +(41–45)% to Lightning Resistance
   outcome 0.06835269993 +(80–89) to maximum Energy Shield
   loops: none computable
+Greater Exalted Orb + Greater Exaltation [Greater Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 35 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.06835269993 +(41–45)% to Fire Resistance
+  outcome 0.06835269993 +(41–45)% to Cold Resistance
+  outcome 0.06835269993 +(41–45)% to Lightning Resistance
+  outcome 0.06835269993 +(80–89) to maximum Energy Shield
+  loops: none computable
+Greater Exalted Orb + Greater Exaltation + Sinistral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Greater Exalted Orb + Greater Exaltation + Dextral Exaltation [Greater Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Perfect Exalted Orb [Perfect Exalted Orb]
   good 0 (цель) risk 0 repeatable False approximate False
   spec: Add min 50 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -269,6 +547,22 @@ Perfect Exalted Orb [Perfect Exalted Orb]
   outcome 0.06597938144 +(23–24) to all Attributes
   outcome 0.0618556701 +(31–33) to Dexterity
   loops: none computable
+Perfect Exalted Orb + Greater Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  spec: Add min 50 only - x2 remove Any rarity - lord - essence -/- echo False
+  outcome 0.0824742268 +(41–45)% to Cold Resistance
+  outcome 0.0824742268 +(80–89) to maximum Energy Shield
+  outcome 0.06597938144 +(23–24) to all Attributes
+  outcome 0.0618556701 +(31–33) to Dexterity
+  loops: none computable
+Perfect Exalted Orb + Greater Exaltation + Sinistral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Sinistral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
+Perfect Exalted Orb + Greater Exaltation + Dextral Exaltation [Perfect Exalted Orb, Omen of Greater Exaltation, Omen of Dextral Exaltation]
+  good 0 (цель) risk 0 repeatable False approximate False
+  unavailable: нужно два свободных места
+  spec: null
 Chaos Orb [Chaos Orb]
   good 0 (цель) risk 0.25 repeatable True approximate False
   spec: Chaos min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -311,6 +605,48 @@ Chaos Orb + Dextral Erasure [Chaos Orb, Omen of Dextral Erasure]
   outcome 0.06801213211 (29.1–33) Life Regeneration per second
   outcome 0.0612109189 +(120–149) to maximum Life
   outcome 0.05440970569 +(31–33) to Dexterity
+Greater Chaos Orb + Whittling [Greater Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.09858287123 +(180–189) to maximum Mana
+  outcome 0.06161429452 +(41–45)% to Fire Resistance
+  outcome 0.06161429452 +(41–45)% to Cold Resistance
+  outcome 0.06161429452 +(41–45)% to Lightning Resistance
+Greater Chaos Orb + Sinistral Erasure [Greater Chaos Orb, Omen of Sinistral Erasure]
+  good 0 (цель) risk 0.5 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.006076975017 +(47–50) to Spirit
+  outcome 0.06456811957 +(41–45)% to Fire Resistance
+  outcome 0.06456811957 +(41–45)% to Cold Resistance
+  outcome 0.06456811957 +(41–45)% to Lightning Resistance
+Greater Chaos Orb + Dextral Erasure [Greater Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 35 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.06514834937 +(41–45)% to Fire Resistance
+  outcome 0.06514834937 +(41–45)% to Cold Resistance
+  outcome 0.06514834937 +(41–45)% to Lightning Resistance
+  outcome 0.06514834937 +(80–89) to maximum Energy Shield
+Perfect Chaos Orb + Whittling [Perfect Chaos Orb, Omen of Whittling]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Lowest rarity - lord - essence -/- echo False
+  outcome 0.1100917431 +(180–189) to maximum Mana
+  outcome 0.07339449541 +(41–45)% to Cold Resistance
+  outcome 0.07339449541 +(80–89) to maximum Energy Shield
+  outcome 0.05871559633 +(23–24) to all Attributes
+Perfect Chaos Orb + Sinistral Erasure [Perfect Chaos Orb, Omen of Sinistral Erasure]
+  good 0 (цель) risk 0.5 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Prefix rarity - lord - essence -/- echo False
+  outcome 0.00408997955 +(47–50) to Spirit
+  outcome 0.07759704321 +(41–45)% to Cold Resistance
+  outcome 0.07759704321 +(80–89) to maximum Energy Shield
+  outcome 0.06207763457 +(23–24) to all Attributes
+Perfect Chaos Orb + Dextral Erasure [Perfect Chaos Orb, Omen of Dextral Erasure]
+  good 0 (цель) risk 0 repeatable True approximate False
+  spec: Chaos min 50 only - x1 remove Suffix rarity - lord - essence -/- echo False
+  outcome 0.0781276823 +(41–45)% to Cold Resistance
+  outcome 0.0781276823 +(80–89) to maximum Energy Shield
+  outcome 0.06250214584 +(23–24) to all Attributes
+  outcome 0.05859576173 +(31–33) to Dexterity
 Orb of Annulment [Orb of Annulment]
   good 0.75 (убрать лишнее) risk 0.25 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -320,6 +656,10 @@ Orb of Annulment + Sinistral Annulment [Orb of Annulment, Omen of Sinistral Annu
 Orb of Annulment + Dextral Annulment [Orb of Annulment, Omen of Dextral Annulment]
   good 1 (убрать лишнее) risk 0 repeatable False approximate False
   spec: Annul min 0 only - x1 remove Suffix rarity - lord - essence -/- echo False
+Orb of Annulment + Light [Orb of Annulment, Omen of Light]
+  good 0 (убрать лишнее) risk 0 repeatable False approximate False
+  unavailable: нечего убирать
+  spec: null
 Fracturing Orb [Fracturing Orb]
   good 0.25 (закрепить цель) risk 0 repeatable False approximate False
   spec: Fracture min 0 only - x1 remove Any rarity - lord - essence -/- echo False
@@ -344,6 +684,30 @@ Preserved Collarbone + Omen of the Blackblooded [Preserved Collarbone, Omen of t
   outcome 0.2727272727 (35–50)% increased Energy Shield from Equipped Body Armour
   outcome 0.2727272727 Invocated Spells have (10–20)% chance to consume half as much Energy
   loop Orb of Annulment + Omen of Light: [3.666666667 Preserved Collarbone, 3.666666667 Omen of the Blackblooded, 2.666666667 Orb of Annulment, 2.666666667 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Dextral Necromancy [Preserved Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy]
+  good 0.375 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo False
+  outcome 0.375 +(3–5)% to Quality of all Skills
+  outcome 0.375 (10–15)% increased Exposure Effect
+  outcome 0.375 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.375 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [2.666666667 Preserved Collarbone, 2.666666667 Omen of the Blackblooded, 2.666666667 Omen of Dextral Necromancy, 1.666666667 Orb of Annulment, 1.666666667 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Abyssal Echoes [Preserved Collarbone, Omen of the Blackblooded, Omen of Abyssal Echoes]
+  good 0.4710743802 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only - x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.2727272727 +(3–5)% to Quality of all Skills
+  outcome 0.2727272727 (15–25)% increased Spell Damage while on Full Energy Shield
+  outcome 0.2727272727 (35–50)% increased Energy Shield from Equipped Body Armour
+  outcome 0.2727272727 Invocated Spells have (10–20)% chance to consume half as much Energy
+  loop Orb of Annulment + Omen of Light: [2.122807018 Preserved Collarbone, 2.122807018 Omen of the Blackblooded, 2.122807018 Omen of Abyssal Echoes, 1.122807018 Orb of Annulment, 1.122807018 Omen of Light] risk 0
+Preserved Collarbone + Omen of the Blackblooded + Dextral Necromancy + Abyssal Echoes [Preserved Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0.609375 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 0 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.375 +(3–5)% to Quality of all Skills
+  outcome 0.375 (10–15)% increased Exposure Effect
+  outcome 0.375 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.375 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.641025641 Preserved Collarbone, 1.641025641 Omen of the Blackblooded, 1.641025641 Omen of Dextral Necromancy, 1.641025641 Omen of Abyssal Echoes, 0.641025641 Orb of Annulment, 0.641025641 Omen of Light] risk 0
 Ancient Collarbone [Ancient Collarbone]
   good 0 (цель) risk 0 repeatable False approximate True
   warning: займёт единственное место десекрейта — оно нужно для цели «+(3–5)% to Quality of all Skills» (только десекрейтом лорда)
@@ -351,7 +715,7 @@ Ancient Collarbone [Ancient Collarbone]
   outcome 0.07423904974 +(80–89) to maximum Energy Shield
   outcome 0.05939123979 +(31–33) to Dexterity
   outcome 0.05939123979 +(31–33) to Intelligence
-  outcome 0.05939123979 +(23–24) to all Attributes
+  outcome 0.05939123979 +(41–45)% to Fire Resistance
   loops: none computable
 Ancient Collarbone + Omen of the Blackblooded [Ancient Collarbone, Omen of the Blackblooded]
   good 0.2727272727 (цель) risk 0 repeatable False approximate True
@@ -361,6 +725,30 @@ Ancient Collarbone + Omen of the Blackblooded [Ancient Collarbone, Omen of the B
   outcome 0.2727272727 (35–50)% increased Energy Shield from Equipped Body Armour
   outcome 0.2727272727 Invocated Spells have (10–20)% chance to consume half as much Energy
   loop Orb of Annulment + Omen of Light: [3.666666667 Ancient Collarbone, 3.666666667 Omen of the Blackblooded, 2.666666667 Orb of Annulment, 2.666666667 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Dextral Necromancy [Ancient Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy]
+  good 0.375 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo False
+  outcome 0.375 +(3–5)% to Quality of all Skills
+  outcome 0.375 (10–15)% increased Exposure Effect
+  outcome 0.375 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.375 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [2.666666667 Ancient Collarbone, 2.666666667 Omen of the Blackblooded, 2.666666667 Omen of Dextral Necromancy, 1.666666667 Orb of Annulment, 1.666666667 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Abyssal Echoes [Ancient Collarbone, Omen of the Blackblooded, Omen of Abyssal Echoes]
+  good 0.4710743802 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only - x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.2727272727 +(3–5)% to Quality of all Skills
+  outcome 0.2727272727 (15–25)% increased Spell Damage while on Full Energy Shield
+  outcome 0.2727272727 (35–50)% increased Energy Shield from Equipped Body Armour
+  outcome 0.2727272727 Invocated Spells have (10–20)% chance to consume half as much Energy
+  loop Orb of Annulment + Omen of Light: [2.122807018 Ancient Collarbone, 2.122807018 Omen of the Blackblooded, 2.122807018 Omen of Abyssal Echoes, 1.122807018 Orb of Annulment, 1.122807018 Omen of Light] risk 0
+Ancient Collarbone + Omen of the Blackblooded + Dextral Necromancy + Abyssal Echoes [Ancient Collarbone, Omen of the Blackblooded, Omen of Dextral Necromancy, Omen of Abyssal Echoes]
+  good 0.609375 (цель) risk 0 repeatable False approximate True
+  spec: Desecrate min 40 only Suffix x1 remove Any rarity - lord Kurgal essence -/- echo True
+  outcome 0.375 +(3–5)% to Quality of all Skills
+  outcome 0.375 (10–15)% increased Exposure Effect
+  outcome 0.375 (8–12)% increased Cooldown Recovery Rate
+  outcome 0.375 Recover (2–3)% of maximum Mana on Kill
+  loop Orb of Annulment + Omen of Light: [1.641025641 Ancient Collarbone, 1.641025641 Omen of the Blackblooded, 1.641025641 Omen of Dextral Necromancy, 1.641025641 Omen of Abyssal Echoes, 0.641025641 Orb of Annulment, 0.641025641 Omen of Light] risk 0
 Стратегия: Annulment до одного мода, затем Chaos Orb до цели [Orb of Annulment, Chaos Orb]
   good 0.01421379923 (за Chaos) risk 0 repeatable False approximate False
   warning: снимет и моды-цели, уже стоящие на предмете: стратегия — для первой цели

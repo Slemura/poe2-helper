@@ -1,9 +1,9 @@
 namespace PoeHelper.Domain.Crafting;
 
-public enum StagePolicy { Strategy, AnnulLoop, AnnulKindLoop, LightLoop, Repeat, Fresh, Once, Fracture, RiskyRepeat, Divine }
+public enum StagePolicy { Strategy, AnnulLoop, AnnulKindLoop, LightLoop, Repeat, Fresh, Once, Fracture, RiskyRepeat, Divine, RiskyOnce, ClearSlot }
 
 public sealed record PlanChoice(StepResult Step, StagePolicy Policy, IReadOnlyList<(string Currency, double Count)> Expected, double? Cost,
-    int FillTo = 0, double Risk = 0);
+    int FillTo = 0, double Risk = 0, AffixKind? FillKind = null);
 
 public sealed record PlanStage(PlanChoice Choice, int Reached, CraftItem After, Phrase Goal, IReadOnlySet<string> GoalLadders,
     double Cost, IReadOnlyList<(string Currency, double Count)> Expected);

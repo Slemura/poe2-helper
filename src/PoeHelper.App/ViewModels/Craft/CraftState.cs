@@ -1,11 +1,12 @@
 namespace PoeHelper.App.ViewModels.Craft;
 
-public enum CraftRefresh { All, Targets, Catalog, Layout }
+public enum CraftRefresh { All, Targets, Catalog, Layout, Steps }
+
+public enum StepSort { PerHit, Chance, Attempt }
 
 // State shared by the craft panels; the craft view model rebuilds them when it changes.
 public sealed partial class CraftState(CraftGoals goals) : ObservableObject
 {
-    private static readonly int[] TopTierChoices = [0, 3, 2, 1];
     private static readonly string[] Kinds = ["all", "prefix", "suffix"];
     private static readonly string[] Sources = ["all", "orbs", "desecration", "essence"];
 
@@ -21,8 +22,19 @@ public sealed partial class CraftState(CraftGoals goals) : ObservableObject
     [ObservableProperty]
     private string _search = "";
 
+    // The order of the step list: by price per hit, by chance, by price per attempt.
     [ObservableProperty]
-    private int _tierIndex;
+    private int _sortIndex;
+
+    // The prefix and suffix tables are hidden for a while (the next-step panel takes their place).
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TablesToggleText))]
+    private bool _tablesHidden;
+
+    public string TablesToggleText => TablesHidden ? Strings.Steps_ShowTables : Strings.Steps_HideTables;
+
+    [RelayCommand]
+    private void ToggleTables() => TablesHidden = !TablesHidden;
 
     [ObservableProperty]
     private string _status = UiText.Format(Strings.Craft_Intro, Strings.Poe2Db_Source);
@@ -34,7 +46,7 @@ public sealed partial class CraftState(CraftGoals goals) : ObservableObject
     public bool Quiet { get; set; }
 
     public int? Ilvl => int.TryParse(IlvlText.Trim(), out var l) && l > 0 ? l : null;
-    public int TopTiers => TierIndex is >= 0 and < 4 ? TopTierChoices[TierIndex] : 0;
+    public StepSort Sort => SortIndex is >= 0 and <= (int)StepSort.Attempt ? (StepSort)SortIndex : StepSort.PerHit;
     public string Kind => KindIndex is >= 0 and < 3 ? Kinds[KindIndex] : "all";
     public string Source => SourceIndex is >= 0 and < 4 ? Sources[SourceIndex] : "all";
 
@@ -42,7 +54,7 @@ public sealed partial class CraftState(CraftGoals goals) : ObservableObject
 
     public CraftAnalysis? Analysis() => Pool != null && Item != null ? CraftAnalysis.Create(Item, Pool) : null;
 
-    public CraftTarget Target(ModPool pool) => goals.Target(pool, TopTiers);
+    public CraftTarget Target(ModPool pool) => goals.Target(pool);
 
     public void Refresh(CraftRefresh what = CraftRefresh.All)
     {
@@ -55,5 +67,5 @@ public sealed partial class CraftState(CraftGoals goals) : ObservableObject
     partial void OnIlvlTextChanged(string value) => Refresh();
     partial void OnKindIndexChanged(int value) => Refresh(CraftRefresh.Layout);
     partial void OnSourceIndexChanged(int value) => Refresh(CraftRefresh.Catalog);
-    partial void OnTierIndexChanged(int value) => Refresh(CraftRefresh.Targets);
+    partial void OnSortIndexChanged(int value) => Refresh(CraftRefresh.Steps);
 }

@@ -26,6 +26,8 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         (State, Catalog, Item, Steps, Plan, Sandbox) = (state, catalog, item, steps, plan, sandbox);
         (_pricing, _desktop, _settings, _log) = (pricing, desktop, settings.Current, log);
         state.RefreshRequested += Refresh;
+        plan.Enabled = _settings.CraftPlan;
+        plan.EnabledChanged += on => _settings.SaveCraftPlan(on);
         // Source icons arrive in a burst in the background: rebuild once it settles.
         _iconTimer.Tick += (_, _) =>
         {
@@ -48,6 +50,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     public CraftItemViewModel Item { get; }
     public CraftStepsViewModel Steps { get; }
     public CraftPlanViewModel Plan { get; }
+    public CraftPricing Pricing => _pricing;
     public CraftSandboxViewModel Sandbox { get; }
 
     public double? ItemWidth => _settings.CraftItemWidth;
@@ -141,6 +144,11 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         if (what == CraftRefresh.Layout)
             return;
         var analysis = State.Analysis();
+        if (what == CraftRefresh.Steps)
+        {
+            Steps.Show(analysis);
+            return;
+        }
         if (what == CraftRefresh.Catalog)
         {
             Catalog.Show(analysis);

@@ -47,8 +47,12 @@ public static partial class CraftSim
         {
             case StepAction.Add:
                 for (var i = 0; i < spec.Count; i++)
-                    if (!AddOne(spec.MinLevel, spec.Only))
+                {
+                    // Sinistral/Dextral Alchemy: that kind up to its maximum, the rest of the other kind.
+                    var only = spec.Fill is { } fill ? (Free(fill) ? fill : fill == AffixKind.Prefix ? AffixKind.Suffix : AffixKind.Prefix) : spec.Only;
+                    if (!AddOne(spec.MinLevel, only))
                         break;
+                }
                 break;
 
             case StepAction.Chaos:
@@ -90,7 +94,7 @@ public static partial class CraftSim
                 if (spec.Lord is { } lord)
                 {
                     // Lord omen: three different mods of that lord, equally likely as their weights are unknown.
-                    var lordMods = ModCandidates.Lord(pool, ilvl, Taken(), Free, spec.MinLevel, lord);
+                    var lordMods = ModCandidates.Lord(pool, ilvl, Taken(), k => Free(k) && (spec.Only == null || k == spec.Only), spec.MinLevel, lord);
                     if (lordMods.Count == 0)
                         return new SimResult(item, Phrase.Of(PhraseKey.NoLordMods, lord));
                     sample = lordMods[rng.Next(lordMods.Count)];
@@ -189,6 +193,14 @@ public static partial class CraftSim
     private static int Decimals(string number) => number.IndexOf('.') is var dot and >= 0 ? number.Length - dot - 1 : 0;
 
     // Fractured mods are never removed, as in NextStep.
+    // Indexes of the item's mods (in analysis order) that a removal with this rule can take: Whittling, Erasure, omens of Annulment.
+    public static IReadOnlyList<int> RemovalCandidates(CraftAnalysis analysis, RemoveRule rule)
+    {
+        var mods = analysis.Mods.Select(i => (i.Mod, i.Match)).ToList();
+        var picked = Removable(mods, rule);
+        return mods.Select((m, i) => (m, i)).Where(x => picked.Contains(x.m)).Select(x => x.i).ToList();
+    }
+
     private static List<(CraftMod Mod, AffixMod? Match)> Removable(List<(CraftMod Mod, AffixMod? Match)> mods, RemoveRule rule)
     {
         var removable = mods.Where(m => m.Mod.Origin != ModOrigin.Fractured).ToList();

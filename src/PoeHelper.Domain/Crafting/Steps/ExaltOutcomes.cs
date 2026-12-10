@@ -8,9 +8,9 @@ internal sealed class ExaltOutcomes(StepContext ctx)
         ctx.AddOne(s, min, only)?.Dist.GroupBy(d => ClassKey(d.Mod))
             .Select(g => (g.Sum(d => d.P), (IReadOnlyList<AffixMod>)[g.First().Mod])).ToList();
 
-    public IEnumerable<(double, IReadOnlyList<AffixMod>)>? TwoMods(SlotState s, int min)
+    public IEnumerable<(double, IReadOnlyList<AffixMod>)>? TwoMods(SlotState s, int min, AffixKind? only = null)
     {
-        if (ctx.AddOne(s, min, null) is not { } first)
+        if (ctx.AddOne(s, min, only) is not { } first)
             return null;
         var pairs = new Dictionary<string, (double P, AffixMod First, AffixMod? Second)>();
         void Add(string key, double p, AffixMod m1, AffixMod? m2)
@@ -20,7 +20,7 @@ internal sealed class ExaltOutcomes(StepContext ctx)
         }
         foreach (var family in first.Dist.GroupBy(d => FamilyKey(d.Mod)))
         {
-            var next = ctx.AddOne(s.With(family.First().Mod), min, null);
+            var next = ctx.AddOne(s.With(family.First().Mod), min, only);
             var seconds = next?.Dist.GroupBy(d => ClassKey(d.Mod)).Select(g => (Key: g.Key, P: g.Sum(d => d.P), Mod: g.First().Mod)).ToList();
             foreach (var c1 in family.GroupBy(d => ClassKey(d.Mod)))
             {
@@ -36,9 +36,9 @@ internal sealed class ExaltOutcomes(StepContext ctx)
         return pairs.Values.Select(v => (v.P, v.Second == null ? (IReadOnlyList<AffixMod>)[v.First] : [v.First, v.Second])).ToList();
     }
 
-    public double TwoModsHit(SlotState s, int min)
+    public double TwoModsHit(SlotState s, int min, AffixKind? only = null)
     {
-        if (ctx.AddOne(s, min, null) is not { } first)
+        if (ctx.AddOne(s, min, only) is not { } first)
             return 0;
         double good = 0;
         var byFamily = new Dictionary<string, double>();
@@ -51,7 +51,7 @@ internal sealed class ExaltOutcomes(StepContext ctx)
             }
             var familyKey = FamilyKey(m1);
             if (!byFamily.TryGetValue(familyKey, out var hit))
-                byFamily[familyKey] = hit = ctx.AddOne(s.With(m1), min, null)?.Hit ?? 0;
+                byFamily[familyKey] = hit = ctx.AddOne(s.With(m1), min, only)?.Hit ?? 0;
             good += p1 * hit;
         }
         return good;

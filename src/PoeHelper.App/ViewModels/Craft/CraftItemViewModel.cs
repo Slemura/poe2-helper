@@ -61,7 +61,8 @@ public sealed partial class CraftItemViewModel(CraftState state) : ObservableObj
             Prefixes = Suffixes = null;
             return;
         }
-        var rows = Rows(item, analysis);
+        var rows = _modRows = Rows(item, analysis);
+        _analysis = analysis;
         if (previous != null)
             for (var i = 0; i < rows.Count && i < item.Mods.Count; i++)
                 if (!previous.Mods.Contains(item.Mods[i]))
@@ -70,6 +71,19 @@ public sealed partial class CraftItemViewModel(CraftState state) : ObservableObj
         Suffixes = Frame(rows, AffixKind.Suffix, maxSuffixes, analysis);
         PrefixCount = $"{Prefixes.Count(r => !r.IsEmpty)} / {maxPrefixes}";
         SuffixCount = $"{Suffixes.Count(r => !r.IsEmpty)} / {maxSuffixes}";
+    }
+
+    private List<CraftModRow> _modRows = [];
+    private CraftAnalysis? _analysis;
+
+    // Marks the mods a step can remove when it picks them by a rule (lowest level, prefix, suffix, desecrated); null clears.
+    public void MarkRemoval(StepSpec? spec)
+    {
+        var picked = spec is { Action: StepAction.Chaos or StepAction.Annul, Remove: not RemoveRule.Any } && _analysis != null
+            ? CraftSim.RemovalCandidates(_analysis, spec.Remove).ToHashSet()
+            : [];
+        for (var i = 0; i < _modRows.Count; i++)
+            _modRows[i].Removal = picked.Contains(i);
     }
 
     private List<CraftModRow> Rows(CraftItem item, CraftAnalysis? analysis)
@@ -81,7 +95,7 @@ public sealed partial class CraftItemViewModel(CraftState state) : ObservableObj
         var tierPick = page != null ? goals.TierPick(page) : new Dictionary<string, int>();
         var minValues = page != null ? goals.MinValues(page) : new Dictionary<string, double>();
         return analysis == null
-            ? item.Mods.Select(m => ModRow(new ModInfo(m, null, null, null), targets, normalOnly, state.TopTiers, tierPick, minValues)).ToList()
-            : analysis.Mods.Select(m => ModRow(m, targets, normalOnly, state.TopTiers, tierPick, minValues)).ToList();
+            ? item.Mods.Select(m => ModRow(new ModInfo(m, null, null, null), targets, normalOnly, tierPick, minValues)).ToList()
+            : analysis.Mods.Select(m => ModRow(m, targets, normalOnly, tierPick, minValues)).ToList();
     }
 }

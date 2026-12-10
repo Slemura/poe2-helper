@@ -11,16 +11,17 @@ internal sealed class EssenceSteps(StepContext ctx)
     public IEnumerable<StepResult> ForRare()
     {
         var removable = ctx.Removable;
-        var prefixes = removable.Where(m => m.Kind == AffixKind.Prefix).ToList();
-        var suffixes = removable.Where(m => m.Kind == AffixKind.Suffix).ToList();
         foreach (var essence in _hits.Where(e => e.PerfectEssence))
-        {
-            yield return Perfect(essence, essence.Name, [essence.Name], removable, RemoveRule.Any);
-            yield return Perfect(essence, $"{essence.Name} + Sinistral Crystallisation", [essence.Name, "Omen of Sinistral Crystallisation"],
-                prefixes, RemoveRule.Prefix);
-            yield return Perfect(essence, $"{essence.Name} + Dextral Crystallisation", [essence.Name, "Omen of Dextral Crystallisation"],
-                suffixes, RemoveRule.Suffix);
-        }
+            foreach (var combo in NextStep.Computed(ComboCurrency.PerfectEssence))
+            {
+                var (mods, rule) = combo.Side switch
+                {
+                    AffixKind.Prefix => (removable.Where(m => m.Kind == AffixKind.Prefix).ToList(), RemoveRule.Prefix),
+                    AffixKind.Suffix => (removable.Where(m => m.Kind == AffixKind.Suffix).ToList(), RemoveRule.Suffix),
+                    _ => (removable, RemoveRule.Any),
+                };
+                yield return Perfect(essence, combo.Label(essence.Name), combo.Currencies(essence.Name), mods, rule);
+            }
     }
 
     private StepResult Magic(AffixMod essence)

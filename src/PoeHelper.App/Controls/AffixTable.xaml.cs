@@ -15,6 +15,8 @@ public partial class AffixTable : UserControl
 
     public event Action<string, bool>? NormalOnlyChanged;
 
+    public event Action<string, bool>? FractureChanged;
+
     // Tier 0 means the shared threshold.
     public event Action<string, int>? TierChanged;
 
@@ -150,5 +152,11 @@ public partial class AffixTable : UserControl
     {
         if (sender is CheckBox { Tag: string ladder } box)
             NormalOnlyChanged?.Invoke(ladder, box.IsChecked == true);
+    }
+
+    private void OnFractureChanged(object sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox { Tag: string ladder } box)
+            FractureChanged?.Invoke(ladder, box.IsChecked == true);
     }
 }

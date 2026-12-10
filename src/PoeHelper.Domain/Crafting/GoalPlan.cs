@@ -10,6 +10,9 @@ public static class GoalPlan
     {
         if (fracture == false)
             return Search(analysis, target, goal, price, seed, fracture: false, ct);
+        // The player marked a target to fix: only the Fracturing path follows that order.
+        if (target.FractureFirst(analysis) != null && price(FracturePlan.Fracturing) != null && price("Exalted Orb") != null)
+            return Search(analysis, target, goal, price, seed, fracture: true, ct);
         var plain = fracture == true ? null : Search(analysis, target, goal, price, seed, fracture: false, ct);
         if (plain != null && (analysis.Mods.Any(m => m.Mod.Origin == ModOrigin.Fractured) ||
                               price(FracturePlan.Fracturing) == null || price("Exalted Orb") == null))

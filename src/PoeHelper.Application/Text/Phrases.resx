@@ -358,7 +358,7 @@
     <value>песочница не дошла до цели</value>
   </data>
   <data name="NoSafeAction" xml:space="preserve">
-    <value>дальше ни одно действие не даёт цель без риска снять уже собранные</value>
+    <value>дальше нет действия, риск которого окупается: собранные цели снимались бы слишком часто или их нечем вернуть</value>
   </data>
   <data name="NoCurrencyPrices" xml:space="preserve">
     <value>нет цен poe.ninja на нужную валюту</value>
@@ -366,8 +366,17 @@
   <data name="MakeRareGoal" xml:space="preserve">
     <value>сделать редким</value>
   </data>
+  <data name="ClearPrefixGoal" xml:space="preserve">
+    <value>освободить префикс</value>
+  </data>
+  <data name="ClearSuffixGoal" xml:space="preserve">
+    <value>освободить суффикс</value>
+  </data>
   <data name="NoRerunReachedGoal" xml:space="preserve">
     <value>ни один повторный прогон этого порядка не дошёл до цели</value>
+  </data>
+  <data name="FillKindThen" xml:space="preserve">
+    <value>{0} × Exalted Orb + {1}, затем {2}</value>
   </data>
   <data name="FillThen" xml:space="preserve">
     <value>Exalted Orb до {0} модов, затем {1}</value>
@@ -653,5 +662,131 @@
   </data>
   <data name="SandboxJewelBase" xml:space="preserve">
     <value>Песочница {0}</value>
+  </data>
+  <data name="OmenMaxPrefixes" xml:space="preserve">
+    <value>Alchemy даст максимум префиксов</value>
+  </data>
+  <data name="OmenMaxSuffixes" xml:space="preserve">
+    <value>Alchemy даст максимум суффиксов</value>
+  </data>
+  <data name="OmenAddsPrefix" xml:space="preserve">
+    <value>добавит только префикс</value>
+  </data>
+  <data name="OmenAddsSuffix" xml:space="preserve">
+    <value>добавит только суффикс</value>
+  </data>
+  <data name="OmenAddsTwo" xml:space="preserve">
+    <value>добавит два мода</value>
+  </data>
+  <data name="OmenRemovesLowest" xml:space="preserve">
+    <value>уберёт мод самого низкого уровня</value>
+  </data>
+  <data name="OmenRemovesPrefix" xml:space="preserve">
+    <value>уберёт только префикс</value>
+  </data>
+  <data name="OmenRemovesSuffix" xml:space="preserve">
+    <value>уберёт только суффикс</value>
+  </data>
+  <data name="OmenRemovesDesecrated" xml:space="preserve">
+    <value>уберёт только осквернённый мод</value>
+  </data>
+  <data name="OmenLordMod" xml:space="preserve">
+    <value>гарантирует мод лорда {0} (только оружие и бижутерия)</value>
+  </data>
+  <data name="OmenRerollReveal" xml:space="preserve">
+    <value>варианты при раскрытии можно один раз перебросить</value>
+  </data>
+  <data name="OmenIgnoredCatalyst" xml:space="preserve">
+    <value>зависит от качества катализаторов — не моделируется</value>
+  </data>
+  <data name="OmenIgnoredSanctify" xml:space="preserve">
+    <value>освящение предмета — не моделируется</value>
+  </data>
+  <data name="OmenIgnoredImplicit" xml:space="preserve">
+    <value>меняет только имплиситы</value>
+  </data>
+  <data name="OmenIgnoredCorrupts" xml:space="preserve">
+    <value>оскверняет или портит предмет (corrupted)</value>
+  </data>
+  <data name="OmenIgnoredUnique" xml:space="preserve">
+    <value>Orb of Chance и уникальные предметы</value>
+  </data>
+  <data name="OmenIgnoredWaystone" xml:space="preserve">
+    <value>только для путевых камней</value>
+  </data>
+  <data name="OmenIgnoredUnknown" xml:space="preserve">
+    <value>на poe2db нет описания</value>
+  </data>
+  <data name="OmenIgnoredRemoved" xml:space="preserve">
+    <value>убран из игры</value>
+  </data>
+  <data name="ComboUnverified" xml:space="preserve">
+    <value>как омены действуют вместе, неизвестно</value>
+  </data>
+  <data name="ComboOneDesecrated" xml:space="preserve">
+    <value>бессмысленно: осквернённый мод на предмете только один</value>
+  </data>
+  <data name="ComboCurrency_Transmutation" xml:space="preserve">
+    <value>Orb of Transmutation</value>
+  </data>
+  <data name="ComboCurrencyHint_Transmutation" xml:space="preserve">
+    <value>обычный → магический, один мод. Тиры: обычная, Greater (мод от 44 уровня), Perfect (от 70).</value>
+  </data>
+  <data name="ComboCurrency_Augmentation" xml:space="preserve">
+    <value>Orb of Augmentation</value>
+  </data>
+  <data name="ComboCurrencyHint_Augmentation" xml:space="preserve">
+    <value>магический с одним модом: добавляет второй. Тиры как у Transmutation.</value>
+  </data>
+  <data name="ComboCurrency_Alchemy" xml:space="preserve">
+    <value>Orb of Alchemy</value>
+  </data>
+  <data name="ComboCurrencyHint_Alchemy" xml:space="preserve">
+    <value>обычный → редкий, четыре мода.</value>
+  </data>
+  <data name="ComboCurrency_Regal" xml:space="preserve">
+    <value>Regal Orb</value>
+  </data>
+  <data name="ComboCurrencyHint_Regal" xml:space="preserve">
+    <value>магический → редкий, добавляет мод. Тиры: обычная, Greater (от 35), Perfect (от 50).</value>
+  </data>
+  <data name="ComboCurrency_Exalted" xml:space="preserve">
+    <value>Exalted Orb</value>
+  </data>
+  <data name="ComboCurrencyHint_Exalted" xml:space="preserve">
+    <value>редкий: добавляет мод в свободный слот. Тиры: обычная, Greater (от 35), Perfect (от 50).</value>
+  </data>
+  <data name="ComboCurrency_Chaos" xml:space="preserve">
+    <value>Chaos Orb</value>
+  </data>
+  <data name="ComboCurrencyHint_Chaos" xml:space="preserve">
+    <value>редкий: убирает случайный мод и добавляет новый. Омены — с обычной Chaos Orb.</value>
+  </data>
+  <data name="ComboCurrency_Annulment" xml:space="preserve">
+    <value>Orb of Annulment</value>
+  </data>
+  <data name="ComboCurrencyHint_Annulment" xml:space="preserve">
+    <value>убирает случайный мод (закреплённый не трогает).</value>
+  </data>
+  <data name="ComboCurrency_PerfectEssence" xml:space="preserve">
+    <value>Perfect Essence</value>
+  </data>
+  <data name="ComboCurrencyHint_PerfectEssence" xml:space="preserve">
+    <value>редкий: убирает случайный мод и ставит мод эссенции.</value>
+  </data>
+  <data name="ComboCurrency_Bone" xml:space="preserve">
+    <value>Кости (осквернение)</value>
+  </data>
+  <data name="ComboCurrencyHint_Bone" xml:space="preserve">
+    <value>редкий: скрытый мод, при раскрытии выбор из трёх. Gnawed — только на предметы до 64 уровня, Preserved — без ограничений, Ancient — мод от 40 уровня. Collarbone — бижутерия, Jawbone — оружие, Rib — броня.</value>
+  </data>
+  <data name="ComboStatus_Computed" xml:space="preserve">
+    <value>считается</value>
+  </data>
+  <data name="ComboStatus_Unverified" xml:space="preserve">
+    <value>не считается</value>
+  </data>
+  <data name="ComboStatus_Pointless" xml:space="preserve">
+    <value>бессмысленно</value>
   </data>
 </root>

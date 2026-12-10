@@ -24,6 +24,12 @@
   <data name="Affix_EssenceOnly" xml:space="preserve">
     <value>только эссенцией</value>
   </data>
+  <data name="Affix_Fracture" xml:space="preserve">
+    <value>закрепить Fracturing Orb</value>
+  </data>
+  <data name="Affix_FractureTip" xml:space="preserve">
+    <value>План соберёт эту цель первой и сразу закрепит её Fracturing Orb (Exalted до 4 модов); закрепился другой мод — новая основа. Закрепить можно одну цель</value>
+  </data>
   <data name="Affix_FamilyTaken" xml:space="preserve">
     <value> · группа занята модом предмета</value>
   </data>
@@ -618,9 +624,6 @@
   <data name="Item_TargetBelowPick" xml:space="preserve">
     <value>Цель крафта, но тир хуже выбранного T{0}</value>
   </data>
-  <data name="Item_TargetBelowTop" xml:space="preserve">
-    <value>Цель крафта, но тир ниже порога «топ-{0}»</value>
-  </data>
   <data name="Item_TargetMaxBelow" xml:space="preserve">
     <value>Цель крафта, но даже максимум тира ({0:0.##}) ниже порога {1:0.##}</value>
   </data>
@@ -707,6 +710,9 @@
   </data>
   <data name="Plan_How_Light" xml:space="preserve">
     <value>, промах — Annulment + Omen of Light</value>
+  </data>
+  <data name="Plan_How_RiskyOnce" xml:space="preserve">
+    <value>; может снять собранную цель (шанс {0:0} %) — её возвращают (это в цене)</value>
   </data>
   <data name="Plan_How_Risky" xml:space="preserve">
     <value> до попадания; попытка снимает собранную цель с шансом {0:0} % — её возвращают (это в цене)</value>
@@ -1046,9 +1052,6 @@
   <data name="Steps_Attempt" xml:space="preserve">
     <value>попытка ≈ </value>
   </data>
-  <data name="Steps_Best" xml:space="preserve">
-    <value>лучший</value>
-  </data>
   <data name="Steps_BestChance" xml:space="preserve">
     <value> Лучший шанс за попытку: {0} — {1}</value>
   </data>
@@ -1142,20 +1145,11 @@
   <data name="Steps_Risk" xml:space="preserve">
     <value>риск {0}</value>
   </data>
-  <data name="Steps_TierTip" xml:space="preserve">
-    <value>Какие тиры цели считаются попаданием — от лучшего, доступного на этом ilvl</value>
-  </data>
   <data name="Steps_Title" xml:space="preserve">
     <value>Следующий шаг</value>
   </data>
   <data name="Steps_ToHitOnAverage" xml:space="preserve">
     <value> до попадания в среднем</value>
-  </data>
-  <data name="Steps_Top2" xml:space="preserve">
-    <value>топ-2</value>
-  </data>
-  <data name="Steps_Top3" xml:space="preserve">
-    <value>топ-3</value>
   </data>
   <data name="Steps_TryHint" xml:space="preserve">
     <value>▶ — попробовать действие в песочнице, на копии предмета</value>
@@ -1221,5 +1215,184 @@
   </data>
   <data name="Zone_WindowTitle" xml:space="preserve">
     <value>PoE Helper — подсказка по зоне</value>
+  </data>
+  <data name="Plan_AllDone" xml:space="preserve">
+    <value>Все этапы плана пройдены.</value>
+  </data>
+  <data name="Plan_Current" xml:space="preserve">
+    <value>Сейчас — этап {0}: {1}</value>
+  </data>
+  <data name="Plan_CurrentStuck" xml:space="preserve">
+    <value>Этап {0} на этом предмете не выполнить (раскол попал не на цель или предмет ушёл с пути плана): начните с новой основы или пересчитайте план.</value>
+  </data>
+  <data name="Plan_Recalculate" xml:space="preserve">
+    <value>Пересчитать</value>
+  </data>
+  <data name="Plan_RecalculateTip" xml:space="preserve">
+    <value>Построить план заново для предмета, какой он сейчас. Сам по себе план не пересчитывается: действия с предметом ведут его по этапам.</value>
+  </data>
+  <data name="Plan_RunStage" xml:space="preserve">
+    <value>Выполнить этап</value>
+  </data>
+  <data name="Plan_RunStageTip" xml:space="preserve">
+    <value>В песочнице: действие этапа по его инструкции (с Annulment при промахе и возвратом снятой цели), пока не появится цель этого этапа. Другие цели по пути его не останавливают.</value>
+  </data>
+  <data name="Sandbox_Stage" xml:space="preserve">
+    <value>Этап {0}: {1}</value>
+  </data>
+  <data name="Sandbox_StageRunning" xml:space="preserve">
+    <value>Выполняю этап {0}…</value>
+  </data>
+  <data name="Sandbox_StageFailed" xml:space="preserve">
+    <value>Этап {0} на этом предмете не выполнить — начните с новой основы («Заново») или пересчитайте план.</value>
+  </data>
+  <data name="Sandbox_StageDone" xml:space="preserve">
+    <value>Этап {0} выполнен: {1}</value>
+  </data>
+  <data name="Steps_HideTables" xml:space="preserve">
+    <value>Скрыть таблицы</value>
+  </data>
+  <data name="Steps_ShowTables" xml:space="preserve">
+    <value>Показать таблицы</value>
+  </data>
+  <data name="Steps_TablesTip" xml:space="preserve">
+    <value>Временно спрятать таблицы префиксов и суффиксов — панель следующего шага займёт их место. Отмеченные цели остаются.</value>
+  </data>
+  <data name="Plan_Fold" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="Plan_Unfold" xml:space="preserve">
+    <value>Развернуть</value>
+  </data>
+  <data name="Craft_RowsSplitterTip" xml:space="preserve">
+    <value>Потяните, чтобы поменять высоту таблиц и панели следующего шага; двойной щелчок — поровну</value>
+  </data>
+  <data name="Plan_CurrentNewBase" xml:space="preserve">
+    <value>Этап {0}: раскол попал не на цель — «Выполнить этап» возьмёт новую основу и повторит этапы до раскола включительно.</value>
+  </data>
+  <data name="Sandbox_NewBase" xml:space="preserve">
+    <value>Новая основа</value>
+  </data>
+  <data name="Sandbox_NewBaseWhy" xml:space="preserve">
+    <value>раскол попал не на цель, этапы заново (цена основы не в счёт)</value>
+  </data>
+  <data name="Sandbox_NewBaseDone" xml:space="preserve">
+    <value>Новая основа: повторено этапов — {0}. Если раскол снова не на цели, нажмите «Выполнить этап» ещё раз.</value>
+  </data>
+  <data name="Plan_SchemeLine" xml:space="preserve">
+    <value>
+Ваша схема (фрактур → чистка без риска → омены своего вида → мусор и эссенция с Crystallisation → кость в конце): ≈ </value>
+  </data>
+  <data name="Plan_SearchLine" xml:space="preserve">
+    <value>
+Найденный программой путь: ≈ </value>
+  </data>
+  <data name="Plan_CompareRuns" xml:space="preserve">
+    <value>, в {0} прогонах от </value>
+  </data>
+  <data name="Plan_CompareFailed" xml:space="preserve">
+    <value>, не дошёл до цели в {0} из {1}</value>
+  </data>
+  <data name="Plan_UseScheme" xml:space="preserve">
+    <value>Следовать схеме</value>
+  </data>
+  <data name="Plan_UseSearch" xml:space="preserve">
+    <value>Следовать найденному пути</value>
+  </data>
+  <data name="Plan_UseSchemeTip" xml:space="preserve">
+    <value>Переключить, по какому плану идут «Текущий этап» и «Выполнить этап»: найденный программой путь или ваша схема</value>
+  </data>
+  <data name="Sandbox_ClearBase" xml:space="preserve">
+    <value>Очистка до белой базы</value>
+  </data>
+  <data name="Sandbox_ClearBaseWhy" xml:space="preserve">
+    <value>все моды сняты, та же база и уровень предмета</value>
+  </data>
+  <data name="Craft_ClearBaseTip" xml:space="preserve">
+    <value>Очистить до белой базы: снять все моды и начать крафт этой базы с нуля (в песочнице)</value>
+  </data>
+  <data name="Catalog_WeightsGuessed" xml:space="preserve">
+    <value> Веса модов этого класса на poe2db неизвестны — все моды считаются равновероятными, шансы и цены примерные.</value>
+  </data>
+  <data name="Plan_Toggle" xml:space="preserve">
+    <value>План</value>
+  </data>
+  <data name="Plan_ToggleTip" xml:space="preserve">
+    <value>Рассчитывать план крафта до всех целей. Выключите, чтобы остались только подсказки по шагам с шансами.</value>
+  </data>
+  <data name="Steps_SortPerHit" xml:space="preserve">
+    <value>за попадание</value>
+  </data>
+  <data name="Steps_SortChance" xml:space="preserve">
+    <value>шанс</value>
+  </data>
+  <data name="Steps_SortAttempt" xml:space="preserve">
+    <value>попытка</value>
+  </data>
+  <data name="Steps_SortTip" xml:space="preserve">
+    <value>Порядок действий: по цене за попадание, по шансу попасть в цель или по цене одной попытки. Недоступные действия всегда внизу.</value>
+  </data>
+  <data name="Combo_Button" xml:space="preserve">
+    <value>Справочник</value>
+  </data>
+  <data name="Combo_ButtonTip" xml:space="preserve">
+    <value>Все сочетания валюты и оменов, из которых строятся шаги: что каждое делает и какие не считаются.</value>
+  </data>
+  <data name="Combo_Title" xml:space="preserve">
+    <value>Справочник комбинаций</value>
+  </data>
+  <data name="Combo_Intro" xml:space="preserve">
+    <value>Шаги крафта строятся из этого списка: к валюте добавляется не больше одного омена каждого вида (сторона, два мода, пул, переролл). «Не считается» — игра, возможно, позволяет такое сочетание, но как омены действуют вместе, неизвестно.</value>
+  </data>
+  <data name="Combo_Plain" xml:space="preserve">
+    <value>без оменов</value>
+  </data>
+  <data name="Combo_Ignored" xml:space="preserve">
+    <value>Омены, которые не учитываются</value>
+  </data>
+  <data name="Finish_Button" xml:space="preserve">
+    <value>С чего начать докрафт</value>
+  </data>
+  <data name="Finish_ButtonTip" xml:space="preserve">
+    <value>Какой редкий предмет с частью целей купить и сколько стоит докрафт остальных</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>С чего начать докрафт</value>
+  </data>
+  <data name="Finish_Intro" xml:space="preserve">
+    <value>Редкие предметы той же базы и уровня, на которых уже есть все цели, кроме одной или двух, а остальные слоты открыты. Цена — только докрафт от такой базы, без цены самого предмета: её сравните с ценой на трейде. Моды взяты самого низкого тира, который ещё подходит под цель. Если план без риска дороже, считается схема «как крафтят руками»: Exalted с оменом стороны, промах снимается Annulment того же омена, а снятая цель добирается заново.</value>
+  </data>
+  <data name="Finish_Scratch" xml:space="preserve">
+    <value>С нуля по плану: ≈ </value>
+  </data>
+  <data name="Finish_Buy" xml:space="preserve">
+    <value>Купить: {0}</value>
+  </data>
+  <data name="Finish_Free" xml:space="preserve">
+    <value>Свободно префиксов: {0}, суффиксов: {1}</value>
+  </data>
+  <data name="Finish_Missing" xml:space="preserve">
+    <value>Докрафт: {0}</value>
+  </data>
+  <data name="Finish_Scheme" xml:space="preserve">
+    <value> (схема «как крафтят руками»)</value>
+  </data>
+  <data name="Finish_Stopped" xml:space="preserve">
+    <value>не считается: {0}</value>
+  </data>
+  <data name="Finish_Computing" xml:space="preserve">
+    <value>Считаю {0} из {1}…</value>
+  </data>
+  <data name="Finish_Done" xml:space="preserve">
+    <value>Готово: баз {0}. Сверху самые дешёвые.</value>
+  </data>
+  <data name="Finish_None" xml:space="preserve">
+    <value>Нет подходящих баз: нужно хотя бы две цели, которые помещаются на предмет.</value>
+  </data>
+  <data name="Finish_NoPrices" xml:space="preserve">
+    <value>Нет цен валюты: докрафт не посчитать.</value>
+  </data>
+  <data name="Finish_Failed" xml:space="preserve">
+    <value>Ошибка расчёта: </value>
   </data>
 </root>

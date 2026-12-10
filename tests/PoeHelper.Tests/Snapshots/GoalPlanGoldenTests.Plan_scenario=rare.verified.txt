@@ -1,40 +1,46 @@
 ﻿item Rare ilvl 82: Normal T4 +9(9-11)% to all Elemental Resistances | Normal T5 +24(21-25)% to Cold Resistance | Normal T1 8(7-8)% increased maximum Mana | Normal T2 +30(28-30) to Intelligence; max targets 3
 ## fracture auto
-start 0 goal 3 total 37968.00696 stopped - samples 12 failed 0
-spent 1024.79676 .. 249252.8333 (12)
-1. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 1498.168855 => reached 1 cost 1498.168855
+start 0 goal 3 total 24916.06053 stopped - samples 12 failed 0
+spent 4080.125016 .. 76536.96739 (12)
+1. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 1498.168855 => reached 1 cost 2678.33676
    expected [50.01658759 Chaos Orb]
    after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Normal T1 +50(47-50) to Spirit
-2. +#% to Fire Resistance: Preserved Collarbone + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 5568.21491 => reached 2 cost 4876.491675
-   expected [0.9335563611 Preserved Collarbone, 0.9335563611 Omen of Abyssal Echoes, 0.5168896944 Orb of Annulment, 0.5168896944 Omen of Light, 2.667786561 Exalted Orb, 86.14465056 Chaos Orb]
-   after Rare ilvl 82: Normal T4 +142(125-149) to maximum Mana | Normal T4 +23(21-24) to Intelligence | Normal T6 +13(13-16) to Strength | Normal T1 +44(41-45)% to Fire Resistance | Normal T5 +31(30-33) to Spirit
-3. +# to maximum Life: Exalted Orb [AnnulLoop] fill 0 risk 0 choice 51598.25874 => reached 3 cost 31593.34643
-   expected [141.1444172 Exalted Orb, 141.5712275 Orb of Annulment, 1.58669566 Preserved Collarbone, 0.3920174401 Omen of Sinistral Necromancy, 0.8434769445 Omen of Light, 1.729656148 Chaos Orb, 1.19467822 Omen of Abyssal Echoes]
-   after Rare ilvl 82: Normal T4 +142(125-149) to maximum Mana | Normal T4 +23(21-24) to Intelligence | Normal T6 +13(13-16) to Strength | Normal T1 +44(41-45)% to Fire Resistance | Normal T5 +31(30-33) to Spirit | Desecrated T4 +82(70-84) to maximum Life
-totals [137.8908943 Chaos Orb, 2.520252022 Preserved Collarbone, 2.128234581 Omen of Abyssal Echoes, 142.0881172 Orb of Annulment, 1.360366639 Omen of Light, 143.8122038 Exalted Orb, 0.3920174401 Omen of Sinistral Necromancy]
+2. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2247.940666 => reached 2 cost 3441.35712
+   expected [3.671330853 Exalted Orb, 8.513992559 Chaos Orb, 6.915954626 Preserved Collarbone, 6.915954626 Omen of Sinistral Necromancy, 6.915954626 Omen of Abyssal Echoes, 7.476752808 Orb of Annulment, 0.2641654712 Omen of Light]
+   after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Normal T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life
+3. закрепить цель (шанс 40 %): дальше Chaos и Annulment её не снимут; закрепится не цель — без закрепления дальше: Fracturing Orb [Fracture] fill 0 risk 0 choice 3366.6 => reached 2 cost 3366.6
+   expected [1 Fracturing Orb]
+   after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Fractured T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life
+4. +#% to Fire Resistance: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.2 choice 4452.462074 => reached 3 cost 15429.76665
+   expected [176.6218854 Exalted Orb, 178.8273841 Orb of Annulment, 10.72324569 Chaos Orb, 3.798258827 Preserved Collarbone, 2.724152409 Omen of Sinistral Necromancy, 3.798258827 Omen of Abyssal Echoes, 78.1877105 Omen of Greater Exaltation, 119.9345516 Omen of Sinistral Exaltation, 1.797916667 Greater Chaos Orb, 0.3549397515 Omen of Light]
+   after Rare ilvl 82: Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Fractured T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life | Normal T4 24(20-24)% increased Critical Damage Bonus | Normal T3 +33(31-35)% to Fire Resistance
+totals [69.25382584 Chaos Orb, 180.2932163 Exalted Orb, 10.71421345 Preserved Collarbone, 9.640107035 Omen of Sinistral Necromancy, 10.71421345 Omen of Abyssal Echoes, 186.3041369 Orb of Annulment, 0.6191052227 Omen of Light, 1 Fracturing Orb, 78.1877105 Omen of Greater Exaltation, 119.9345516 Omen of Sinistral Exaltation, 1.797916667 Greater Chaos Orb]
 ## fracture False
-start 0 goal 3 total 37968.00696 stopped - samples 12 failed 0
-spent 1024.79676 .. 249252.8333 (12)
-1. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 1498.168855 => reached 1 cost 1498.168855
-   expected [50.01658759 Chaos Orb]
-   after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Normal T1 +50(47-50) to Spirit
-2. +#% to Fire Resistance: Preserved Collarbone + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 5568.21491 => reached 2 cost 4876.491675
-   expected [0.9335563611 Preserved Collarbone, 0.9335563611 Omen of Abyssal Echoes, 0.5168896944 Orb of Annulment, 0.5168896944 Omen of Light, 2.667786561 Exalted Orb, 86.14465056 Chaos Orb]
-   after Rare ilvl 82: Normal T4 +142(125-149) to maximum Mana | Normal T4 +23(21-24) to Intelligence | Normal T6 +13(13-16) to Strength | Normal T1 +44(41-45)% to Fire Resistance | Normal T5 +31(30-33) to Spirit
-3. +# to maximum Life: Exalted Orb [AnnulLoop] fill 0 risk 0 choice 51598.25874 => reached 3 cost 31593.34643
-   expected [141.1444172 Exalted Orb, 141.5712275 Orb of Annulment, 1.58669566 Preserved Collarbone, 0.3920174401 Omen of Sinistral Necromancy, 0.8434769445 Omen of Light, 1.729656148 Chaos Orb, 1.19467822 Omen of Abyssal Echoes]
-   after Rare ilvl 82: Normal T4 +142(125-149) to maximum Mana | Normal T4 +23(21-24) to Intelligence | Normal T6 +13(13-16) to Strength | Normal T1 +44(41-45)% to Fire Resistance | Normal T5 +31(30-33) to Spirit | Desecrated T4 +82(70-84) to maximum Life
-totals [137.8908943 Chaos Orb, 2.520252022 Preserved Collarbone, 2.128234581 Omen of Abyssal Echoes, 142.0881172 Orb of Annulment, 1.360366639 Omen of Light, 143.8122038 Exalted Orb, 0.3920174401 Omen of Sinistral Necromancy]
+start 0 goal 3 total 26403.74799 stopped - samples 12 failed 0
+spent 330.487776 .. 169564.9596 (12)
+1. +#% to Fire Resistance: Chaos Orb [Repeat] fill 0 risk 0 choice 769.1467389 => reached 1 cost 701.40972
+   expected [25.67807701 Chaos Orb]
+   after Rare ilvl 82: Normal T4 +9(9-11)% to all Elemental Resistances | Normal T1 8(7-8)% increased maximum Mana | Normal T4 13(13-17)% increased Spell Damage | Normal T4 +30(26-30)% to Fire Resistance
+2. +# to Spirit: Exalted Orb до 5 модов, затем Chaos Orb [RiskyRepeat] fill 5 risk 0.2 choice 8458.066197 => reached 2 cost 3861.378166
+   expected [18.14235639 Exalted Orb, 95.30223904 Chaos Orb, 28.3990634 Preserved Collarbone, 17.07619105 Omen of Dextral Necromancy, 28.3990634 Omen of Abyssal Echoes, 21.31005734 Orb of Annulment, 11.32287234 Omen of Sinistral Necromancy, 3.466258813 Omen of Light]
+   after Rare ilvl 82: Normal T1 +44(41-45)% to Lightning Resistance | Normal T12 +23(15-24) to maximum Mana | Normal T3 +32(31-35)% to Fire Resistance | Normal T4 +14(12-15)% to Chaos Resistance | Normal T5 +32(30-33) to Spirit
+3. +# to maximum Life: Preserved Collarbone + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2499.895312 => reached 3 cost 21840.9601
+   expected [5.556418274 Preserved Collarbone, 5.556418274 Omen of Abyssal Echoes, 25.10802538 Orb of Annulment, 2.867575244 Omen of Light, 24.92929317 Exalted Orb, 6.816529089 Chaos Orb]
+   after Rare ilvl 82: Normal T1 +44(41-45)% to Lightning Resistance | Normal T12 +23(15-24) to maximum Mana | Normal T3 +32(31-35)% to Fire Resistance | Normal T4 +14(12-15)% to Chaos Resistance | Normal T5 +32(30-33) to Spirit | Desecrated T7 +34(30-39) to maximum Life
+totals [127.7968451 Chaos Orb, 43.07164956 Exalted Orb, 33.95548167 Preserved Collarbone, 17.07619105 Omen of Dextral Necromancy, 33.95548167 Omen of Abyssal Echoes, 46.41808272 Orb of Annulment, 11.32287234 Omen of Sinistral Necromancy, 6.333834057 Omen of Light]
 ## fracture True
-start 0 goal 3 total 37968.00696 stopped - samples 12 failed 0
-spent 1024.79676 .. 249252.8333 (12)
-1. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 1498.168855 => reached 1 cost 1498.168855
+start 0 goal 3 total 24916.06053 stopped - samples 12 failed 0
+spent 4080.125016 .. 76536.96739 (12)
+1. +# to Spirit: Chaos Orb [Repeat] fill 0 risk 0 choice 1498.168855 => reached 1 cost 2678.33676
    expected [50.01658759 Chaos Orb]
    after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Normal T1 +50(47-50) to Spirit
-2. +#% to Fire Resistance: Preserved Collarbone + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 5568.21491 => reached 2 cost 4876.491675
-   expected [0.9335563611 Preserved Collarbone, 0.9335563611 Omen of Abyssal Echoes, 0.5168896944 Orb of Annulment, 0.5168896944 Omen of Light, 2.667786561 Exalted Orb, 86.14465056 Chaos Orb]
-   after Rare ilvl 82: Normal T7 +12(9-12) to Strength | Normal T2 30(30-34)% increased Critical Damage Bonus | Normal T2 +44(43-46) to Spirit | Normal T1 +88(80-89) to maximum Energy Shield | Normal T7 +13(11-15)% to Fire Resistance
-3. +# to maximum Life: Exalted Orb [AnnulLoop] fill 0 risk 0 choice 51598.25874 => reached 3 cost 31593.34643
-   expected [141.1444172 Exalted Orb, 141.5712275 Orb of Annulment, 1.58669566 Preserved Collarbone, 0.3920174401 Omen of Sinistral Necromancy, 0.8434769445 Omen of Light, 1.729656148 Chaos Orb, 1.19467822 Omen of Abyssal Echoes]
-   after Rare ilvl 82: Normal T7 +12(9-12) to Strength | Normal T2 30(30-34)% increased Critical Damage Bonus | Normal T2 +44(43-46) to Spirit | Normal T1 +88(80-89) to maximum Energy Shield | Normal T7 +13(11-15)% to Fire Resistance | Desecrated T6 +42(40-59) to maximum Life
-totals [137.8908943 Chaos Orb, 2.520252022 Preserved Collarbone, 2.128234581 Omen of Abyssal Echoes, 142.0881172 Orb of Annulment, 1.360366639 Omen of Light, 143.8122038 Exalted Orb, 0.3920174401 Omen of Sinistral Necromancy]
+2. +# to maximum Life: Preserved Collarbone + Sinistral Necromancy + Abyssal Echoes [LightLoop] fill 0 risk 0 choice 2247.940666 => reached 2 cost 3441.35712
+   expected [3.671330853 Exalted Orb, 8.513992559 Chaos Orb, 6.915954626 Preserved Collarbone, 6.915954626 Omen of Sinistral Necromancy, 6.915954626 Omen of Abyssal Echoes, 7.476752808 Orb of Annulment, 0.2641654712 Omen of Light]
+   after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Normal T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life
+3. закрепить цель (шанс 40 %): дальше Chaos и Annulment её не снимут; закрепится не цель — без закрепления дальше: Fracturing Orb [Fracture] fill 0 risk 0 choice 3366.6 => reached 2 cost 3366.6
+   expected [1 Fracturing Orb]
+   after Rare ilvl 82: Normal T4 +26(26-30)% to Lightning Resistance | Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Fractured T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life
+4. +#% to Fire Resistance: Exalted Orb до 6 модов, затем Chaos Orb [RiskyRepeat] fill 6 risk 0.2 choice 4452.462074 => reached 3 cost 15429.76665
+   expected [176.6218854 Exalted Orb, 178.8273841 Orb of Annulment, 10.72324569 Chaos Orb, 3.798258827 Preserved Collarbone, 2.724152409 Omen of Sinistral Necromancy, 3.798258827 Omen of Abyssal Echoes, 78.1877105 Omen of Greater Exaltation, 119.9345516 Omen of Sinistral Exaltation, 1.797916667 Greater Chaos Orb, 0.3549397515 Omen of Light]
+   after Rare ilvl 82: Normal T6 7.6(6.1-9) Life Regeneration per second | Normal T1 16(16-19)% increased Rarity of Items found | Fractured T1 +50(47-50) to Spirit | Desecrated T8 +25(20-29) to maximum Life | Normal T4 24(20-24)% increased Critical Damage Bonus | Normal T3 +33(31-35)% to Fire Resistance
+totals [69.25382584 Chaos Orb, 180.2932163 Exalted Orb, 10.71421345 Preserved Collarbone, 9.640107035 Omen of Sinistral Necromancy, 10.71421345 Omen of Abyssal Echoes, 186.3041369 Orb of Annulment, 0.6191052227 Omen of Light, 1 Fracturing Orb, 78.1877105 Omen of Greater Exaltation, 119.9345516 Omen of Sinistral Exaltation, 1.797916667 Greater Chaos Orb]

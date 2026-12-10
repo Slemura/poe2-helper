@@ -84,7 +84,7 @@ public sealed record CraftAnalysis(CraftItem Item, ModPool Pool, IReadOnlyList<M
     {
         var infos = item.Mods.Select(mod =>
         {
-            var match = mod.Name == null ? null : pool.Find(mod.Name, mod.Kind, mod.Tier);
+            var match = mod.Name == null ? null : pool.Find(mod.Name, mod.Kind, mod.Tier, mod.Lines);
             // A Perfect essence mod shows up as "Essences" without a tier: match it by text.
             if (match == null && mod.Origin == ModOrigin.Essence && mod.Lines.Count > 0)
                 match = pool.FindEssence(mod.Kind, ModPages.Template(string.Join(" / ", mod.Lines)));

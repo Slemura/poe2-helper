@@ -73,6 +73,8 @@
                                Foreground="{Binding TargetBrush}" Visibility="{Binding TargetVisibility}" ToolTip="{Binding TargetToolTip}"/>
                 </Grid>
             </Border>
+            <Border CornerRadius="6" BorderThickness="2" BorderBrush="#EF5350" Background="#1FEF5350" IsHitTestVisible="False"
+                    Visibility="{Binding RemovalVisibility}"/>
         </Grid>
     </DataTemplate>
     </UserControl.Resources>
@@ -112,6 +114,10 @@
                                 <Button x:Name="CraftSandboxRestart" Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32"
                                         Command="{Binding Sandbox.RestartCommand}" IsEnabled="{Binding Sandbox.CanUndo}" ToolTip="{x:Static res:Strings.Craft_RestartTip}">
                                     <materialDesign:PackIcon Kind="Restart" Width="20" Height="20"/>
+                                </Button>
+                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32"
+                                        Command="{Binding Sandbox.ClearBaseCommand}" ToolTip="{x:Static res:Strings.Craft_ClearBaseTip}">
+                                    <materialDesign:PackIcon Kind="Eraser" Width="20" Height="20"/>
                                 </Button>
                                 <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32"
                                         Command="{Binding Sandbox.ExitCommand}" ToolTip="{x:Static res:Strings.Craft_ExitSandboxTip}">

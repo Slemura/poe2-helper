@@ -7,6 +7,7 @@ namespace PoeHelper.Infrastructure.Poe2Db;
 public static partial class Poe2DbModParser
 {
     private static readonly string[] TableSections = ["normal", "desecrated", "essence", "perfect_essence"];
+    private const int GuessedWeight = 1000;
 
     public static ModPool Parse(string page, string json, DateTime fetchedAt)
     {
@@ -14,6 +15,11 @@ public static partial class Poe2DbModParser
         var root = doc.RootElement;
 
         var normal = ReadSection(root, "normal", AffixSource.Normal);
+        // A new item class (Flails) has no community weights yet: every mod shows 1 (unknown), and nothing could roll.
+        // Then every mod rolls equally often; the catalog says the chances are rough.
+        var guessed = normal.Count > 0 && normal.All(m => m.Weight == null);
+        if (guessed)
+            normal = normal.Select(m => m with { Weight = GuessedWeight }).ToList();
         var normalTemplates = normal.Select(m => (m.Kind, m.Template)).ToHashSet();
         string? CraftedLadder(AffixKind kind, string template) => normalTemplates.Contains((kind, template)) ? null : "crafted";
         var essences = ReadSection(root, "essence", AffixSource.Essence, CraftedLadder)
@@ -33,6 +39,7 @@ public static partial class Poe2DbModParser
             Others = others,
             Sections = sections,
             FetchedAt = fetchedAt,
+            WeightsGuessed = guessed,
         };
         ModPages.AssignTiers(pool.Normal);
         ModPages.AssignTiers(pool.Desecrated);

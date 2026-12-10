@@ -70,6 +70,6 @@ public static class PlanTargets
             .Select(g => new TargetGroup(g.Ladders, string.Join(" / ", g.Mods.Select(m => ModPages.Template(m.Text)).Distinct()))).ToList();
     }
 
-    private static IEnumerable<AffixMod> TargetSources(ModPool pool) =>
+    internal static IEnumerable<AffixMod> TargetSources(ModPool pool) =>
         pool.Normal.Concat(pool.Desecrated).Concat(pool.Essence.Where(m => m.Name.Contains("Essence", StringComparison.Ordinal)));
 }

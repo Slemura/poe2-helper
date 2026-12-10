@@ -36,15 +36,22 @@ public sealed class ModPool
     // Non-empty poe2db sections with their mod counts, including non-affix ones (corruption, augments).
     public IReadOnlyList<(string Key, int Count)> Sections { get; init; } = [];
     public DateTime FetchedAt { get; init; }
+    // No mod of the class had a known weight: all were given the same one, so chances are rough.
+    public bool WeightsGuessed { get; init; }
 
-    // With several matches, the one with the same tier wins.
-    public AffixMod? Find(string name, AffixKind kind, int? tier)
+    // With several matches, the one with the same text wins, then the one with the same tier. Lord mods share a name
+    // per lord and kind ("of Kurgal" T1 is a dozen different suffixes), so the name alone does not tell them apart.
+    public AffixMod? Find(string name, AffixKind kind, int? tier, IReadOnlyList<string>? lines = null)
     {
+        var template = lines is { Count: > 0 } ? ModPages.Template(string.Join(" / ", lines)) : null;
         foreach (var list in new[] { Normal, Essence, Desecrated })
         {
             var found = list.Where(m => m.Kind == kind && string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
-            if (found.Count > 0)
-                return found.FirstOrDefault(m => m.Tier == tier) ?? found[0];
+            if (found.Count == 0)
+                continue;
+            if (template != null && found.Where(m => m.Template == template).ToList() is { Count: > 0 } same)
+                found = same;
+            return found.FirstOrDefault(m => m.Tier == tier) ?? found[0];
         }
         return null;
     }

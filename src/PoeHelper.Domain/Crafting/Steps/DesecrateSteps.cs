@@ -30,19 +30,20 @@ internal sealed class DesecrateSteps
     {
         if (CraftCurrencies.Bone(_ctx.Item.ItemClass) is not { } bone)
             yield break;
+        var lords = _lordTargets.Select(AffixSources.Lord).OfType<string>().ToHashSet();
         foreach (var (prefix, min) in new[] { ("Gnawed", 0), ("Preserved", 0), ("Ancient", 40) })
         {
             var name = $"{prefix} {bone}";
             var tooHigh = prefix == "Gnawed" && _ctx.Ilvl > 64 ? Phrase.Of(PhraseKey.OnlyLowItemLevel) : null;
-            yield return Desecrate(name, [name], min, null, tooHigh);
-            yield return Desecrate($"{name} + Sinistral Necromancy", [name, "Omen of Sinistral Necromancy"], min, AffixKind.Prefix, tooHigh);
-            yield return Desecrate($"{name} + Dextral Necromancy", [name, "Omen of Dextral Necromancy"], min, AffixKind.Suffix, tooHigh);
-            yield return Desecrate($"{name} + Abyssal Echoes", [name, "Omen of Abyssal Echoes"], min, null, tooHigh, echo: true);
-            if (bone == "Rib")
-                continue;
-            foreach (var lord in _lordTargets.Select(AffixSources.Lord).OfType<string>().Distinct())
-                if (CraftCurrencies.LordOmen(lord) is { } omen)
-                    yield return Lord($"{name} + {omen}", [name, omen], min, lord, tooHigh);
+            foreach (var combo in NextStep.Computed(ComboCurrency.Bone))
+            {
+                var (label, currencies, echo) = (combo.Label(name), combo.Currencies(name), combo.Has(OmenRole.Reroll));
+                if (combo.Of(OmenRole.Pool)?.Lord is not { } lord)
+                    yield return Desecrate(label, currencies, min, combo.Side, tooHigh, echo);
+                // Lord omens act on weapons and jewellery only, and are offered for a lord mod among the targets.
+                else if (bone != "Rib" && lords.Contains(lord))
+                    yield return Lord(label, currencies, min, lord, tooHigh, echo, combo.Side);
+            }
         }
     }
 
@@ -60,7 +61,10 @@ internal sealed class DesecrateSteps
         var good = _lordWarning != null ? 0 : _bones.Hit(state, min, only, echo);
         var warning = _lordWarning ?? (add.Dist.Any(d => _ctx.Hit(d.Mod) && !_ctx.DesecrateHit(d.Mod))
             ? Phrase.Of(PhraseKey.NormalOnlyTargetWarning) : null);
-        return new StepResult(label, currencies, good, 0, StepGoal.Target, null, _ctx.Top(add.Dist), false, true,
+        // What the reveal ends with (3 options, a target taken when offered; Abyssal Echoes rerolls them once),
+        // not what a plain mod roll would give.
+        var revealed = _bones.Mods(state, min, only, echo)?.SelectMany(o => o.Item2.Select(m => (m, o.Item1))).ToList();
+        return new StepResult(label, currencies, good, 0, StepGoal.Target, null, _ctx.Top(revealed ?? add.Dist), false, true,
             new StepSpec(StepAction.Desecrate, min, only, Echo: echo), warning,
             Loops: good <= 0 ? [] : StepContext.Loops(PlainAnnulLoop(currencies, min, only, echo), MissLoops.Light(currencies, good)));
     }
@@ -71,14 +75,14 @@ internal sealed class DesecrateSteps
             ? null
             : _loops.Annul(currencies, s => _bones.Mods(s, min, only, echo), _loops.AnnulRisk(1), desecrated: true);
 
-    private StepResult Lord(Phrase label, string[] currencies, int min, string lord, Phrase? unavailable)
+    private StepResult Lord(Phrase label, string[] currencies, int min, string lord, Phrase? unavailable, bool echo = false, AffixKind? only = null)
     {
         var state = _ctx.State;
         unavailable ??= _hasDesecrated ? Phrase.Of(PhraseKey.SecondDesecration)
             : _ctx.FreeKinds == 0 ? AddSteps.NoSlots : null;
         if (unavailable != null)
             return new StepResult(label, currencies, 0, 0, StepGoal.Target, unavailable, [], false, true);
-        var ladders = ModCandidates.Lord(_ctx.Pool, _ctx.Ilvl, state.Families, state.Free, min, lord)
+        var ladders = ModCandidates.Lord(_ctx.Pool, _ctx.Ilvl, state.Families, k => state.Free(k) && (only == null || k == only), min, lord)
             .GroupBy(m => m.LadderKey).Select(g => g.OrderBy(m => m.Tier).First()).ToList();
         if (ladders.Count == 0)
             return new StepResult(label, currencies, 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.NoLordMods, lord), [], false, true);
@@ -87,10 +91,12 @@ internal sealed class DesecrateSteps
         double miss = 1;
         for (var i = 0; i < Math.Min(3, ladders.Count); i++)
             miss *= (double)(ladders.Count - hits - i) / (ladders.Count - i);
-        var good = hits == 0 ? 0 : 1 - Math.Max(0, miss);
+        // Abyssal Echoes: a second independent set of options when the first misses.
+        miss = Math.Max(0, miss);
+        var good = hits == 0 ? 0 : 1 - (echo ? miss * miss : miss);
         var each = 1.0 / ladders.Count;
         var outcomes = ladders.OrderByDescending(_ctx.Hit).Take(4).Select(m => (m.Text, Math.Min(1, 3 * each))).ToList();
         return new StepResult(label, currencies, good, 0, StepGoal.Target, null, outcomes, false, true,
-            Loops: StepContext.Loops(MissLoops.Light(currencies, good)), Spec: new StepSpec(StepAction.Desecrate, min, Lord: lord));
+            Loops: StepContext.Loops(MissLoops.Light(currencies, good)), Spec: new StepSpec(StepAction.Desecrate, min, only, Lord: lord, Echo: echo));
     }
 }

@@ -10,7 +10,8 @@ public static class NextStep
     private static readonly (int Tier, int Min)[] RareOrbLevels = [(0, 0), (1, 35), (2, 50)];
     private static readonly (int Tier, int Min)[] MagicOrbLevels = [(0, 0), (1, 44), (2, 70)];
 
-    public static IReadOnlyList<StepResult> Evaluate(CraftAnalysis analysis, CraftTarget target, bool chaosOnly = false)
+    // essenceOnly: only Perfect Essences on a rare item (risky essence plans evaluate many filled copies).
+    public static IReadOnlyList<StepResult> Evaluate(CraftAnalysis analysis, CraftTarget target, bool chaosOnly = false, bool essenceOnly = false)
     {
         if (analysis.Item.Corrupted)
             return [];
@@ -20,6 +21,8 @@ public static class NextStep
         var removals = new RemovalSteps(ctx);
         if (ctx.Item.Rarity == "Rare" && chaosOnly)
             return removals.ChaosTiers(RareOrbLevels).ToList();
+        if (ctx.Item.Rarity == "Rare" && essenceOnly)
+            return WithoutUselessOmens(new EssenceSteps(ctx).ForRare().ToList());
 
         var results = ctx.Item.Rarity switch
         {
@@ -56,7 +59,8 @@ public static class NextStep
             results.Add(adds.Add(name, [name], min, null, rarity: "Magic"));
         }
         ctx.State = normal;
-        results.Add(adds.Alchemy());
+        foreach (var combo in Computed(ComboCurrency.Alchemy))
+            results.Add(combo.Side is { } side ? adds.AlchemyFill(side) : adds.Alchemy());
         return results;
     }
 
@@ -74,7 +78,8 @@ public static class NextStep
         {
             var name = CraftCurrencies.Tiered("Regal Orb", tier);
             ctx.State = magic with { MaxPrefixes = 3, MaxSuffixes = 3 };
-            results.Add(adds.Add(name, [name], min, null, rarity: "Rare"));
+            foreach (var combo in Computed(ComboCurrency.Regal))
+                results.Add(adds.Add(combo.Label(name), combo.Currencies(name), min, combo.Side, rarity: "Rare"));
             ctx.State = magic;
         }
         return results;
@@ -87,13 +92,15 @@ public static class NextStep
         foreach (var (tier, min) in RareOrbLevels)
         {
             var name = CraftCurrencies.Tiered("Exalted Orb", tier);
-            results.Add(adds.Add(name, [name], min, null, noSlot));
-            results.Add(adds.Add($"{name} + Sinistral Exaltation", [name, "Omen of Sinistral Exaltation"], min, AffixKind.Prefix, noSlot));
-            results.Add(adds.Add($"{name} + Dextral Exaltation", [name, "Omen of Dextral Exaltation"], min, AffixKind.Suffix, noSlot));
-            results.Add(adds.GreaterExaltation(name, min));
+            foreach (var combo in Computed(ComboCurrency.Exalted))
+            {
+                var (label, currencies) = (combo.Label(name), combo.Currencies(name));
+                results.Add(combo.Has(OmenRole.Count) ? adds.GreaterExaltation(label, currencies, min, combo.Side)
+                    : adds.Add(label, currencies, min, combo.Side, noSlot));
+            }
         }
         results.AddRange(removals.ChaosTiers(RareOrbLevels));
-        results.AddRange(removals.OmenChaosAndAnnulments());
+        results.AddRange(removals.OmenChaosAndAnnulments(RareOrbLevels));
         results.Add(removals.Fracture());
         results.AddRange(new EssenceSteps(ctx).ForRare());
         results.AddRange(new DesecrateSteps(ctx, loops).Evaluate());
@@ -108,7 +115,9 @@ public static class NextStep
                 : divine.Chance <= 0 ? Phrase.Of(PhraseKey.ThresholdAboveTier) : null,
                 [], true, Spec: new StepSpec(StepAction.Divine));
 
-    // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable.
+    internal static IEnumerable<CraftCombo> Computed(ComboCurrency currency) => CraftCombos.For(currency).Where(c => c.Computed);
+
+    // An omen variant is dropped when it changes nothing (same odds as the plain action) or is not applicable along with it.
     private static List<StepResult> WithoutUselessOmens(List<StepResult> results)
     {
         var byLabel = results.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.First());
@@ -117,10 +126,13 @@ public static class NextStep
             var plus = r.Label.Literal?.IndexOf(" + ", StringComparison.Ordinal) ?? -1;
             if (plus < 0)
                 return true;
+            // An omen that makes the action impossible where the plain one is fine (Whittling would take the only target)
+            // stays, with its reason: otherwise the player wonders where it went.
             if (r.Unavailable != null)
-                return false;
+                return byLabel.TryGetValue(r.Label.Literal![..plus], out var usable) && usable.Unavailable == null;
+            // An omen that changes how many mods come (Greater Exaltation) is not the same action even at the same odds.
             return !(byLabel.TryGetValue(r.Label.Literal![..plus], out var plain) && plain.Unavailable == null
-                     && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9);
+                     && Math.Abs(plain.Good - r.Good) < 1e-9 && Math.Abs(plain.Risk - r.Risk) < 1e-9 && plain.Spec?.Count == r.Spec?.Count);
         }).ToList();
     }
 }

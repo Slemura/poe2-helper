@@ -39,6 +39,9 @@ public sealed class AppSettings
 
     public string? FarmPreset { get; private set; }
 
+    // The crafting plan (stages to all targets) is computed; off leaves only the step hints.
+    public bool CraftPlan { get; private set; } = true;
+
     public static AppSettings Load()
     {
         var settings = new AppSettings();
@@ -60,6 +63,8 @@ public sealed class AppSettings
                     settings.ZoneHints = zoneHints;
                 if (Num(json, "craftItemWidth") is { } itemWidth and > 0)
                     settings.CraftItemWidth = itemWidth;
+                if (json["craftPlan"] is JsonValue cp && cp.TryGetValue<bool>(out var craftPlan))
+                    settings.CraftPlan = craftPlan;
                 if (json["farmPreset"] is JsonValue fp && fp.TryGetValue<string>(out var farmPreset))
                     settings.FarmPreset = farmPreset;
                 if (json["window"] is JsonObject w && Num(w, "left") is { } left && Num(w, "top") is { } top &&
@@ -115,6 +120,12 @@ public sealed class AppSettings
         else
             json["craftItemWidth"] = Math.Round(width.Value);
     });
+
+    public void SaveCraftPlan(bool on)
+    {
+        CraftPlan = on;
+        Merge(json => json["craftPlan"] = on);
+    }
 
     public void SaveFarmPreset(string? name)
     {

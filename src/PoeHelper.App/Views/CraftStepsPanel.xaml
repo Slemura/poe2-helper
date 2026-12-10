@@ -12,14 +12,21 @@
     <materialDesign:Card UniformCornerRadius="12" Padding="16,12">
         <DockPanel>
             <DockPanel DockPanel.Dock="Top">
-                <ListBox x:Name="CraftTierBox" DockPanel.Dock="Right" Style="{StaticResource MaterialDesignToolToggleListBox}"
-                         SelectedIndex="{Binding State.TierIndex}" VerticalAlignment="Center"
-                         ToolTip="{x:Static res:Strings.Steps_TierTip}">
-                    <ListBoxItem Content="{x:Static res:Strings.Ui_Any}" Tag="0" Padding="8,4"/>
-                    <ListBoxItem Content="{x:Static res:Strings.Steps_Top3}" Tag="3" Padding="8,4"/>
-                    <ListBoxItem Content="{x:Static res:Strings.Steps_Top2}" Tag="2" Padding="8,4"/>
-                    <ListBoxItem Content="{x:Static res:Strings.Steps_Best}" Tag="1" Padding="8,4"/>
+                <ListBox x:Name="CraftSortBox" DockPanel.Dock="Right" Style="{StaticResource MaterialDesignToolToggleListBox}"
+                         SelectedIndex="{Binding State.SortIndex}" VerticalAlignment="Center"
+                         ToolTip="{x:Static res:Strings.Steps_SortTip}">
+                    <ListBoxItem Content="{x:Static res:Strings.Steps_SortPerHit}" Padding="8,4"/>
+                    <ListBoxItem Content="{x:Static res:Strings.Steps_SortChance}" Padding="8,4"/>
+                    <ListBoxItem Content="{x:Static res:Strings.Steps_SortAttempt}" Padding="8,4"/>
                 </ListBox>
+                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Combo_Button}" Click="OnCatalogClick"
+                        ToolTip="{x:Static res:Strings.Combo_ButtonTip}" Style="{StaticResource MaterialDesignFlatButton}"
+                        Padding="8,2" Height="28" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Plan_Toggle}" IsChecked="{Binding Plan.Enabled}"
+                          ToolTip="{x:Static res:Strings.Plan_ToggleTip}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <Button DockPanel.Dock="Right" Content="{Binding State.TablesToggleText}" Command="{Binding State.ToggleTablesCommand}"
+                        ToolTip="{x:Static res:Strings.Steps_TablesTip}" Style="{StaticResource MaterialDesignFlatButton}"
+                        Padding="8,2" Height="28" Margin="0,0,8,0" VerticalAlignment="Center"/>
                 <TextBlock Text="{x:Static res:Strings.Steps_Title}" Style="{StaticResource CardTitle}" VerticalAlignment="Center" Margin="0"/>
                 <TextBlock Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" Margin="14,2,12,0"
                            TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
@@ -41,12 +48,32 @@
                         </ListBox>
                         <TextBlock DockPanel.Dock="Right" Text="{x:Static res:Strings.Steps_GoalCount}" Visibility="{Binding Plan.GoalChoiceVisibility}" Style="{StaticResource Muted}"
                                    FontSize="13" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                        <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Finish_Button}" Click="OnFinishClick"
+                                ToolTip="{x:Static res:Strings.Finish_ButtonTip}" Style="{StaticResource MaterialDesignFlatButton}"
+                                Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <Button DockPanel.Dock="Right" Content="{Binding Plan.FoldText}" Command="{Binding Plan.ToggleFoldCommand}"
+                                Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
                         <TextBlock Text="{x:Static res:Strings.Plan_Title}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         <TextBlock controls:RichText.Parts="{Binding Plan.Total}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"/>
                     </DockPanel>
-                    <TextBlock controls:RichText.Parts="{Binding Plan.Text}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding Plan.StagesVisibility}" Focusable="False">
+                        <TextBlock controls:RichText.Parts="{Binding Plan.Text}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </ScrollViewer>
+                    <DockPanel Margin="0,6,0,0">
+                        <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Plan_Recalculate}" ToolTip="{x:Static res:Strings.Plan_RecalculateTip}"
+                                Command="{Binding Plan.RecalculateCommand}" Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="6,0,0,0"/>
+                        <Button DockPanel.Dock="Right" Content="{Binding Plan.SchemeText}" ToolTip="{x:Static res:Strings.Plan_UseSchemeTip}"
+                                Command="{Binding Plan.ToggleSchemeCommand}" Visibility="{Binding Plan.SchemeVisibility}"
+                                Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="6,0,0,0"/>
+                        <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Plan_RunStage}" ToolTip="{x:Static res:Strings.Plan_RunStageTip}"
+                                Command="{Binding Sandbox.RunStageCommand}" CommandParameter="{Binding Plan.CurrentStage}" IsEnabled="{Binding Plan.CanRunStage}"
+                                Style="{StaticResource MaterialDesignOutlinedButton}" Padding="8,2" Height="28" Margin="6,0,0,0"/>
+                        <TextBlock Text="{Binding Plan.Current}" Visibility="{Binding Plan.CurrentVisibility}" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
                     <TextBlock Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"
-                               Text="{x:Static res:Strings.Plan_Hint}"/>
+                               Text="{x:Static res:Strings.Plan_Hint}" Visibility="{Binding Plan.StagesVisibility}"/>
                 </StackPanel>
             </Border>
             <ItemsControl ItemsSource="{Binding Steps.Rows}" VirtualizingPanel.IsVirtualizing="True"
@@ -77,6 +104,7 @@
                                             Command="{Binding DataContext.Sandbox.ApplyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
                                             IsEnabled="{Binding CanApply}"
                                             AutomationProperties.AutomationId="StepApply"
+                                            MouseEnter="OnApplyEnter" MouseLeave="OnApplyLeave"
                                             ToolTip="{x:Static res:Strings.Steps_ApplyTip}">
                                         <materialDesign:PackIcon Kind="Play" Width="20" Height="20"/>
                                     </Button>
