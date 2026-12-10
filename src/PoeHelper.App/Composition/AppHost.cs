@@ -73,6 +73,7 @@ public static class AppHost
         services.AddSingleton<IFarmItemCheck, FarmCopyCheck>();
         AddLazy<ICraftItemInbox>(services);
         AddLazy<IFarmItemCheck>(services);
+        AddLazy<FarmViewModel>(services);
     }
 
     // Lazy, so a service used by the main window can reach handlers that live in it.

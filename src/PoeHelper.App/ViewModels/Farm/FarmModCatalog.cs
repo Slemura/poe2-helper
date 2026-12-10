@@ -7,11 +7,8 @@ public sealed class FarmModCatalog(FarmLibrary library, FarmStatus status, Setti
     // Rows with the lines of the game language they were built for: another language rebuilds them.
     private readonly Dictionary<FarmItemKind, (string Language, List<FarmModRow> Rows)> _rows = [];
 
-    // The game client's language: the setting, or Russian once a Russian waystone or tablet has been copied (as the
-    // craft tab does).
-    public string Language => settings.Current.GameLanguage == "en" && CopiedLanguage is { } copied ? copied : settings.Current.GameLanguage;
-
-    public string? CopiedLanguage { get; set; }
+    // Mods are shown in the game client's language from the settings (English by default).
+    public string Language => settings.Current.GameLanguage;
 
     public FarmData? Get(FarmItemKind kind) => library.Get(kind);
 

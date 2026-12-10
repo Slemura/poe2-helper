@@ -92,11 +92,20 @@ public sealed partial class FarmModsViewModel(FarmModCatalog catalog) : Observab
         return want + avoid == 0 ? $"{rows.Count}" : UiText.Format(Strings.Farm_Counts, want, avoid, rows.Count);
     }
 
+    // object: a recycled row container can briefly hold a section header, and a typed command would throw.
     [RelayCommand]
-    private void ToggleWant(FarmModRow row) => Toggle(row, FarmRuleMode.Want);
+    private void ToggleWant(object? item)
+    {
+        if (item is FarmModRow row)
+            Toggle(row, FarmRuleMode.Want);
+    }
 
     [RelayCommand]
-    private void ToggleAvoid(FarmModRow row) => Toggle(row, FarmRuleMode.Avoid);
+    private void ToggleAvoid(object? item)
+    {
+        if (item is FarmModRow row)
+            Toggle(row, FarmRuleMode.Avoid);
+    }
 
     private void Toggle(FarmModRow row, FarmRuleMode mode)
     {

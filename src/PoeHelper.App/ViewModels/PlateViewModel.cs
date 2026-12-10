@@ -16,11 +16,13 @@ public sealed partial class PlateViewModel : ObservableObject
     private readonly IconCache _icons;
     private readonly HoverController _hover;
     private double _dpi = 1;
+    private readonly Lazy<FarmViewModel> _farm;
 
     public PlateViewModel(SettingsService settings, PlatePresenter plate, PriceCatalog prices, IconCache icons, ZoneHintsController zones,
-        HoverController hover)
+        HoverController hover, Lazy<FarmViewModel> farm)
     {
         _settings = settings;
+        _farm = farm;
         _hover = hover;
         _plate = plate;
         _prices = prices;
@@ -51,6 +53,8 @@ public sealed partial class PlateViewModel : ObservableObject
         _settings.Current.GameLanguage = value.Code;
         _settings.SaveLater();
         _hover.SetGameLanguage(value.Code);
+        // Farm mods are shown in the game's language.
+        _farm.Value.ReloadMods();
     }
 
     public static IReadOnlyList<PlatePositionOption> Positions { get; } =
