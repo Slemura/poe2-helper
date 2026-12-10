@@ -242,7 +242,7 @@ public sealed partial class CraftPlanViewModel(CraftState state, CraftPricing pr
                 : $"«{stage.Goal.Text()}»: {stage.Choice.Step.Label.Text()}{How(stage.Choice)}";
             parts.AddRange([$"{(i > 0 ? "\n" : "")}{(i == at ? "▶ " : "")}{i + 1}. {what} — ≈ ",
                 .. Money(stage.Cost),
-                UiText.Format(Strings.Plan_StageReached, stage.Reached, string.Join(", ", stage.Expected.Select(x => $"{Count(x.Count)} {x.Currency}")))]);
+                UiText.Format(Strings.Plan_StageReached, stage.Reached, string.Join(", ", stage.Expected.Select(x => $"{Count(x.Count)} {GameNames.Of(x.Currency)}")))]);
         }
         if (plan.Stopped != null)
             parts.Add(UiText.Format(Strings.Plan_Stopped, (parts.Count > 0 ? "\n" : ""), plan.Stopped.Text()));

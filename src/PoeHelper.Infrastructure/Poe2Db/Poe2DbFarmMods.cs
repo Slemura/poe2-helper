@@ -34,7 +34,7 @@ public static class Poe2DbFarmMods
             return Parse(item, await File.ReadAllTextAsync(file, ct), File.GetLastWriteTimeUtc(file));
         try
         {
-            var html = await Poe2DbClient.GetPageAsync(page, ct);
+            var html = await Poe2DbClient.GetPageAsync(page, ct: ct);
             var tables = ExtractTables(html);
             var pool = Parse(item, tables, DateTime.UtcNow);
             if (pool.Mods.Count == 0)

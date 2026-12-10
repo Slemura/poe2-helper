@@ -68,7 +68,7 @@ public sealed partial class CraftStepsViewModel(CraftState state, CraftPricing p
             return new(r, cost, cost / r.Good, Strings.Steps_NoMissLoop, null);
         var best = loops.Select(l => (Loop: l, Total: CraftPricing.PlanCost(l.Expected, query))).Where(x => x.Total != null).MinBy(x => x.Total!.Value);
         if (best.Loop == null)
-            return new(r, cost, cost / r.Good, UiText.Format(Strings.Steps_NoMissLoopPrice, string.Join(" / ", loops.Select(l => l.How))), null);
+            return new(r, cost, cost / r.Good, UiText.Format(Strings.Steps_NoMissLoopPrice, string.Join(" / ", loops.Select(l => GameNames.Of(l.How)))), null);
         return new(r, cost, best.Total, Strings.Steps_WithMissLoop, best.Loop);
     }
 
