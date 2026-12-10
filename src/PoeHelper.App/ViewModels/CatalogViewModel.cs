@@ -103,6 +103,12 @@ public sealed partial class CatalogViewModel : ObservableObject
 
     partial void OnSearchChanged(string value)
     {
+        // The search box's clear button sets null.
+        if (value is null)
+        {
+            Search = "";
+            return;
+        }
         _searchTimer.Stop();
         _searchTimer.Start();
     }
