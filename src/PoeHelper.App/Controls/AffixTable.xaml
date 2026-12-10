@@ -2,183 +2,238 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:res="clr-namespace:PoeHelper.App"
+             xmlns:controls="clr-namespace:PoeHelper.App.Controls"
+             xmlns:vm="clr-namespace:PoeHelper.App.ViewModels.Craft"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <!-- A plain virtualized list, not a DataGrid: a DataGrid row of this table took ~10 ms to lay out, and a class
+         switch redraws a few dozen of them several times (a second of frozen window). Sections are header items in
+         the list, columns are a fixed grid in every row. -->
+    <UserControl.Resources>
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="8,6">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Opacity" Value="0.7"/>
+        </Style>
+        <Style x:Key="RowContainer" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="Transparent">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0DFFFFFF"/>
+                            </Trigger>
+                            <!-- Light selection so it does not override borders and colours -->
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1FFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate DataType="{x:Type controls:AffixSection}">
+            <Border BorderThickness="0,0,0,1" BorderBrush="#26FFFFFF" Margin="10,10,10,2" Padding="2,0,2,3">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" FontSize="12" Opacity="0.6"/>
+                    <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold" Opacity="0.75"/>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:CraftRow}">
+            <Border Opacity="{Binding RowOpacity}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Highlighted}" Value="True">
+                                <Setter Property="Background" Value="#33C8AA6E"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="52"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="56"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox IsChecked="{Binding IsTarget, Mode=OneWay}" Tag="{Binding LadderKey}" IsEnabled="{Binding CanTarget}"
+                                  Checked="OnTargetChanged" Unchecked="OnTargetChanged"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  ToolTip="{x:Static res:Strings.Affix_TargetHeaderTip}"/>
+                        <DockPanel Grid.Column="1" Margin="8,6" VerticalAlignment="Center">
+                            <Border DockPanel.Dock="Left" Width="3" Margin="0,1,9,1" CornerRadius="1.5" Background="{Binding CategoryBrush}"
+                                    ToolTip="{Binding CategoryLabel}"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Detail}" Opacity="0.6" FontSize="13" TextWrapping="Wrap"/>
+                                <!-- Target settings: a template, so rows that are not targets do not create these controls -->
+                                <ContentControl Content="{Binding}" Visibility="{Binding TargetOptionsVisibility}" Focusable="False" IsTabStop="False">
+                                    <ContentControl.ContentTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <CheckBox IsChecked="{Binding IsNormalOnly, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                          Visibility="{Binding NormalOnlyVisibility}" Checked="OnNormalOnlyChanged" Unchecked="OnNormalOnlyChanged"
+                                                          AutomationProperties.AutomationId="NormalOnly" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                          materialDesign:CheckBoxAssist.CheckBoxSize="16"
+                                                          ToolTip="{x:Static res:Strings.Affix_NormalOnlyTip}">
+                                                    <TextBlock Text="{x:Static res:Strings.Affix_NormalOnly}" FontSize="12" Opacity="0.8"/>
+                                                </CheckBox>
+                                                <CheckBox IsChecked="{Binding IsFracture, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                          Visibility="{Binding FractureVisibility}" Checked="OnFractureChanged" Unchecked="OnFractureChanged"
+                                                          AutomationProperties.AutomationId="FractureTarget" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                          materialDesign:CheckBoxAssist.CheckBoxSize="16"
+                                                          ToolTip="{x:Static res:Strings.Affix_FractureTip}">
+                                                    <TextBlock Text="{x:Static res:Strings.Affix_Fracture}" FontSize="12" Opacity="0.8"/>
+                                                </CheckBox>
+                                                <ComboBox ItemsSource="{Binding TierChoices}" DisplayMemberPath="Label" SelectedValuePath="Tier"
+                                                          SelectedValue="{Binding SelectedTier, Mode=OneWay}" Tag="{Binding LadderKey}"
+                                                          Visibility="{Binding TierPickVisibility}" SelectionChanged="OnTierChanged"
+                                                          AutomationProperties.AutomationId="TargetTier" Margin="0,3,0,0" HorizontalAlignment="Left"
+                                                          MaxWidth="420" FontSize="12"
+                                                          ToolTip="{x:Static res:Strings.Affix_TargetTierTip}"/>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding MinValueVisibility}" Margin="0,3,0,0"
+                                                            ToolTip="{x:Static res:Strings.Affix_MinValueTip}">
+                                                    <TextBlock Text="{x:Static res:Strings.Affix_MinValue}" FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                    <TextBox Text="{Binding MinValueText, Mode=OneWay}" Tag="{Binding LadderKey}" Width="64" FontSize="12"
+                                                             TextChanged="OnMinValueChanged" AutomationProperties.AutomationId="TargetMinValue"
+                                                             VerticalAlignment="Center" Padding="2,0"/>
+                                                    <TextBlock Text="(Divine Orb)" FontSize="12" Opacity="0.6" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ContentControl.ContentTemplate>
+                                </ContentControl>
+                                <ItemsControl ItemsSource="{Binding Sources}" Margin="0,2,0,0" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Fill}" CornerRadius="9" Padding="4,1,8,1" Margin="0,2,6,0"
+                                                    ToolTip="{Binding Detail}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,4,0"
+                                                           RenderOptions.BitmapScalingMode="HighQuality">
+                                                        <Image.Style>
+                                                            <Style TargetType="Image">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Image.Style>
+                                                    </Image>
+                                                    <TextBlock Text="{Binding Label}" FontSize="12" Foreground="{Binding Foreground}"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DockPanel>
+                        <StackPanel Grid.Column="2" Margin="8,6" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ChanceText}" FontWeight="SemiBold"/>
+                            <Border Height="3" Margin="0,3,0,0" HorizontalAlignment="Left" CornerRadius="1.5"
+                                    Width="{Binding ChanceBarWidth}" Background="{DynamicResource MaterialDesign.Brush.Primary}"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="3" Margin="8,6" VerticalAlignment="Center" Text="{Binding WeightText}"/>
+                    </Grid>
+                    <!-- Tiers of the selected row. Hidden by the style until the row is selected, and a template: a binding
+                         to IsSelected alone resolves after the first layout, when every row has already built its tiers. -->
+                    <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate>
+                                <ItemsControl ItemsSource="{Binding Tiers}" Margin="72,0,40,10" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Opacity="{Binding Opacity}" Margin="0,2">
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Label}" Width="210" FontSize="13" TextWrapping="Wrap"
+                                                           Foreground="{Binding LabelBrush}" FontWeight="{Binding Weight}"/>
+                                                <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" FontWeight="{Binding Weight}"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
     <Border x:Name="Frame" BorderThickness="1" CornerRadius="10">
         <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="12,8,12,2">
                 <TextBlock x:Name="CountText" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="13"/>
                 <TextBlock x:Name="TitleText" FontWeight="SemiBold" FontSize="13"/>
             </DockPanel>
-            <DataGrid x:Name="Table" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
-                      CanUserResizeRows="False" SelectionMode="Single" GridLinesVisibility="None" Background="Transparent"
-                      RowDetailsVisibilityMode="VisibleWhenSelected" HorizontalScrollBarVisibility="Disabled"
-                      VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizingWhenGrouping="True"
-                      VirtualizingPanel.CacheLengthUnit="Page" VirtualizingPanel.CacheLength="0.3,0.3" VirtualizingPanel.VirtualizationMode="Standard"
-                      IsSynchronizedWithCurrentItem="False" Margin="0,0,0,6"
-                      materialDesign:DataGridAssist.CellPadding="8,6" materialDesign:DataGridAssist.ColumnHeaderPadding="8,6">
-                <DataGrid.GroupStyle>
-                    <GroupStyle>
-                        <GroupStyle.HeaderTemplate>
-                            <DataTemplate>
-                                <Border BorderThickness="0,0,0,1" BorderBrush="#26FFFFFF" Margin="10,10,10,2" Padding="2,0,2,3">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ItemCount}" FontSize="12" Opacity="0.6"/>
-                                        <TextBlock Text="{Binding Name.Label}" FontSize="12" FontWeight="SemiBold" Opacity="0.75"/>
-                                    </DockPanel>
-                                </Border>
-                            </DataTemplate>
-                        </GroupStyle.HeaderTemplate>
-                    </GroupStyle>
-                </DataGrid.GroupStyle>
-                <DataGrid.RowStyle>
-                    <Style TargetType="DataGridRow" BasedOn="{StaticResource MaterialDesignDataGridRow}">
-                        <Setter Property="Opacity" Value="{Binding RowOpacity}"/>
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Style.Triggers>
-                            <!-- Light selection so it does not override borders and colours -->
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="#1FFFFFFF"/>
-                            </Trigger>
-                            <DataTrigger Binding="{Binding Highlighted}" Value="True">
-                                <Setter Property="Background" Value="#33C8AA6E"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </DataGrid.RowStyle>
-                <DataGrid.CellStyle>
-                    <Style TargetType="DataGridCell" BasedOn="{StaticResource MaterialDesignDataGridCell}">
-                        <Style.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="BorderBrush" Value="Transparent"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </DataGrid.CellStyle>
-                <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="{x:Static res:Strings.Affix_TargetHeader}" Width="52" SortMemberPath="IsTarget">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <CheckBox IsChecked="{Binding IsTarget, Mode=OneWay}" Tag="{Binding LadderKey}" IsEnabled="{Binding CanTarget}"
-                                          Checked="OnTargetChanged" Unchecked="OnTargetChanged"
-                                          HorizontalAlignment="Center" VerticalAlignment="Center"
-                                          ToolTip="{x:Static res:Strings.Affix_TargetHeaderTip}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="{x:Static res:Strings.Affix_ModHeader}" Width="*" SortMemberPath="Text">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <DockPanel VerticalAlignment="Center">
-                                    <Border DockPanel.Dock="Left" Width="3" Margin="0,1,9,1" CornerRadius="1.5" Background="{Binding CategoryBrush}"
-                                            ToolTip="{Binding CategoryLabel}"/>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
-                                        <TextBlock Text="{Binding Detail}" Opacity="0.6" FontSize="13" TextWrapping="Wrap"/>
-                                        <!-- Target settings: a template, so rows that are not targets do not create these controls -->
-                                        <ContentControl Content="{Binding}" Visibility="{Binding TargetOptionsVisibility}" Focusable="False" IsTabStop="False">
-                                            <ContentControl.ContentTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel>
-                                                    <CheckBox IsChecked="{Binding IsNormalOnly, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                              Visibility="{Binding NormalOnlyVisibility}" Checked="OnNormalOnlyChanged" Unchecked="OnNormalOnlyChanged"
-                                                              AutomationProperties.AutomationId="NormalOnly" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                              materialDesign:CheckBoxAssist.CheckBoxSize="16"
-                                                              ToolTip="{x:Static res:Strings.Affix_NormalOnlyTip}">
-                                                        <TextBlock Text="{x:Static res:Strings.Affix_NormalOnly}" FontSize="12" Opacity="0.8"/>
-                                                    </CheckBox>
-                                                    <CheckBox IsChecked="{Binding IsFracture, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                              Visibility="{Binding FractureVisibility}" Checked="OnFractureChanged" Unchecked="OnFractureChanged"
-                                                              AutomationProperties.AutomationId="FractureTarget" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                              materialDesign:CheckBoxAssist.CheckBoxSize="16"
-                                                              ToolTip="{x:Static res:Strings.Affix_FractureTip}">
-                                                        <TextBlock Text="{x:Static res:Strings.Affix_Fracture}" FontSize="12" Opacity="0.8"/>
-                                                    </CheckBox>
-                                                    <ComboBox ItemsSource="{Binding TierChoices}" DisplayMemberPath="Label" SelectedValuePath="Tier"
-                                                              SelectedValue="{Binding SelectedTier, Mode=OneWay}" Tag="{Binding LadderKey}"
-                                                              Visibility="{Binding TierPickVisibility}" SelectionChanged="OnTierChanged"
-                                                              AutomationProperties.AutomationId="TargetTier" Margin="0,3,0,0" HorizontalAlignment="Left"
-                                                              MaxWidth="420" FontSize="12"
-                                                              ToolTip="{x:Static res:Strings.Affix_TargetTierTip}"/>
-                                                    <StackPanel Orientation="Horizontal" Visibility="{Binding MinValueVisibility}" Margin="0,3,0,0"
-                                                                ToolTip="{x:Static res:Strings.Affix_MinValueTip}">
-                                                        <TextBlock Text="{x:Static res:Strings.Affix_MinValue}" FontSize="12" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                                        <TextBox Text="{Binding MinValueText, Mode=OneWay}" Tag="{Binding LadderKey}" Width="64" FontSize="12"
-                                                                 TextChanged="OnMinValueChanged" AutomationProperties.AutomationId="TargetMinValue"
-                                                                 VerticalAlignment="Center" Padding="2,0"/>
-                                                        <TextBlock Text="(Divine Orb)" FontSize="12" Opacity="0.6" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                                                    </StackPanel>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </ContentControl.ContentTemplate>
-                                        </ContentControl>
-                                        <ItemsControl ItemsSource="{Binding Sources}" Margin="0,2,0,0">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                    <WrapPanel/>
-                                                </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate>
-                                                    <Border Background="{Binding Fill}" CornerRadius="9" Padding="4,1,8,1" Margin="0,2,6,0"
-                                                            ToolTip="{Binding Detail}">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,4,0"
-                                                                   RenderOptions.BitmapScalingMode="HighQuality">
-                                                                <Image.Style>
-                                                                    <Style TargetType="Image">
-                                                                        <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
-                                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                                            </DataTrigger>
-                                                                        </Style.Triggers>
-                                                                    </Style>
-                                                                </Image.Style>
-                                                            </Image>
-                                                            <TextBlock Text="{Binding Label}" FontSize="12" Foreground="{Binding Foreground}"
-                                                                       VerticalAlignment="Center"/>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </StackPanel>
-                                </DockPanel>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="{x:Static res:Strings.Affix_ChanceHeader}" Width="64" SortMemberPath="ChanceSort" SortDirection="Descending">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding ChanceText}" FontWeight="SemiBold"/>
-                                    <Border Height="3" Margin="0,3,0,0" HorizontalAlignment="Left" CornerRadius="1.5"
-                                            Width="{Binding ChanceBarWidth}" Background="{DynamicResource MaterialDesign.Brush.Primary}"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="{x:Static res:Strings.Affix_WeightHeader}" Binding="{Binding WeightText}" Width="56" SortMemberPath="WeightSort"/>
-                </DataGrid.Columns>
-                <DataGrid.RowDetailsTemplate>
-                    <DataTemplate>
-                        <!-- Width follows the table, otherwise long tier rows stretch it -->
-                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=DataGrid}}">
-                            <ItemsControl ItemsSource="{Binding Tiers}" Margin="72,0,40,10">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <DockPanel Opacity="{Binding Opacity}" Margin="0,2">
-                                            <TextBlock DockPanel.Dock="Left" Text="{Binding Label}" Width="210" FontSize="13" TextWrapping="Wrap"
-                                                       Foreground="{Binding LabelBrush}" FontWeight="{Binding Weight}"/>
-                                            <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" FontWeight="{Binding Weight}"/>
-                                        </DockPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Grid>
-                    </DataTemplate>
-                </DataGrid.RowDetailsTemplate>
-            </DataGrid>
+            <!-- Column headers: a click sorts within each section, again reverses -->
+            <Grid x:Name="Header" DockPanel.Dock="Top" Margin="0,2,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="64"/>
+                    <ColumnDefinition Width="56"/>
+                </Grid.ColumnDefinitions>
+                <Button Style="{StaticResource HeaderButton}" Tag="target" Click="OnHeaderClick">
+                    <TextBlock x:Name="TargetHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_TargetHeader}"/>
+                </Button>
+                <Button Grid.Column="1" Style="{StaticResource HeaderButton}" Tag="text" Click="OnHeaderClick">
+                    <TextBlock x:Name="TextHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_ModHeader}"/>
+                </Button>
+                <Button Grid.Column="2" Style="{StaticResource HeaderButton}" Tag="chance" Click="OnHeaderClick">
+                    <TextBlock x:Name="ChanceHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_ChanceHeader}"/>
+                </Button>
+                <Button Grid.Column="3" Style="{StaticResource HeaderButton}" Tag="weight" Click="OnHeaderClick">
+                    <TextBlock x:Name="WeightHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_WeightHeader}"/>
+                </Button>
+            </Grid>
+            <Border DockPanel.Dock="Top" Height="1" Background="#1FFFFFFF"/>
+            <ListBox x:Name="Table" Background="Transparent" BorderThickness="0" Margin="0,0,0,6" SelectionMode="Single"
+                     ItemContainerStyle="{StaticResource RowContainer}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Standard"
+                     VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Page" VirtualizingPanel.CacheLength="0.3,0.3"
+                     SelectionChanged="OnSelectionChanged" ScrollViewer.ScrollChanged="OnScrollChanged"/>
         </DockPanel>
     </Border>
 </UserControl>
