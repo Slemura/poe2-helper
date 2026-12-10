@@ -47,6 +47,20 @@ public static class FarmUi
         _ => "",
     };
 
+    // A reward as the game names the waystone property, in the client's language ("Monster Rarity", "редкость монстров").
+    public static string GameReward(FarmRewardKind kind, string language)
+    {
+        var english = FarmMods.PropertyNames.TryGetValue(kind, out var name) ? name
+            : kind == FarmRewardKind.MagicMonsters ? "Magic Monsters"
+            : kind == FarmRewardKind.RareMonsters ? "Rare Monsters"
+            : null;
+        if (english == null)
+            return Reward(kind);
+        if (language != "ru")
+            return english;
+        return ClientText.RussianProperties.TryGetValue(english, out var local) ? char.ToLowerInvariant(local[0]) + local[1..] : Reward(kind);
+    }
+
     public static (Brush Fill, Brush Text) RewardColors(FarmRewardKind kind) => kind switch
     {
         FarmRewardKind.WaystoneChance => (Make(0x4D, 0xB6, 0xAC, 0x30), Make(0x80, 0xCB, 0xC4)),
@@ -59,14 +73,14 @@ public static class FarmUi
         _ => (Make(0xFF, 0xFF, 0xFF, 0x1C), Make(0xBD, 0xBD, 0xBD)),
     };
 
-    public static IReadOnlyList<FarmBadge> Badges(FarmMod mod)
+    public static IReadOnlyList<FarmBadge> Badges(FarmMod mod, string language)
     {
         var badges = mod.Tiers[^1].Rewards
             .Where(r => r.Kind != FarmRewardKind.Other)
             .Select(r =>
             {
                 var (fill, text) = RewardColors(r.Kind);
-                return new FarmBadge($"+{r.Value:0.#}% {Reward(r.Kind)}", fill, text);
+                return new FarmBadge($"+{r.Value:0.#}% {GameReward(r.Kind, language)}", fill, text);
             }).ToList();
         if (Extra(mod) is { Length: > 0 } extra)
             badges.Add(new FarmBadge(extra, Brushes.Transparent, MutedText));
@@ -81,23 +95,23 @@ public static class FarmUi
         return string.Join(" · ", parts);
     }
 
-    public static string Detail(FarmMod mod)
+    public static string Detail(FarmMod mod, string language)
     {
         var parts = mod.Tiers[^1].Rewards.Where(r => r.Kind != FarmRewardKind.Other)
-            .Select(r => $"+{r.Value:0.#}% {Reward(r.Kind)}").ToList();
+            .Select(r => $"+{r.Value:0.#}% {GameReward(r.Kind, language)}").ToList();
         if (Extra(mod) is { Length: > 0 } extra) parts.Add(extra);
         return string.Join(" · ", parts);
     }
 
-    public static string TierTip(FarmMod mod)
+    public static string TierTip(FarmMod mod, string language)
     {
         if (mod.Tiers.Count == 1)
             return string.Join("\n", mod.Tiers[0].Lines) + Rewards(mod.Tiers[0]);
         return string.Join("\n\n", mod.Tiers.Select((t, i) => UiText.Format(Strings.Farm_TierLine, i + 1, string.Join(" / ", t.Lines), Rewards(t))));
 
-        static string Rewards(FarmModTier tier)
+        string Rewards(FarmModTier tier)
         {
-            var list = tier.Rewards.Where(r => r.Kind != FarmRewardKind.Other).Select(r => $"+{r.Value:0.#}% {Reward(r.Kind)}").ToList();
+            var list = tier.Rewards.Where(r => r.Kind != FarmRewardKind.Other).Select(r => $"+{r.Value:0.#}% {GameReward(r.Kind, language)}").ToList();
             return list.Count > 0 ? "\n    " + string.Join(" · ", list) : "";
         }
     }

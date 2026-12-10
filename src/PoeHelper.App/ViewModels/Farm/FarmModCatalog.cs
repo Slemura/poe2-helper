@@ -35,7 +35,7 @@ public sealed class FarmModCatalog(FarmLibrary library, FarmStatus status, Setti
             var locale = language == "en" ? null : await library.EnsureLocaleAsync(kind, language);
             _rows[kind] = (language, data.Pool.Mods
                 .OrderBy(m => m.Desecrated).ThenBy(m => m.Tablet.HasValue).ThenBy(m => m.Tablet)
-                .Select(m => new FarmModRow(m, locale?.Localize(m))).ToList());
+                .Select(m => new FarmModRow(m, locale?.Localize(m), language)).ToList());
             status.Text = UiText.Format(Strings.Farm_Source, Strings.Poe2Db_FarmSource, data.Pool.FetchedAt.ToLocalTime());
         }
         return data;

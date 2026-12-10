@@ -43,23 +43,24 @@ public sealed record FarmGroupHeader(string Title, ImageSource? Icon, Brush Fore
 }
 
 // Shown: the mod with the game client's lines (Russian); Mod stays English for presets and the regex.
-public sealed class FarmModRow(FarmMod mod, FarmMod? shown = null) : INotifyPropertyChanged
+public sealed class FarmModRow(FarmMod mod, FarmMod? shown = null, string language = "en") : INotifyPropertyChanged
 {
     private FarmRuleMode? _state;
 
     public FarmMod Mod => mod;
     public IReadOnlyList<string> Lines { get; } = FarmUi.CombinedLines(shown ?? mod);
-    public IReadOnlyList<FarmBadge> Badges { get; } = FarmUi.Badges(mod);
+    // Rewards as the game names the waystone properties, in the client's language.
+    public IReadOnlyList<FarmBadge> Badges { get; } = FarmUi.Badges(mod, language);
     public Visibility ExtraVisibility => Badges.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-    public string TierTip { get; } = FarmUi.TierTip(shown ?? mod);
+    public string TierTip { get; } = FarmUi.TierTip(shown ?? mod, language);
     public ImageSource? TabletIcon { get; } = mod.Tablet is { } t ? FarmUi.TabletIcon(t) : null;
     public Visibility TabletVisibility => TabletIcon != null ? Visibility.Visible : Visibility.Collapsed;
     public string TabletTip => UiText.Format(Strings.Farm_TabletOnly, mod.Tablet);
 
-    // Both languages: the client's lines and the English ones.
+    // Both languages: the client's lines and the English ones, rewards in English and Russian.
     public string SearchText { get; } = string.Join(" ", FarmUi.CombinedLines(mod)) + " " +
                                         (shown == null ? "" : string.Join(" ", FarmUi.CombinedLines(shown)) + " ") +
-                                        FarmUi.Detail(mod) + " " + mod.Tablet +
+                                        FarmUi.Detail(mod, "en") + " " + FarmUi.Detail(mod, "ru") + " " + mod.Tablet +
                                         (mod.Desecrated ? Strings.Farm_DesecratedSearch : "");
 
     public FarmRuleMode? State
