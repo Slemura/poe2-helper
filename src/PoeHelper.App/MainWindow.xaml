@@ -83,6 +83,16 @@
                 <views:FarmView DataContext="{Binding Farm}"/>
             </TabItem>
 
+            <TabItem x:Name="LevellingTab">
+                <TabItem.Header>
+                    <StackPanel HorizontalAlignment="Center">
+                        <materialDesign:PackIcon Kind="StairsUp" Width="24" Height="24" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{x:Static res:Strings.Main_TabLevelling}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <views:LevellingView DataContext="{Binding Levelling}"/>
+            </TabItem>
+
             <TabItem>
                 <TabItem.Header>
                     <StackPanel HorizontalAlignment="Center">

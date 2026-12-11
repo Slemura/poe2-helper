@@ -1,0 +1,425 @@
+{
+    "source":  "Area levels of the current campaign, from Client.txt (Generating level N area); optional trials (Sekhemas, Chaos, Ancestors) left out",
+    "zones":  [
+                  {
+                      "code":  "G1_1",
+                      "level":  1,
+                      "name":  "The Riverbank"
+                  },
+                  {
+                      "code":  "G1_2",
+                      "level":  2,
+                      "name":  "Clearfell"
+                  },
+                  {
+                      "code":  "G1_3",
+                      "level":  3,
+                      "name":  "Mud Burrow"
+                  },
+                  {
+                      "code":  "G1_4",
+                      "level":  4,
+                      "name":  "The Grelwood"
+                  },
+                  {
+                      "code":  "G1_5",
+                      "level":  5,
+                      "name":  "The Red Vale"
+                  },
+                  {
+                      "code":  "G1_6",
+                      "level":  6,
+                      "name":  "The Grim Tangle"
+                  },
+                  {
+                      "code":  "G1_7",
+                      "level":  7,
+                      "name":  "Cemetery of the Eternals"
+                  },
+                  {
+                      "code":  "G1_8",
+                      "level":  8,
+                      "name":  "Mausoleum of the Praetor"
+                  },
+                  {
+                      "code":  "G1_9",
+                      "level":  9,
+                      "name":  "Tomb of the Consort"
+                  },
+                  {
+                      "code":  "G1_11",
+                      "level":  10,
+                      "name":  "Hunting Grounds"
+                  },
+                  {
+                      "code":  "G1_12",
+                      "level":  11,
+                      "name":  "Freythorn"
+                  },
+                  {
+                      "code":  "G1_13_1",
+                      "level":  12,
+                      "name":  "Ogham Farmlands"
+                  },
+                  {
+                      "code":  "G1_13_2",
+                      "level":  13,
+                      "name":  "Ogham Village"
+                  },
+                  {
+                      "code":  "G1_14",
+                      "level":  14,
+                      "name":  "The Manor Ramparts"
+                  },
+                  {
+                      "code":  "G1_15",
+                      "level":  15,
+                      "name":  "Ogham Manor"
+                  },
+                  {
+                      "code":  "G2_1",
+                      "level":  16,
+                      "name":  "Vastiri Outskirts"
+                  },
+                  {
+                      "code":  "G2_10_1",
+                      "level":  17,
+                      "name":  "Mawdun Quarry"
+                  },
+                  {
+                      "code":  "G2_10_2",
+                      "level":  18,
+                      "name":  "Mawdun Mine"
+                  },
+                  {
+                      "code":  "G2_2",
+                      "level":  19,
+                      "name":  "Traitor\u0027s Passage"
+                  },
+                  {
+                      "code":  "G2_3",
+                      "level":  20,
+                      "name":  "The Halani Gates"
+                  },
+                  {
+                      "code":  "G2_3a",
+                      "level":  20,
+                      "name":  "The Halani Gates"
+                  },
+                  {
+                      "code":  "G2_5_1",
+                      "level":  21,
+                      "name":  "Mastodon Badlands"
+                  },
+                  {
+                      "code":  "G2_5_2",
+                      "level":  22,
+                      "name":  "The Bone Pits"
+                  },
+                  {
+                      "code":  "G2_4_1",
+                      "level":  23,
+                      "name":  "Keth"
+                  },
+                  {
+                      "code":  "G2_4_2",
+                      "level":  24,
+                      "name":  "The Lost City"
+                  },
+                  {
+                      "code":  "G2_4_3",
+                      "level":  25,
+                      "name":  "Buried Shrines"
+                  },
+                  {
+                      "code":  "G2_6",
+                      "level":  26,
+                      "name":  "Valley of the Titans"
+                  },
+                  {
+                      "code":  "G2_7",
+                      "level":  27,
+                      "name":  "The Titan Grotto"
+                  },
+                  {
+                      "code":  "G2_8",
+                      "level":  28,
+                      "name":  "Deshar"
+                  },
+                  {
+                      "code":  "G2_9_1",
+                      "level":  29,
+                      "name":  "Path of Mourning"
+                  },
+                  {
+                      "code":  "G2_9_2",
+                      "level":  30,
+                      "name":  "The Spires of Deshar"
+                  },
+                  {
+                      "code":  "G2_12",
+                      "level":  31,
+                      "name":  "Dreadnought"
+                  },
+                  {
+                      "code":  "G3_1",
+                      "level":  33,
+                      "name":  "Sandswept Marsh"
+                  },
+                  {
+                      "code":  "G3_3",
+                      "level":  34,
+                      "name":  "Jungle Ruins"
+                  },
+                  {
+                      "code":  "G3_2_1",
+                      "level":  35,
+                      "name":  "Infested Barrens"
+                  },
+                  {
+                      "code":  "G3_4",
+                      "level":  35,
+                      "name":  "The Venom Crypts"
+                  },
+                  {
+                      "code":  "G3_5",
+                      "level":  36,
+                      "name":  "Chimeral Wetlands"
+                  },
+                  {
+                      "code":  "G3_6_1",
+                      "level":  37,
+                      "name":  "Jiquani\u0027s Machinarium"
+                  },
+                  {
+                      "code":  "G3_6_2",
+                      "level":  38,
+                      "name":  "Jiquani\u0027s Sanctum"
+                  },
+                  {
+                      "code":  "G3_2_2",
+                      "level":  39,
+                      "name":  "The Matlan Waterways"
+                  },
+                  {
+                      "code":  "G3_7",
+                      "level":  40,
+                      "name":  "The Azak Bog"
+                  },
+                  {
+                      "code":  "G3_8",
+                      "level":  40,
+                      "name":  "The Drowned City"
+                  },
+                  {
+                      "code":  "G3_11",
+                      "level":  41,
+                      "name":  "Apex of Filth"
+                  },
+                  {
+                      "code":  "G3_9",
+                      "level":  41,
+                      "name":  "The Molten Vault"
+                  },
+                  {
+                      "code":  "G3_12",
+                      "level":  42,
+                      "name":  "Temple of Kopec"
+                  },
+                  {
+                      "code":  "G3_14",
+                      "level":  43,
+                      "name":  "Utzaal"
+                  },
+                  {
+                      "code":  "G3_16",
+                      "level":  44,
+                      "name":  "Aggorat"
+                  },
+                  {
+                      "code":  "G3_17",
+                      "level":  45,
+                      "name":  "The Black Chambers"
+                  },
+                  {
+                      "code":  "G4_7",
+                      "level":  46,
+                      "name":  "Shrike Island"
+                  },
+                  {
+                      "code":  "G4_2_1",
+                      "level":  47,
+                      "name":  "Kedge Bay"
+                  },
+                  {
+                      "code":  "G4_2_2",
+                      "level":  48,
+                      "name":  "Journey\u0027s End"
+                  },
+                  {
+                      "code":  "G4_5_1",
+                      "level":  48,
+                      "name":  "Abandoned Prison"
+                  },
+                  {
+                      "code":  "G4_1_1",
+                      "level":  49,
+                      "name":  "Isle of Kin"
+                  },
+                  {
+                      "code":  "G4_5_2",
+                      "level":  49,
+                      "name":  "Solitary Confinement"
+                  },
+                  {
+                      "code":  "G4_1_2",
+                      "level":  50,
+                      "name":  "Volcanic Warrens"
+                  },
+                  {
+                      "code":  "G4_3_1",
+                      "level":  50,
+                      "name":  "Whakapanu Island"
+                  },
+                  {
+                      "code":  "G4_3_2",
+                      "level":  51,
+                      "name":  "Singing Caverns"
+                  },
+                  {
+                      "code":  "G4_4_1",
+                      "level":  51,
+                      "name":  "Eye of Hinekora"
+                  },
+                  {
+                      "code":  "G4_10",
+                      "level":  52,
+                      "name":  "The Excavation"
+                  },
+                  {
+                      "code":  "G4_4_2",
+                      "level":  52,
+                      "name":  "Halls of the Dead"
+                  },
+                  {
+                      "code":  "G4_8a",
+                      "level":  52,
+                      "name":  "Arastas"
+                  },
+                  {
+                      "code":  "G4_8b",
+                      "level":  52,
+                      "name":  "Arastas"
+                  },
+                  {
+                      "code":  "G4_11_1b",
+                      "level":  53,
+                      "name":  "Ngakanu"
+                  },
+                  {
+                      "code":  "G4_11_2",
+                      "level":  53,
+                      "name":  "Heart of the Tribe"
+                  },
+                  {
+                      "code":  "G4_13",
+                      "level":  53,
+                      "name":  "Plunder\u0027s Point"
+                  },
+                  {
+                      "code":  "P3_1",
+                      "level":  54,
+                      "name":  "Ashen Forest"
+                  },
+                  {
+                      "code":  "P3_2",
+                      "level":  54,
+                      "name":  "Kriar Village"
+                  },
+                  {
+                      "code":  "P3_3",
+                      "level":  55,
+                      "name":  "Glacial Tarn"
+                  },
+                  {
+                      "code":  "P3_4",
+                      "level":  55,
+                      "name":  "Howling Caves"
+                  },
+                  {
+                      "code":  "P3_5",
+                      "level":  56,
+                      "name":  "Kriar Peaks"
+                  },
+                  {
+                      "code":  "P3_6",
+                      "level":  56,
+                      "name":  "Etched Ravine"
+                  },
+                  {
+                      "code":  "P3_7",
+                      "level":  56,
+                      "name":  "The Cuachic Vault"
+                  },
+                  {
+                      "code":  "P2_1",
+                      "level":  58,
+                      "name":  "The Khari Crossing"
+                  },
+                  {
+                      "code":  "P2_2",
+                      "level":  59,
+                      "name":  "Pools of Khatal"
+                  },
+                  {
+                      "code":  "P2_3",
+                      "level":  59,
+                      "name":  "Sel Khari Sanctuary "
+                  },
+                  {
+                      "code":  "P2_5",
+                      "level":  60,
+                      "name":  "The Galai Gates"
+                  },
+                  {
+                      "code":  "P2_6",
+                      "level":  60,
+                      "name":  "Qimah"
+                  },
+                  {
+                      "code":  "P2_7",
+                      "level":  60,
+                      "name":  "Qimah Reservoir"
+                  },
+                  {
+                      "code":  "P1_1",
+                      "level":  62,
+                      "name":  "Scorched Farmlands"
+                  },
+                  {
+                      "code":  "P1_2",
+                      "level":  62,
+                      "name":  "Stones of Serle"
+                  },
+                  {
+                      "code":  "P1_3",
+                      "level":  63,
+                      "name":  "The Blackwood"
+                  },
+                  {
+                      "code":  "P1_4",
+                      "level":  63,
+                      "name":  "Holten"
+                  },
+                  {
+                      "code":  "P1_5",
+                      "level":  64,
+                      "name":  "Wolvenhold"
+                  },
+                  {
+                      "code":  "P1_6",
+                      "level":  64,
+                      "name":  "Holten Estate"
+                  }
+              ]
+}

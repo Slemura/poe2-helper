@@ -49,6 +49,11 @@ internal static class PlateSamples
         {
             ("note-craft", Strings.Sample_InCraft),
             ("note-loading", Strings.Sample_PricesLoading),
+            ("note-levelling", UiText.Format(Strings.Copied_InCraft, "Cannonade Crossbow") + "\n• " +
+                UiText.Format(Strings.Levelling_HintBetterNow, "Bleak Crossbow", 62) + "\n• " +
+                UiText.Format(Strings.Levelling_HintNext, "Trarthan Cannon", 65, Strings.Levelling_AfterCampaign) + "\n• " +
+                UiText.Format(Strings.Levelling_HintUnlock, 63, 4, Strings.Levelling_AfterCampaign) + "\n• " +
+                UiText.Format(Strings.Levelling_HintTier, "Adds 11(8-12) to 20(15-22) Physical Damage", 7, 2, 65)),
         })
         {
             var encoder = new PngBitmapEncoder();
@@ -102,5 +107,13 @@ internal static class PlateSamples
             encoder.Save(file);
         }
         zoneOverlay.Close();
+
+        var notice = new LevellingNotice();
+        var noticeEncoder = new PngBitmapEncoder();
+        noticeEncoder.Frames.Add(BitmapFrame.Create(notice.Render(16,
+            [new("One Hand Swords", "Scimitar", 16), new("Body Armours (Str)", "Chieftain Plate", 15)])));
+        using (var file = File.Create(Path.Combine(dir, "levelling-notice.png")))
+            noticeEncoder.Save(file);
+        notice.Close();
     }
 }

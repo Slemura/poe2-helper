@@ -1395,4 +1395,100 @@
   <data name="Finish_Failed" xml:space="preserve">
     <value>Ошибка расчёта: </value>
   </data>
+  <data name="Main_TabLevelling" xml:space="preserve">
+    <value>Левеллинг</value>
+  </data>
+  <data name="Levelling_Title" xml:space="preserve">
+    <value>Базы на левеллинге</value>
+  </data>
+  <data name="Levelling_Hint" xml:space="preserve">
+    <value>Отметьте классы предметов, которые носите. Для каждого видно, с какого уровня зоны начинает падать база и первую зону кампании такого уровня. Уровень выпавшего предмета равен уровню зоны: от него зависят доступные тиры модов. Перед алхимией посмотрите, не начнёт ли через пару зон падать база лучше.</value>
+  </data>
+  <data name="Levelling_Classes" xml:space="preserve">
+    <value>Классы предметов</value>
+  </data>
+  <data name="Levelling_GroupWeapons" xml:space="preserve">
+    <value>Оружие</value>
+  </data>
+  <data name="Levelling_GroupArmour" xml:space="preserve">
+    <value>Броня</value>
+  </data>
+  <data name="Levelling_GroupJewellery" xml:space="preserve">
+    <value>Бижутерия</value>
+  </data>
+  <data name="Levelling_Area" xml:space="preserve">
+    <value>Сейчас: {0}, уровень зоны {1}</value>
+  </data>
+  <data name="Levelling_AreaUnknown" xml:space="preserve">
+    <value>Уровень зоны появится, когда игра запишет вход в зону в Client.txt.</value>
+  </data>
+  <data name="Levelling_NoClasses" xml:space="preserve">
+    <value>Отметьте слева хотя бы один класс предметов.</value>
+  </data>
+  <data name="Levelling_Loading" xml:space="preserve">
+    <value>Загрузка баз с poe2db…</value>
+  </data>
+  <data name="Levelling_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить базы: {0}</value>
+  </data>
+  <data name="Levelling_ColLevel" xml:space="preserve">
+    <value>Ур.</value>
+  </data>
+  <data name="Levelling_ColBase" xml:space="preserve">
+    <value>База</value>
+  </data>
+  <data name="Levelling_ColZone" xml:space="preserve">
+    <value>Первая зона</value>
+  </data>
+  <data name="Levelling_ColProperties" xml:space="preserve">
+    <value>Свойства базы</value>
+  </data>
+  <data name="Levelling_ZoneLevel" xml:space="preserve">
+    <value>{0} (ур. {1})</value>
+  </data>
+  <data name="Levelling_AfterCampaign" xml:space="preserve">
+    <value>после кампании</value>
+  </data>
+  <data name="Levelling_Now" xml:space="preserve">
+    <value>падает сейчас</value>
+  </data>
+  <data name="Levelling_Next" xml:space="preserve">
+    <value>следующая</value>
+  </data>
+  <data name="Levelling_Notices" xml:space="preserve">
+    <value>Уведомлять поверх игры</value>
+  </data>
+  <data name="Levelling_NoticesHint" xml:space="preserve">
+    <value>При входе в зону выше уровнем, чем все пройденные, вверху окна игры на 12 секунд появляется список баз отмеченных классов, которые начинают падать с этой зоны. Возврат в старые зоны и город уведомлений не дают.</value>
+  </data>
+  <data name="LevellingNotice_WindowTitle" xml:space="preserve">
+    <value>PoE Helper — новые базы</value>
+  </data>
+  <data name="LevellingNotice_Title" xml:space="preserve">
+    <value>С этой зоны падают новые базы</value>
+  </data>
+  <data name="LevellingNotice_Level" xml:space="preserve">
+    <value> (ур. {0})</value>
+  </data>
+  <data name="LevellingNotice_Footer" xml:space="preserve">
+    <value>Уровень зоны {0} · перед алхимией проверьте, не лучше ли новая база</value>
+  </data>
+  <data name="Levelling_CopyHints" xml:space="preserve">
+    <value>Подсказка по Ctrl+Alt+C</value>
+  </data>
+  <data name="Levelling_CopyHintsHint" xml:space="preserve">
+    <value>Над оружием, бронёй и бижутерией с уровнем предмета ниже 65 плашка добавляет: падает ли уже база выше и какая база следующая (для бижутерии нет: там базы отличаются имплиситом), с какого уровня предмета откроются следующие тиры модов, а для модов предмета — с какого уровня у них бывает тир лучше. Работает для любого класса, не только отмеченного.</value>
+  </data>
+  <data name="Levelling_HintBetterNow" xml:space="preserve">
+    <value>Уже падает база выше: {0} (ур. {1})</value>
+  </data>
+  <data name="Levelling_HintNext" xml:space="preserve">
+    <value>Следующая база: {0} с ур. {1} — {2}</value>
+  </data>
+  <data name="Levelling_HintTier" xml:space="preserve">
+    <value>{0}: T{1} → T{2} с ур. предмета {3}</value>
+  </data>
+  <data name="Levelling_HintUnlock" xml:space="preserve">
+    <value>Следующие тиры модов — с ур. предмета {0} ({1} шт.), первая зона: {2}</value>
+  </data>
 </root>
