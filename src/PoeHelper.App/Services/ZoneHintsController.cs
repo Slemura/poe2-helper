@@ -16,6 +16,7 @@ public sealed partial class ZoneHintsController(SettingsService settings, Window
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private ZoneGuide? _guide;
     private ClientLogTail? _tail;
+    private bool _disposed;
     private AreaEntered? _area;
     private ZoneInfo? _zone;
     private string?[] _images = [];
@@ -65,8 +66,12 @@ public sealed partial class ZoneHintsController(SettingsService settings, Window
         UpdateStatus();
     }
 
+    // Called twice on exit: by the main window and by the DI container that owns this singleton.
     public void Dispose()
     {
+        if (_disposed)
+            return;
+        _disposed = true;
         _timer.Stop();
         _tail?.Dispose();
         messages.UnregisterHotKey(HotkeyId);
