@@ -29,6 +29,11 @@ public sealed class AppSettings
 
     public bool ZoneHints { get; set; } = true;
 
+    // The game client's language: "en" or "ru" (hover OCR and item names).
+    public string GameLanguage { get; set; } = "en";
+
+    public static readonly string[] GameLanguages = ["en", "ru"];
+
     // DIP, not maximized; null until saved.
     public System.Windows.Rect? Window { get; private set; }
 
@@ -61,6 +66,8 @@ public sealed class AppSettings
                     settings.FadeIn = fade;
                 if (json["zoneHints"] is JsonValue z && z.TryGetValue<bool>(out var zoneHints))
                     settings.ZoneHints = zoneHints;
+                if (json["gameLanguage"] is JsonValue gl && gl.TryGetValue<string>(out var language) && GameLanguages.Contains(language))
+                    settings.GameLanguage = language;
                 if (Num(json, "craftItemWidth") is { } itemWidth and > 0)
                     settings.CraftItemWidth = itemWidth;
                 if (json["craftPlan"] is JsonValue cp && cp.TryGetValue<bool>(out var craftPlan))
@@ -94,6 +101,7 @@ public sealed class AppSettings
             json["position"] = Position.ToString();
             json["fadeIn"] = FadeIn;
             json["zoneHints"] = ZoneHints;
+            json["gameLanguage"] = GameLanguage;
             json.Remove("zoneRecord"); // minimap recording, removed in 0.5.1
             Directory.CreateDirectory(AppPaths.DataDir);
             File.WriteAllText(FilePath, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));

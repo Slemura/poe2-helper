@@ -85,6 +85,11 @@ public static class Strings
     public static string Craft_PageHint => Get(nameof(Craft_PageHint));
     public static string Craft_PasteTip => Get(nameof(Craft_PasteTip));
     public static string Craft_Prefixes => Get(nameof(Craft_Prefixes));
+    public static string GameLanguage_En => Get(nameof(GameLanguage_En));
+    public static string GameLanguage_Ru => Get(nameof(GameLanguage_Ru));
+    public static string Hover_NoOcrRu => Get(nameof(Hover_NoOcrRu));
+    public static string PlateSettings_GameLanguage => Get(nameof(PlateSettings_GameLanguage));
+    public static string PlateSettings_GameLanguageHint => Get(nameof(PlateSettings_GameLanguageHint));
     public static string Sandbox_ClearBase => Get(nameof(Sandbox_ClearBase));
     public static string Sandbox_ClearBaseWhy => Get(nameof(Sandbox_ClearBaseWhy));
     public static string Craft_ClearBaseTip => Get(nameof(Craft_ClearBaseTip));

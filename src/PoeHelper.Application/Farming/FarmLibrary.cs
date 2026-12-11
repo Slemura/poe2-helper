@@ -8,6 +8,7 @@ public sealed record FarmData(FarmModPool Pool, FarmRegex Regex);
 public sealed class FarmLibrary(IFarmModSource source, ILogger<FarmLibrary> log)
 {
     private readonly Dictionary<FarmItemKind, FarmData> _data = [];
+    private readonly Dictionary<(FarmItemKind, string), FarmLocale> _locales = [];
 
     public FarmData? Get(FarmItemKind kind) => _data.GetValueOrDefault(kind);
 
@@ -30,6 +31,26 @@ public sealed class FarmLibrary(IFarmModSource source, ILogger<FarmLibrary> log)
         catch (Exception e)
         {
             log.LogError(e, "Farm mods for {Kind} could not be loaded", kind);
+            return null;
+        }
+    }
+
+    public FarmLocale? Locale(FarmItemKind kind, string language) => _locales.GetValueOrDefault((kind, language));
+
+    // Null when the pages could not be loaded.
+    public async Task<FarmLocale?> EnsureLocaleAsync(FarmItemKind kind, string language)
+    {
+        if (Locale(kind, language) is { } loaded)
+            return loaded;
+        try
+        {
+            var locale = await Task.Run(() => source.LoadLocaleAsync(kind, language));
+            log.LogInformation("Farm mods for {Kind} in '{Language}': {Count} lines", kind, language, locale.Count);
+            return _locales.TryAdd((kind, language), locale) ? locale : _locales[(kind, language)];
+        }
+        catch (Exception e)
+        {
+            log.LogError(e, "Farm mods for {Kind} in '{Language}' could not be loaded", kind, language);
             return null;
         }
     }

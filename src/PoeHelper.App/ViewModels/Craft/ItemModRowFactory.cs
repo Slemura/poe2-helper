@@ -32,7 +32,7 @@ public static class ItemModRowFactory
         var ladders = analysis.Pool.Normal
             .Where(m => m.Kind == kind && m.Level <= ilvl && m.Weight != null && !m.SharesFamily(blocked))
             .GroupBy(m => m.LadderKey)
-            .Select(g => (Text: ShortTemplate(g.First().Template), Weight: (double)g.Sum(m => m.Weight!.Value)))
+            .Select(g => (Text: ShortTemplate(CraftLocal.Template(g.First())), Weight: (double)g.Sum(m => m.Weight!.Value)))
             .OrderByDescending(x => x.Weight).ToList();
         if (ladders.Count == 0)
             return (Strings.Item_NothingRolls, null);
@@ -57,11 +57,12 @@ public static class ItemModRowFactory
         var (originLabel, originFill, originFore) = Origin(mod.Origin);
         var tooltip = UiText.Format(Strings.Item_Category, category.Text()) +
                       (roll is { } q ? UiText.Format(Strings.Item_Roll, Percent(q)) : "");
-        var lines = mod.Lines.Count > 0 ? mod.Lines : (IReadOnlyList<string>)[Strings.Item_Hidden];
+        var shown = CraftLocal.Of(mod);
+        var lines = shown.Lines.Count > 0 ? shown.Lines : (IReadOnlyList<string>)[Strings.Item_Hidden];
 
         string chip;
         Brush fill, fore;
-        var detail = mod.Name ?? "";
+        var detail = GameNames.Of(shown.Name ?? "");
         IReadOnlyList<TierDot> dots = [];
         string? tierTip = null;
         if (mod.Name == null)

@@ -10,16 +10,18 @@ public static class Poe2DbClient
     private static readonly HttpClient Http = HttpClients.Create(TimeSpan.FromSeconds(30));
     private static readonly SemaphoreSlim OnePageAtATime = new(1);
 
-    public static async Task<ModPool> LoadModsAsync(string page, string cacheDir, TimeSpan maxAge, CancellationToken ct = default)
+    // language: "us" (English) or a poe2db language ("ru"); the pages list the same mods in the same order.
+    public static async Task<ModPool> LoadModsAsync(string page, string cacheDir, TimeSpan maxAge, string language = "us",
+        CancellationToken ct = default)
     {
         Directory.CreateDirectory(cacheDir);
-        var file = Path.Combine(cacheDir, page + ".json");
+        var file = Path.Combine(cacheDir, language == "us" ? page + ".json" : $"{page}.{language}.json");
         if (File.Exists(file) && DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < maxAge)
             return await ReadCachedAsync(page, file, ct);
 
         try
         {
-            var html = await GetPageAsync(page, ct);
+            var html = await GetPageAsync(page, language, ct);
             var json = ExtractModsView(html) ?? throw new InvalidDataException($"poe2db {page}: the page has no ModsView");
             var pool = Poe2DbModParser.Parse(page, json, DateTime.UtcNow);
             await File.WriteAllTextAsync(file, json, ct);
@@ -31,12 +33,12 @@ public static class Poe2DbClient
         }
     }
 
-    public static async Task<string> GetPageAsync(string page, CancellationToken ct = default)
+    public static async Task<string> GetPageAsync(string page, string language = "us", CancellationToken ct = default)
     {
         await OnePageAtATime.WaitAsync(ct);
         try
         {
-            return await Http.GetStringAsync($"https://poe2db.tw/us/{page}", ct);
+            return await Http.GetStringAsync($"https://poe2db.tw/{language}/{page}", ct);
         }
         finally
         {

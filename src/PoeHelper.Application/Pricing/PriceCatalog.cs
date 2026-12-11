@@ -16,15 +16,18 @@ public sealed class PriceCatalog : IDisposable
     private static readonly TimeSpan RetryEvery = TimeSpan.FromMinutes(1);
 
     private readonly IPriceSource _source;
+    private readonly ILocalNamesSource? _names;
     private readonly ILeagueSettings _settings;
     private readonly IClock _clock;
     private readonly ILogger<PriceCatalog> _log;
     private readonly CancellationTokenSource _cts = new();
     private readonly Dictionary<string, GameState> _games = NinjaGame.All.ToDictionary(g => g.Id, g => new GameState(g));
 
-    public PriceCatalog(IPriceSource source, ILeagueSettings settings, IClock clock, ILogger<PriceCatalog> log)
+    public PriceCatalog(IPriceSource source, ILeagueSettings settings, IClock clock, ILogger<PriceCatalog> log,
+        ILocalNamesSource? names = null)
     {
         _source = source;
+        _names = names;
         _settings = settings;
         _clock = clock;
         _log = log;
@@ -39,6 +42,20 @@ public sealed class PriceCatalog : IDisposable
     public IReadOnlyList<string> Leagues(string game) => _games[game].Leagues;
     public bool IsLoading(string game) => _games[game].Loading;
     public PriceStatus Status(string game) => _games[game].Status;
+
+    // The game client's language: "en", or a language whose item names are loaded from the trade site ("ru").
+    // Set before Start; SetLanguage changes it later.
+    public string Language { get; set; } = "en";
+
+    public void SetLanguage(string language)
+    {
+        if (Language == language)
+            return;
+        Language = language;
+        _log.LogInformation("Client language is {Language}", language);
+        foreach (var state in _games.Values)
+            state.WakeUp(force: false);
+    }
 
     public void Start()
     {
@@ -110,6 +127,7 @@ public sealed class PriceCatalog : IDisposable
                 state.Status = new PriceStatus(PriceStatusKind.SwitchingLeague);
                 Changed?.Invoke();
             }
+            await LoadNamesAsync(state, ct);
             var loaded = await _source.LoadAsync(game, league, force ? TimeSpan.Zero : RefreshEvery, offline: false, ct);
             if (state.Choice == choice)
                 Publish(state, loaded, PriceStatusKind.Fresh);
@@ -123,6 +141,29 @@ public sealed class PriceCatalog : IDisposable
         {
             state.Loading = false;
             Changed?.Invoke();
+        }
+    }
+
+    // Without local names hover prices stay English only; a failure must not stop the prices.
+    private async Task LoadNamesAsync(GameState state, CancellationToken ct)
+    {
+        var language = Language;
+        if (language == "en" || _names == null)
+        {
+            state.Names = null;
+            return;
+        }
+        if (state.Names?.Language == language)
+            return;
+        try
+        {
+            state.Names = await _names.LoadAsync(state.Game, language, ct);
+            _log.LogInformation("{Game}: {Count} item names in {Language}", state.Game.Title, state.Names.Count, language);
+        }
+        catch (Exception e) when (!ct.IsCancellationRequested)
+        {
+            state.Names = null;
+            _log.LogError(e, "{Game}: item names in {Language} are unavailable", state.Game.Title, language);
         }
     }
 
@@ -156,7 +197,7 @@ public sealed class PriceCatalog : IDisposable
     private void Publish(GameState state, LoadedPrices loaded, PriceStatusKind kind)
     {
         var index = loaded.Index;
-        state.Query = new PriceQuery(index);
+        state.Query = new PriceQuery(index, state.Names);
         state.Status = new PriceStatus(kind, index.EntryCount, index.DivineValue, state.Game.SmallSymbol, _clock.Now);
         if (kind == PriceStatusKind.Fresh)
             _log.LogInformation("Prices: {Info}; updated at {Time:HH:mm}", loaded.Info, state.Status.UpdatedAt);
@@ -169,6 +210,7 @@ public sealed class PriceCatalog : IDisposable
     {
         public NinjaGame Game => game;
         public volatile PriceQuery? Query;
+        public LocalNames? Names;
         public PriceStatus Status = new(PriceStatusKind.Starting);
         public volatile string? League;
         public string? Choice;

@@ -79,6 +79,9 @@ public sealed partial class FarmViewModel : ObservableObject
         PresetChanged();
     }
 
+    // The mod list in another language: the shown part is built again.
+    public void ReloadMods() => OnPartShown(Parts.Current);
+
     private async void OnPartShown(FarmPart? part)
     {
         Mods.Show(part);

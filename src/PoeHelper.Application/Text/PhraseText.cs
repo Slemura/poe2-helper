@@ -9,7 +9,7 @@ public static class PhraseText
 
     public static string Text(this Phrase phrase) => phrase.Key switch
     {
-        PhraseKey.Literal => phrase.Literal!,
+        PhraseKey.Literal => GameNames.Of(phrase.Literal!),
         PhraseKey.Joined => string.Join("; ", phrase.Args.Select(Arg)),
         PhraseKey.Lines => string.Join("\n", phrase.Args.Select(Arg)),
         PhraseKey.PageName => Lookup("Page_", phrase.Args[0]),
@@ -18,6 +18,10 @@ public static class PhraseText
     };
 
     public static string Text(this Enum value) => Lookup(value.GetType().Name + "_", value);
+
+    // A catalog section: its own label, else poe2db's name (an item name in a few: Orb of Sacrifice).
+    public static string Section(string key, string label) =>
+        Resources.GetString("Section_" + key, CultureInfo.CurrentUICulture) ?? GameNames.Of(label);
 
     public static string NinjaCategory(string type) => Lookup("NinjaCategory_", type);
 
@@ -33,6 +37,7 @@ public static class PhraseText
     {
         Phrase phrase => phrase.Text(),
         Enum value => value.Text(),
+        string text => GameNames.Of(text),
         _ => arg,
     };
 }

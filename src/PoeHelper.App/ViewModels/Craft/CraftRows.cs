@@ -104,7 +104,7 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     public double RowOpacity { get; set; } = 1;
     public IReadOnlyList<CraftTierRow> Tiers { get; set; } = [];
     public IReadOnlyList<SourceOption> SourceOptions { get; init; } = [];
-    public SourceGroup Group { get; init; } = AffixSources.Category("normal");
+    public SourceGroup Group { get; init; } = CraftLocal.Group("normal");
     public IReadOnlyList<SourceChip> Sources { get; set; } = [];
     // Null for non-ladder mods (essences, special desecrated mods).
     public string? LadderKey { get; init; }

@@ -36,7 +36,7 @@ public static class AffixRowFactory
         {
             Kind = top.Kind,
             Ladder = top.LadderKey,
-            Text = best.Text,
+            Text = CraftLocal.Text(best),
             SourceOptions = sources,
             CategoryBrush = CraftColors.Category(ModLook.Category(top.Tags, [top.Text])),
             CategoryLabel = ModLook.Category(top.Tags, [top.Text]).Text(),
@@ -54,13 +54,13 @@ public static class AffixRowFactory
             TierChoices = targets == null || available.Count < 2 ? [] :
                 [new TierChoice(0, Strings.Affix_TierAnyThreshold),
                     .. available.Select(m => new TierChoice(m.Tier,
-                    m.Tier == best.Tier ? $"T{m.Tier}: {m.Text}" : UiText.Format(Strings.Affix_TierOrBetter, m.Tier, m.Text)))],
+                    m.Tier == best.Tier ? $"T{m.Tier}: {CraftLocal.Text(m)}" : UiText.Format(Strings.Affix_TierOrBetter, m.Tier, CraftLocal.Text(m))))],
             SelectedTier = tierPick.GetValueOrDefault(top.LadderKey),
             // Best tier on ilvl green, 1-2 below yellow, the item's own tier bold.
             Tiers = ladder.Select(m => new CraftTierRow(
                 UiText.Format(Strings.Affix_TierTooltip, m.Tier, m.Level, (m.Weight is { } mw ? mw.ToString(CultureInfo.InvariantCulture) : "?")) +
                 (onItem?.Match?.Tier == m.Tier ? Strings.Affix_TierOnItem : ""),
-                $"{m.Name}: {m.Text}", m.Level <= ilvl ? 1 : 0.45,
+                $"{CraftLocal.Name(m)}: {CraftLocal.Text(m)}", m.Level <= ilvl ? 1 : 0.45,
                 m.Level > ilvl || available.Count == 0 ? CraftColors.LowText
                     : m.Tier == best.Tier ? CraftColors.BestText : m.Tier - best.Tier <= 2 ? CraftColors.NearText : CraftColors.LowText,
                 onItem?.Match?.Tier == m.Tier ? FontWeights.SemiBold : FontWeights.Normal)).ToList(),
@@ -73,18 +73,18 @@ public static class AffixRowFactory
         var available = ladder.Where(m => m.Level <= ilvl).ToList();
         var best = available.FirstOrDefault() ?? ladder[^1];
         var category = ModLook.Category(top.Tags, [top.Text]);
-        var group = AffixSources.Category(top.Category);
+        var group = CraftLocal.Group(top.Category);
         return new CraftRow
         {
             Kind = top.Kind,
             Ladder = $"{top.Category}|{top.LadderKey}",
-            Text = best.Text,
+            Text = CraftLocal.Text(best),
             Detail = UiText.Format(Strings.Affix_SpecialSource, group.Label) + (available.Count == 0 ? UiText.Format(Strings.Affix_FromIlvl, ladder[^1].Level) : ""),
             CategoryBrush = CraftColors.Category(category),
             CategoryLabel = category.Text(),
             RowOpacity = available.Count > 0 ? 1 : 0.45,
             Group = group,
-            Tiers = ladder.Select(m => new CraftTierRow($"T{m.Tier} · ilvl {m.Level}", m.Name.Length > 0 ? $"{m.Name}: {m.Text}" : m.Text,
+            Tiers = ladder.Select(m => new CraftTierRow($"T{m.Tier} · ilvl {m.Level}", m.Name.Length > 0 ? $"{CraftLocal.Name(m)}: {CraftLocal.Text(m)}" : CraftLocal.Text(m),
                 m.Level <= ilvl ? 1 : 0.45, CraftColors.LowText, FontWeights.Normal)).ToList(),
         };
     }
@@ -103,16 +103,16 @@ public static class AffixRowFactory
         {
             Kind = first.Kind,
             Ladder = first.LadderKey,
-            Text = (available.LastOrDefault() ?? first).Text,
+            Text = CraftLocal.Text(available.LastOrDefault() ?? first),
             Detail = available.Count > 0 ? detail : UiText.Format(Strings.Affix_FromModLevel, detail, first.Level),
             CategoryBrush = CraftColors.Category(category),
             CategoryLabel = category.Text(),
             RowOpacity = available.Count > 0 ? 1 : 0.45,
-            Group = AffixSources.Category(first.PerfectEssence ? "perfect_essence" : "essence"),
+            Group = CraftLocal.Group(first.PerfectEssence ? "perfect_essence" : "essence"),
             LadderKey = targets == null ? null : targetLadder,
             IsTarget = targetLadder != null && targets?.Contains(targetLadder) == true,
             SourceOptions = AffixSources.Essences(grades).ToList(),
-            Tiers = grades.Select(m => new CraftTierRow(UiText.Format(Strings.Affix_EssenceGrade, m.Name, m.Level), m.Text, m.Level <= ilvl ? 1 : 0.45,
+            Tiers = grades.Select(m => new CraftTierRow(UiText.Format(Strings.Affix_EssenceGrade, GameNames.Of(m.Name), m.Level), CraftLocal.Text(m), m.Level <= ilvl ? 1 : 0.45,
                 CraftColors.LowText, FontWeights.Normal)).ToList(),
         };
     }

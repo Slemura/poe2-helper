@@ -4,8 +4,8 @@ using Microsoft.Extensions.Logging;
 namespace PoeHelper.App.Services;
 
 // Passive mode in the UI: hover updates drive the plate, the status texts and the catalog game.
-public sealed class HoverController(PriceCatalog prices, PlatePresenter plate, LiveStatus status, ILoggerFactory loggers)
-    : IDisposable
+public sealed class HoverController(
+    PriceCatalog prices, PlatePresenter plate, LiveStatus status, SettingsService settings, ILoggerFactory loggers) : IDisposable
 {
     // The cursor did not move and no header was found: hide only after this many frames in a row
     // (one missed recognition should not blink the plate). A moved cursor hides it at once.
@@ -43,15 +43,29 @@ public sealed class HoverController(PriceCatalog prices, PlatePresenter plate, L
             Unavailable(Strings.Hover_NoCapture);
             return;
         }
-        if (HeaderOcr.TryCreate("en-US") is not { } ocr)
+        var russian = settings.Current.GameLanguage == "ru";
+        var ocr = russian ? HeaderOcr.TryCreate("ru") ?? HeaderOcr.TryCreate("ru-RU") : HeaderOcr.TryCreate("en-US");
+        if (ocr == null)
         {
-            Unavailable(Strings.Hover_NoOcr +
-                        "Add-WindowsCapability -Online -Name \"Language.OCR~~~en-US~0.0.1.0\"");
+            var tag = russian ? "ru-RU" : "en-US";
+            Unavailable((russian ? Strings.Hover_NoOcrRu : Strings.Hover_NoOcr) +
+                        $"Add-WindowsCapability -Online -Name \"Language.OCR~~~{tag}~0.0.1.0\"");
             return;
         }
-        _check = new HoverPriceCheck(prices, new GameTooltipSource(ocr), loggers.CreateLogger<HoverPriceCheck>());
+        var enabled = _check?.Enabled ?? true;
+        _check = new HoverPriceCheck(prices, new GameTooltipSource(ocr), loggers.CreateLogger<HoverPriceCheck>()) { Enabled = enabled };
         _check.Updated += update => _dispatcher.BeginInvoke(() => OnUpdate(update));
         _check.Start();
+        _log.LogInformation("Hover OCR language: {Language}", russian ? "ru" : "en-US");
+    }
+
+    // The client language changed: OCR in the new language and item names for it.
+    public void SetGameLanguage(string language)
+    {
+        prices.SetLanguage(language);
+        _check?.Dispose();
+        plate.Hide();
+        Start();
     }
 
     public void Dispose() => _check?.Dispose();

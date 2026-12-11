@@ -22,6 +22,6 @@ public sealed class ComboCatalogViewModel
         var effect = combo.Omens.Count == 0 ? Strings.Combo_Plain : string.Join("; ", combo.Omens.Select(o => o.Effect.Text()));
         if (combo.Note is { } note)
             effect += " — " + note.Text();
-        return new ComboCatalogRow(combo.Label(CraftCombos.Orb(combo.Currency)), effect, combo.Status.Text(), combo.Computed ? 1 : 0.55);
+        return new ComboCatalogRow(GameNames.Of(combo.Label(CraftCombos.Orb(combo.Currency))), effect, combo.Status.Text(), combo.Computed ? 1 : 0.55);
     }
 }

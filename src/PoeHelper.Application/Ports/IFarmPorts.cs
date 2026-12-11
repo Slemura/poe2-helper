@@ -3,6 +3,9 @@ namespace PoeHelper.Application.Ports;
 public interface IFarmModSource
 {
     Task<FarmModPool> LoadAsync(FarmItemKind kind, CancellationToken ct = default);
+
+    // Mod lines of a game client language ("ru") paired with the English ones.
+    Task<FarmLocale> LoadLocaleAsync(FarmItemKind kind, string language, CancellationToken ct = default);
 }
 
 public interface IFarmPresetStore

@@ -8,6 +8,10 @@ namespace PoeHelper.App.ViewModels.Craft;
 public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
 {
     private readonly Dictionary<string, ModPool> _pools = [];
+    // Russian poe2db pages, for items copied from the Russian client.
+    private readonly Dictionary<string, ModPool> _russianPools = [];
+    // The shown item still has Russian mod names: translated once its page is loaded.
+    private CraftItem? _untranslated;
     private readonly CraftPricing _pricing;
     private readonly IDesktop _desktop;
     private readonly AppSettings _settings;
@@ -59,17 +63,20 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
 
     public bool Offer(string itemText)
     {
-        if (CraftItem.Parse(itemText) is not { } item || ModPages.For(item) is not { } page)
+        if (Parse(itemText) is not { } item || ModPages.For(item) is not { } page)
             return false;
-        Show(item, page);
+        Show(item, page, ClientText.IsRussian(itemText));
         return true;
     }
+
+    // A copy from the Russian client gets English labels and mod headers; its mods are translated with the page.
+    private static CraftItem? Parse(string text) => CraftItem.Parse(ClientText.ToEnglishLabels(text));
 
     [RelayCommand]
     private void Paste()
     {
         var text = _desktop.PastedText();
-        if (text == null || CraftItem.Parse(text) is not { } item)
+        if (text == null || Parse(text) is not { } item)
         {
             State.Status = Strings.Craft_NoItemText;
             return;
@@ -79,15 +86,16 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
             State.Status = UiText.Format(Strings.Craft_NoAffixesForClass, item.ItemClass);
             return;
         }
-        if (!CraftItem.HasAdvancedMods(text) && item.Rarity != "Normal")
+        if (!CraftItem.HasAdvancedMods(ClientText.ToEnglishLabels(text)) && item.Rarity != "Normal")
             State.Status = Strings.Craft_NeedAdvancedCopy;
-        Show(item, page);
+        Show(item, page, ClientText.IsRussian(text));
     }
 
-    private void Show(CraftItem item, ModPage page)
+    private void Show(CraftItem item, ModPage page, bool russian)
     {
         Sandbox.Reset();
         State.Item = item;
+        _untranslated = russian ? item : null;
         _settingPage = true;
         SelectedPage = page;
         State.Quiet = true;
@@ -135,14 +143,46 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         }
         if (version != _loadVersion)
             return;
+        // With the Russian client the tab shows the mods of poe2db's Russian page; a Russian copy is read through it.
+        var untranslated = _untranslated is { } u && ReferenceEquals(State.Item, u) && ModPages.For(u)?.Id == page.Id ? u : null;
+        var russian = _settings.GameLanguage == "ru" || untranslated != null ? await RussianPoolAsync(page) : null;
+        if (version != _loadVersion)
+            return;
+        if (untranslated != null && russian != null)
+        {
+            State.Item = CraftTranslation.Translate(untranslated, russian, pool);
+            var unknown = State.Item.Mods.Count(m => m.Name != null && !pool.Normal.Concat(pool.Desecrated).Concat(pool.Essence).Any(a => a.Name == m.Name));
+            _log.LogInformation("poe2db {Page} (ru): item mods translated, {Unknown} of {Count} not found", page.Id, unknown, State.Item.Mods.Count);
+        }
+        _untranslated = null;
+        CraftLocal.Current = _settings.GameLanguage == "ru" && russian != null ? new ModLocale(pool, russian) : null;
         State.Pool = pool;
         Refresh(CraftRefresh.All);
+    }
+
+    private async Task<ModPool?> RussianPoolAsync(ModPage page)
+    {
+        if (_russianPools.TryGetValue(page.Id, out var cached))
+            return cached;
+        try
+        {
+            var pool = await Task.Run(() => Poe2DbClient.LoadModsAsync(page.Id, AppPaths.Poe2DbCache, AppPaths.Poe2DbMaxAge, language: "ru"));
+            _russianPools[page.Id] = pool;
+            return pool;
+        }
+        catch (Exception e)
+        {
+            _log.LogError(e, "poe2db {Page} (ru) could not be loaded: the item's mods stay unknown", page.Id);
+            return null;
+        }
     }
 
     private void Refresh(CraftRefresh what)
     {
         if (what == CraftRefresh.Layout)
             return;
+        // Currency, omen and essence names of the Russian client, from the trade site (loaded with the prices).
+        GameNames.Names = _settings.GameLanguage == "ru" ? _pricing.Query?.Names : null;
         var analysis = State.Analysis();
         if (what == CraftRefresh.Steps)
         {
