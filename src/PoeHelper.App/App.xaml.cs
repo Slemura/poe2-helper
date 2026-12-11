@@ -19,6 +19,9 @@ public partial class App : System.Windows.Application
             AppLog.Error("Unhandled UI exception", args.Exception);
             args.Handled = true;
         };
+        // A background thread's exception ends the process: logged first, so a crash leaves a trace.
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            AppLog.Error($"Unhandled exception, the app closes: {args.ExceptionObject}");
         TaskScheduler.UnobservedTaskException += (_, args) =>
         {
             AppLog.Error("Unobserved task exception", args.Exception);

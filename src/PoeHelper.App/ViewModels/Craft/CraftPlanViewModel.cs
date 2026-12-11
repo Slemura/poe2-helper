@@ -119,12 +119,12 @@ public sealed partial class CraftPlanViewModel(CraftState state, CraftPricing pr
     }
 
     // What the plan was built for: the base and every target setting; the goal is reset by its own choice.
-    private static string Key(CraftAnalysis analysis, CraftTarget target)
+    internal static string Key(CraftAnalysis analysis, CraftTarget target)
     {
         static string Set(IEnumerable<string>? xs) => xs == null ? "" : string.Join(",", xs.Order(StringComparer.Ordinal));
         static string Map<T>(IReadOnlyDictionary<string, T>? m) => m == null ? "" : Set(m.Select(x => $"{x.Key}={x.Value}"));
         return $"{analysis.Pool.Page}|{analysis.Item.ItemLevel}|{Set(target.Ladders)}|{Set(target.NormalOnly)}|{Map(target.MaxTier)}|" +
-               $"{Map(target.MinValue)}|{Map(target.ValueTier)}|{target.TopTiers}|{target.Fracture}";
+               $"{Map(target.MinValue)}|{Map(target.ValueTier)}|{target.TopTiers}|{target.Fracture}|{Set(target.Whole)}";
     }
 
     public void Show(CraftAnalysis? analysis)
