@@ -67,6 +67,18 @@
             </materialDesign:Card>
             <materialDesign:Card Style="{StaticResource PageCard}">
                 <StackPanel>
+                    <DockPanel>
+                        <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding CaptureOverlays}" VerticalAlignment="Center"
+                                      Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                      AutomationProperties.AutomationId="CaptureOverlays"/>
+                        <TextBlock Text="{x:Static res:Strings.PlateSettings_Capture}" Style="{StaticResource CardTitle}"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap"
+                               Text="{x:Static res:Strings.PlateSettings_CaptureHint}"/>
+                </StackPanel>
+            </materialDesign:Card>
+            <materialDesign:Card Style="{StaticResource PageCard}">
+                <StackPanel>
                     <TextBlock Text="{x:Static res:Strings.PlateSettings_Preview}" Style="{StaticResource CardTitle}"/>
                     <Border Background="#2A2520" CornerRadius="8" Padding="12,12,12,4">
                         <ItemsControl ItemsSource="{Binding Samples}">

@@ -31,6 +31,7 @@ public sealed class PlatePresenter(IconCache icons, SettingsService settings) : 
         _overlay.PlateOpacity = _preview.PlateOpacity = s.Opacity;
         _overlay.Position = s.Position;
         _overlay.FadeIn = s.FadeIn;
+        _overlay.Capturable = s.CaptureOverlays;
     }
 
     public Func<string, ImageSource?> IconsFor(string game) => unit => icons.Get(game, unit);

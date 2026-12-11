@@ -42,6 +42,8 @@ public sealed partial class ZoneHintsController(SettingsService settings, Window
         }
     }
 
+    public void ApplyCapture() => _overlay.Capturable = settings.Current.CaptureOverlays;
+
     public void Start()
     {
         try
@@ -55,6 +57,7 @@ public sealed partial class ZoneHintsController(SettingsService settings, Window
             return;
         }
         _overlay.Prepare();
+        ApplyCapture();
         UpdateHotkey();
         _tail = new ClientLogTail(() => ClientLogLocator.FindPoe2(GameWindow.Find() is { Game: "poe2" } g ? g.ExePath : null));
         _tail.LogChanged += path => _dispatcher.BeginInvoke(() => OnLogChanged(path));

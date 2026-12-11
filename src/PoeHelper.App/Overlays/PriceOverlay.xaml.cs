@@ -18,14 +18,37 @@ public partial class PriceOverlay : Window
     {
         InitializeComponent();
         _content = new PlateContent(this);
+        Root.RenderTransform = _offset;
         SourceInitialized += (_, _) =>
         {
             _hwnd = new WindowInteropHelper(this).Handle;
-            var style = (long)Native.GetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE);
-            style |= Native.WS_EX_TRANSPARENT | Native.WS_EX_NOACTIVATE | Native.WS_EX_TOOLWINDOW | Native.WS_EX_LAYERED;
-            Native.SetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE, new IntPtr(style));
+            OverlayWindow.Apply(_hwnd, _capturable);
         };
     }
+
+    private bool _capturable;
+
+    // Listed in OBS's "Window Capture" sources (see OverlayWindow). Then the window covers the whole game window
+    // and the plate moves inside it, so the OBS source laid over the game capture shows the plate where it is on screen.
+    public bool Capturable
+    {
+        get => _capturable;
+        set
+        {
+            if (value == _capturable)
+                return;
+            HidePlate();
+            _capturable = value;
+            _canvas = null;
+            _offset.X = _offset.Y = 0;
+            OverlayWindow.Apply(_hwnd, value);
+        }
+    }
+
+    // Capture mode: the game window rect the overlay window now covers, and the plate's place inside it (DIP).
+    private ScreenRect? _canvas;
+    private readonly TranslateTransform _offset = new();
+    private ScreenRect _bounds;
 
     // Created ahead (shown, transparent) so the first show is instant.
     public void Prepare()
@@ -100,6 +123,7 @@ public partial class PriceOverlay : Window
     {
         // The same answer arrives ~15 times per second: rebuild only when the content changes.
         var changed = key != _shownKey;
+        _bounds = bounds;
         if (changed)
         {
             fill();
@@ -157,7 +181,21 @@ public partial class PriceOverlay : Window
     private void Move(int x, int y, int width, int height)
     {
         (_x, _y) = (x, y);
-        Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, x, y, width, height, Native.SWP_NOACTIVATE);
+        if (!_capturable)
+        {
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, x, y, width, height, Native.SWP_NOACTIVATE);
+            return;
+        }
+        // The plate stays inside the game window (PlatePlacement clamps it), so it always fits the canvas.
+        var b = _bounds;
+        if (_canvas != b)
+        {
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, b.Left, b.Top, b.Width, b.Height, Native.SWP_NOACTIVATE);
+            _canvas = b;
+        }
+        var dpi = VisualTreeHelper.GetDpi(this);
+        _offset.X = (x - b.Left) / dpi.DpiScaleX;
+        _offset.Y = (y - b.Top) / dpi.DpiScaleY;
     }
 
     private string ContentKey(PriceView view, string mode, Func<string, ImageSource?> icon) => string.Join("|",

@@ -280,6 +280,8 @@ public static class Strings
     public static string PlatePosition_Left => Get(nameof(PlatePosition_Left));
     public static string PlatePosition_Right => Get(nameof(PlatePosition_Right));
     public static string PlatePosition_TopCenter => Get(nameof(PlatePosition_TopCenter));
+    public static string PlateSettings_Capture => Get(nameof(PlateSettings_Capture));
+    public static string PlateSettings_CaptureHint => Get(nameof(PlateSettings_CaptureHint));
     public static string PlateSettings_FadeIn => Get(nameof(PlateSettings_FadeIn));
     public static string PlateSettings_NameSize => Get(nameof(PlateSettings_NameSize));
     public static string PlateSettings_Opacity => Get(nameof(PlateSettings_Opacity));
