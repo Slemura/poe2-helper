@@ -1395,4 +1395,64 @@
   <data name="Finish_Failed" xml:space="preserve">
     <value>Ошибка расчёта: </value>
   </data>
+  <data name="Main_TabLevelling" xml:space="preserve">
+    <value>Левеллинг</value>
+  </data>
+  <data name="Levelling_Title" xml:space="preserve">
+    <value>Базы на левеллинге</value>
+  </data>
+  <data name="Levelling_Hint" xml:space="preserve">
+    <value>Отметьте классы предметов, которые носите. Для каждого видно, с какого уровня зоны начинает падать база и первую зону кампании такого уровня. Уровень выпавшего предмета равен уровню зоны: от него зависят доступные тиры модов. Перед алхимией посмотрите, не начнёт ли через пару зон падать база лучше.</value>
+  </data>
+  <data name="Levelling_Classes" xml:space="preserve">
+    <value>Классы предметов</value>
+  </data>
+  <data name="Levelling_GroupWeapons" xml:space="preserve">
+    <value>Оружие</value>
+  </data>
+  <data name="Levelling_GroupArmour" xml:space="preserve">
+    <value>Броня</value>
+  </data>
+  <data name="Levelling_GroupJewellery" xml:space="preserve">
+    <value>Бижутерия</value>
+  </data>
+  <data name="Levelling_Area" xml:space="preserve">
+    <value>Сейчас: {0}, уровень зоны {1}</value>
+  </data>
+  <data name="Levelling_AreaUnknown" xml:space="preserve">
+    <value>Уровень зоны появится, когда игра запишет вход в зону в Client.txt.</value>
+  </data>
+  <data name="Levelling_NoClasses" xml:space="preserve">
+    <value>Отметьте слева хотя бы один класс предметов.</value>
+  </data>
+  <data name="Levelling_Loading" xml:space="preserve">
+    <value>Загрузка баз с poe2db…</value>
+  </data>
+  <data name="Levelling_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить базы: {0}</value>
+  </data>
+  <data name="Levelling_ColLevel" xml:space="preserve">
+    <value>Ур.</value>
+  </data>
+  <data name="Levelling_ColBase" xml:space="preserve">
+    <value>База</value>
+  </data>
+  <data name="Levelling_ColZone" xml:space="preserve">
+    <value>Первая зона</value>
+  </data>
+  <data name="Levelling_ColProperties" xml:space="preserve">
+    <value>Свойства базы</value>
+  </data>
+  <data name="Levelling_ZoneLevel" xml:space="preserve">
+    <value>{0} (ур. {1})</value>
+  </data>
+  <data name="Levelling_AfterCampaign" xml:space="preserve">
+    <value>после кампании</value>
+  </data>
+  <data name="Levelling_Now" xml:space="preserve">
+    <value>падает сейчас</value>
+  </data>
+  <data name="Levelling_Next" xml:space="preserve">
+    <value>следующая</value>
+  </data>
 </root>

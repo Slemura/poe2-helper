@@ -108,8 +108,15 @@ public sealed partial class ZoneHintsController(SettingsService settings, Window
         UpdateOverlay();
     }
 
+    // The last area from Client.txt, towns and hideouts included (the levelling tab reads its level).
+    public AreaEntered? LastArea { get; private set; }
+
+    public event Action<AreaEntered>? AreaChanged;
+
     private void OnAreaEntered(AreaEntered area)
     {
+        LastArea = area;
+        AreaChanged?.Invoke(area);
         if (_guide == null)
             return;
         _area = area;

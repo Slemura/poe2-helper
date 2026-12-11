@@ -15,10 +15,11 @@ public sealed partial class ShellViewModel : ObservableObject
     private int _uiScaleIndex = -1;
 
     public ShellViewModel(LiveStatus status, HomeViewModel home, CatalogViewModel catalog, PlateViewModel plate,
-        DebugViewModel debug, FarmViewModel farm, CraftViewModel craft, PriceCatalog prices, IconCache icons, SettingsService settings)
+        DebugViewModel debug, FarmViewModel farm, CraftViewModel craft, LevellingViewModel levelling, PriceCatalog prices, IconCache icons,
+        SettingsService settings)
     {
         _settings = settings;
-        (Status, Home, Catalog, Plate, Debug, Farm, Craft) = (status, home, catalog, plate, debug, farm, craft);
+        (Status, Home, Catalog, Plate, Debug, Farm, Craft, Levelling) = (status, home, catalog, plate, debug, farm, craft, levelling);
         var dispatcher = Dispatcher.CurrentDispatcher;
         prices.Changed += () => dispatcher.BeginInvoke(() =>
         {
@@ -49,6 +50,7 @@ public sealed partial class ShellViewModel : ObservableObject
     public HomeViewModel Home { get; }
     public FarmViewModel Farm { get; }
     public CraftViewModel Craft { get; }
+    public LevellingViewModel Levelling { get; }
     public CatalogViewModel Catalog { get; }
     public PlateViewModel Plate { get; }
     public DebugViewModel Debug { get; }

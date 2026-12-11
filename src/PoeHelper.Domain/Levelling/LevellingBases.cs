@@ -1,0 +1,36 @@
+namespace PoeHelper.Domain.Levelling;
+
+// A base type of an item class: it drops in areas of at least Level (poe2db lists the required level, which is the
+// drop level). Properties are the base's own lines ("Armour: 45", "Physical Damage: 9-12") as poe2db shows them.
+public sealed record BaseItem(string Name, int Level, IReadOnlyList<string> Properties);
+
+public sealed record CampaignZone(string Code, int Level, string Name);
+
+// The campaign's area levels, so a base's drop level can be named by the first zone where it starts to drop.
+public sealed class CampaignZones
+{
+    private readonly List<CampaignZone> _byLevel;
+
+    public CampaignZones(IEnumerable<CampaignZone> zones) =>
+        _byLevel = zones.OrderBy(z => z.Level).ThenBy(z => z.Code, StringComparer.Ordinal).ToList();
+
+    public IReadOnlyList<CampaignZone> All => _byLevel;
+
+    // The first campaign zone where an item of this drop level can drop; null past the campaign.
+    public CampaignZone? FirstAt(int level) => _byLevel.FirstOrDefault(z => z.Level >= level);
+}
+
+public static class LevellingBases
+{
+    // Bases that start to drop on the way from one area level to the next (previous exclusive, next inclusive):
+    // entering a level 22 zone after a level 20 one starts the level 21 and 22 bases.
+    public static IReadOnlyList<BaseItem> StartingBetween(IEnumerable<BaseItem> bases, int previousLevel, int level) =>
+        bases.Where(b => b.Level > previousLevel && b.Level <= level).OrderBy(b => b.Level).ToList();
+
+    // The best base that drops at this area level (highest drop level), and the next one up.
+    public static (BaseItem? Current, BaseItem? Next) Around(IEnumerable<BaseItem> bases, int level)
+    {
+        var ordered = bases.OrderBy(b => b.Level).ToList();
+        return (ordered.LastOrDefault(b => b.Level <= level), ordered.FirstOrDefault(b => b.Level > level));
+    }
+}
