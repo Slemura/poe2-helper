@@ -19,6 +19,7 @@ public partial class ZoneOverlay : Window
     public ZoneOverlay()
     {
         InitializeComponent();
+        Root.RenderTransform = _offset;
         SourceInitialized += (_, _) =>
         {
             _hwnd = new WindowInteropHelper(this).Handle;
@@ -28,7 +29,8 @@ public partial class ZoneOverlay : Window
 
     private bool _capturable;
 
-    // Listed in OBS's "Window Capture" sources (see OverlayWindow).
+    // Listed in OBS's "Window Capture" sources (see OverlayWindow). Then the window covers the whole game window
+    // and the hint is placed inside it, so the OBS source laid over the game capture matches the screen.
     public bool Capturable
     {
         get => _capturable;
@@ -36,10 +38,18 @@ public partial class ZoneOverlay : Window
         {
             if (value == _capturable)
                 return;
+            HideZone();
+            _shownKey = null;
             _capturable = value;
+            _canvas = null;
+            _offset.X = _offset.Y = 0;
             OverlayWindow.Apply(_hwnd, value);
         }
     }
+
+    // Capture mode: the game window rect the overlay window now covers, and the hint's place inside it (DIP).
+    private ScreenRect? _canvas;
+    private readonly TranslateTransform _offset = new();
 
     public void Prepare()
     {
@@ -53,7 +63,9 @@ public partial class ZoneOverlay : Window
             return;
         _visible = false;
         Root.Opacity = 0;
-        Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, 0, 0, 1, 1, Native.SWP_NOACTIVATE);
+        // In capture mode the window keeps the game's size, so the OBS source does not jump between sizes.
+        if (!_capturable)
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, 0, 0, 1, 1, Native.SWP_NOACTIVATE);
     }
 
     // Null image: still downloading or failed.
@@ -76,7 +88,20 @@ public partial class ZoneOverlay : Window
         var height = bounds.Bottom - bounds.Top;
         var x = bounds.Left + (int)(width * 0.012);
         var y = bounds.Top + (int)(height * 0.13);
-        Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, x, y, _width, Math.Min(_height, bounds.Bottom - y), Native.SWP_NOACTIVATE);
+        if (_capturable)
+        {
+            // The window covers the game window and the hint sits inside it, as on screen (see Capturable).
+            if (_canvas != bounds)
+            {
+                Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, bounds.Left, bounds.Top, bounds.Width, bounds.Height, Native.SWP_NOACTIVATE);
+                _canvas = bounds;
+            }
+            var dpi = VisualTreeHelper.GetDpi(this);
+            _offset.X = (x - bounds.Left) / dpi.DpiScaleX;
+            _offset.Y = (y - bounds.Top) / dpi.DpiScaleY;
+        }
+        else
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, x, y, _width, Math.Min(_height, bounds.Bottom - y), Native.SWP_NOACTIVATE);
         Root.Opacity = 1;
         _visible = true;
     }
