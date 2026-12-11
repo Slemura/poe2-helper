@@ -182,6 +182,16 @@ public sealed partial class LevellingViewModel : ObservableObject
             : b.Level <= AreaLevel ? BaseRowState.Older : BaseRowState.Later)).ToList();
     }
 
-    private string ZoneText(int level) =>
+    public bool CopyHints
+    {
+        get => _settings.Current.LevellingCopyHints;
+        set
+        {
+            _settings.Current.SaveLevellingCopyHints(value);
+            OnPropertyChanged();
+        }
+    }
+
+    public string ZoneText(int level) =>
         _zones.FirstAt(level) is { } zone ? UiText.Format(Strings.Levelling_ZoneLevel, zone.Name, zone.Level) : Strings.Levelling_AfterCampaign;
 }

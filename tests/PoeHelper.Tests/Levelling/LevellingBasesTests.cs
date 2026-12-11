@@ -60,6 +60,54 @@ public sealed class LevellingBasesTests
     }
 
     [Fact]
+    public void BaseAdviceFindsTheItemsBaseInAMagicNameAndWhatBeatsIt()
+    {
+        var swords = Bases("One_Hand_Swords");
+
+        var advice = LevellingBases.Advise(swords, "Sharp Broadsword of the Fox", 17);
+        Assert.Equal("Broadsword", advice.Own!.Name);
+        Assert.Equal("Scimitar", advice.BetterNow!.Name);
+        Assert.True(advice.Next!.Level > 17);
+
+        var best = LevellingBases.Advise(swords, "Scimitar", 16);
+        Assert.Null(best.BetterNow);
+        Assert.Null(LevellingBases.Advise(swords, "Unknown Thing", 16).Own);
+    }
+
+    [Theory]
+    [InlineData("Sanguine", 20, false, "Stalwart")] // the best tier for ilvl 20: the next one needs 24
+    [InlineData("Healthy", 30, true, "Stout")] // Stalwart already rolls at 30, Stout needs 33
+    [InlineData("Virile", 60, false, null)] // nothing better below level 65
+    public void TierStepsTellWhatBetterTierRollsNowAndWhatComesNext(string mod, int ilvl, bool betterNow, string? better)
+    {
+        var ring = CraftItem.Parse($"Item Class: Rings\nRarity: Magic\nRing of Tests\n--------\nItem Level: {ilvl}\n--------\n" +
+                                   $"{{ Prefix Modifier \"{mod}\" — Life }}\n+40 to maximum Life\n")!;
+
+        var steps = LevellingBases.TierSteps(CraftAnalysis.Create(ring, TestData.ModPool("Rings")));
+
+        if (!betterNow && better == null)
+        {
+            Assert.Empty(steps);
+            return;
+        }
+        var step = Assert.Single(steps);
+        Assert.Equal(betterNow, step.BetterRollsNow);
+        Assert.Equal(better, step.Better?.Name);
+    }
+
+    [Fact]
+    public void NextTierUnlockIsTheNearestHigherModLevel()
+    {
+        var rings = TestData.ModPool("Rings");
+
+        var (level, count) = LevellingBases.NextTierUnlock(rings, 23)!.Value;
+        Assert.InRange(level, 24, 24); // Stalwart, +# to maximum Life, needs 24
+        Assert.True(count >= 1);
+        Assert.Equal(count, rings.Normal.Count(m => m.Level == level));
+        Assert.Null(LevellingBases.NextTierUnlock(rings, 200));
+    }
+
+    [Fact]
     public void OnlyANewHighestAreaLevelAnnouncesBases()
     {
         var progress = new LevellingProgress();

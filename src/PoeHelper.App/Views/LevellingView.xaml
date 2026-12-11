@@ -55,6 +55,15 @@
                                 <TextBlock Text="{x:Static res:Strings.Levelling_NoticesHint}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </DockPanel>
+                        <DockPanel Margin="0,10,0,0">
+                            <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding CopyHints}" VerticalAlignment="Center"
+                                          Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                          AutomationProperties.AutomationId="LevellingCopyHints"/>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="{x:Static res:Strings.Levelling_CopyHints}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{x:Static res:Strings.Levelling_CopyHintsHint}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
                         <TextBlock Text="{x:Static res:Strings.Levelling_NoClasses}" Style="{StaticResource Muted}" Margin="0,10,0,0"
                                    Visibility="{Binding NothingChosen, Converter={StaticResource Visible}}"/>
                     </StackPanel>

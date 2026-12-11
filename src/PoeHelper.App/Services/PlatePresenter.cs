@@ -50,10 +50,10 @@ public sealed class PlatePresenter(IconCache icons, SettingsService settings) : 
         Pin(cursor, PinFor);
     }
 
-    public void ShowCopiedNote(string detail, ScreenRect anchor, ScreenRect bounds, Native.POINT cursor)
+    public void ShowCopiedNote(string detail, ScreenRect anchor, ScreenRect bounds, Native.POINT cursor, TimeSpan? pinFor = null)
     {
         _overlay.ShowNote(CopiedTitle, detail, anchor, bounds);
-        Pin(cursor, NoteFor);
+        Pin(cursor, pinFor ?? NoteFor);
     }
 
     public void Hide() => _overlay.HidePlate();

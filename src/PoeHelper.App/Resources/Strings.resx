@@ -1473,4 +1473,22 @@
   <data name="LevellingNotice_Footer" xml:space="preserve">
     <value>Уровень зоны {0} · перед алхимией проверьте, не лучше ли новая база</value>
   </data>
+  <data name="Levelling_CopyHints" xml:space="preserve">
+    <value>Подсказка по Ctrl+Alt+C</value>
+  </data>
+  <data name="Levelling_CopyHintsHint" xml:space="preserve">
+    <value>Над оружием, бронёй и бижутерией с уровнем предмета ниже 65 плашка добавляет: падает ли уже база выше и какая база следующая (для бижутерии нет: там базы отличаются имплиситом), с какого уровня предмета откроются следующие тиры модов, а для модов предмета — с какого уровня у них бывает тир лучше. Работает для любого класса, не только отмеченного.</value>
+  </data>
+  <data name="Levelling_HintBetterNow" xml:space="preserve">
+    <value>Уже падает база выше: {0} (ур. {1})</value>
+  </data>
+  <data name="Levelling_HintNext" xml:space="preserve">
+    <value>Следующая база: {0} с ур. {1} — {2}</value>
+  </data>
+  <data name="Levelling_HintTier" xml:space="preserve">
+    <value>{0}: T{1} → T{2} с ур. предмета {3}</value>
+  </data>
+  <data name="Levelling_HintUnlock" xml:space="preserve">
+    <value>Следующие тиры модов — с ур. предмета {0} ({1} шт.), первая зона: {2}</value>
+  </data>
 </root>

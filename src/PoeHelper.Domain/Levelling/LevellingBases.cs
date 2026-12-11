@@ -1,3 +1,5 @@
+using PoeHelper.Domain.Crafting;
+
 namespace PoeHelper.Domain.Levelling;
 
 // A base type of an item class: it drops in areas of at least Level (poe2db lists the required level, which is the
@@ -37,8 +39,52 @@ public sealed class LevellingProgress
     }
 }
 
+// What Ctrl+Alt+C over a levelling item says about its base: Own is the item's base (null when not in the list),
+// BetterNow a higher base that already drops at this area level, Next the first base above it.
+public sealed record BaseAdvice(BaseItem? Own, BaseItem? BetterNow, BaseItem? Next);
+
+// A mod of the item and its ladder: the best tier this item level can roll (lower number is better) and the first
+// better tier that needs a higher item level, null when there is none.
+public sealed record TierStep(CraftMod Mod, AffixMod Match, int? BestAtIlvl, AffixMod? Better)
+{
+    public bool BetterRollsNow => BestAtIlvl is { } best && best < Match.Tier;
+}
+
 public static class LevellingBases
 {
+    // The item's base line: a magic item's single line carries its affixes ("Sharp Broadsword of the Fox"), so the
+    // longest base name it contains is taken.
+    public static BaseAdvice Advise(IReadOnlyList<BaseItem> bases, string baseLine, int level)
+    {
+        var own = bases.Where(b => baseLine.Contains(b.Name, StringComparison.Ordinal)).MaxBy(b => b.Name.Length);
+        var (current, next) = Around(bases, level);
+        var betterNow = own != null && current != null && current.Level > own.Level ? current : null;
+        return new BaseAdvice(own, betterNow, next);
+    }
+
+    // Normal mods of the item whose better tier needs a higher item level, the nearest unlock first.
+    public static IReadOnlyList<TierStep> TierSteps(CraftAnalysis analysis) =>
+        analysis.Mods.Where(i => i.Match is { Source: AffixSource.Normal })
+            .Select(i =>
+            {
+                var better = analysis.Pool.Ladder(i.Match!)
+                    .Where(m => m.Tier < i.Match!.Tier && m.Level > analysis.Item.ItemLevel)
+                    .OrderBy(m => m.Level).FirstOrDefault();
+                return new TierStep(i.Mod, i.Match!, i.BestTierAtIlvl, better);
+            })
+            .Where(s => s.Better != null).OrderBy(s => s.Better!.Level).ToList();
+
+    // The next item level that opens new normal mod tiers of the class, and how many open there: before an alchemy
+    // orb on a white base, whether a couple of zones on its mods get better.
+    public static (int Level, int Count)? NextTierUnlock(ModPool pool, int itemLevel)
+    {
+        var above = pool.Normal.Where(m => m.Level > itemLevel).ToList();
+        if (above.Count == 0)
+            return null;
+        var level = above.Min(m => m.Level);
+        return (level, above.Count(m => m.Level == level));
+    }
+
     // Bases that start to drop on the way from one area level to the next (previous exclusive, next inclusive):
     // entering a level 22 zone after a level 20 one starts the level 21 and 22 bases.
     public static IReadOnlyList<BaseItem> StartingBetween(IEnumerable<BaseItem> bases, int previousLevel, int level) =>

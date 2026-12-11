@@ -45,6 +45,9 @@ public sealed class AppSettings
     // A notice over the game when a zone starts new bases of those classes.
     public bool LevellingNotices { get; private set; } = true;
 
+    // Ctrl+Alt+C over a levelling item adds the better bases and mod tiers.
+    public bool LevellingCopyHints { get; private set; } = true;
+
     // The crafting plan (stages to all targets) is computed; off leaves only the step hints.
     public bool CraftPlan { get; private set; } = true;
 
@@ -78,6 +81,8 @@ public sealed class AppSettings
                         .OfType<string>().ToList();
                 if (json["levellingNotices"] is JsonValue ln && ln.TryGetValue<bool>(out var levellingNotices))
                     settings.LevellingNotices = levellingNotices;
+                if (json["levellingCopyHints"] is JsonValue lh && lh.TryGetValue<bool>(out var levellingCopyHints))
+                    settings.LevellingCopyHints = levellingCopyHints;
                 if (json["window"] is JsonObject w && Num(w, "left") is { } left && Num(w, "top") is { } top &&
                     Num(w, "width") is { } width && Num(w, "height") is { } height && width > 0 && height > 0)
                 {
@@ -148,6 +153,12 @@ public sealed class AppSettings
     {
         LevellingNotices = on;
         Merge(json => json["levellingNotices"] = on);
+    }
+
+    public void SaveLevellingCopyHints(bool on)
+    {
+        LevellingCopyHints = on;
+        Merge(json => json["levellingCopyHints"] = on);
     }
 
     public void SaveFarmPreset(string? name)

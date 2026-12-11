@@ -6,8 +6,10 @@ namespace PoeHelper.App.Services;
 // Ctrl+Alt+C in the game puts the item text on the clipboard: show the exact price, the farm verdict or a note.
 public sealed class ClipboardController(
     ClipboardPriceCheck check, WindowMessages messages, PlatePresenter plate, HoverController hover, LiveStatus status,
-    Lazy<ICraftItemInbox> craft, Lazy<IFarmItemCheck> farm, ILogger<ClipboardController> log)
+    Lazy<ICraftItemInbox> craft, Lazy<IFarmItemCheck> farm, LevellingHints levelling, ILogger<ClipboardController> log)
 {
+    private int _copy;
+
     public void Start() => messages.ClipboardUpdated += OnClipboardUpdated;
 
     public void ShowNote(string detail, CopyContext copy)
@@ -33,6 +35,7 @@ public sealed class ClipboardController(
         // A PoE 2 item with affixes goes to the craft tab (a rare one too: no price, but the breakdown is useful).
         var inCraft = game.Game == "poe2" && craft.Value.Offer(text);
         var copy = new CopyContext(game, AnchorNear(game), Cursor(), eventTs);
+        var number = ++_copy;
         switch (check.Check(game.Game, text, inCraft))
         {
             case FarmItemCopied item:
@@ -41,11 +44,33 @@ public sealed class ClipboardController(
             case CopiedWithoutPrice note:
                 if (note.Note == CopiedNote.PricesLoading)
                     log.LogInformation("Ctrl+Alt+C: prices are not loaded yet");
-                ShowNote(CopiedNoteText.Format(note), copy);
+                var detail = CopiedNoteText.Format(note);
+                ShowNote(detail, copy);
+                if (game.Game == "poe2")
+                    _ = AddLevellingAsync(text, detail, copy, number);
                 break;
             case CopiedPriced priced:
                 ShowPrice(priced, copy);
                 break;
+        }
+    }
+
+    // The note is shown at once; the levelling lines (bases from cache, the mod pool parsed once) follow it,
+    // unless another copy came first.
+    private async Task AddLevellingAsync(string text, string detail, CopyContext copy, int number)
+    {
+        try
+        {
+            var lines = await levelling.ForAsync(text);
+            if (lines.Count == 0 || number != _copy)
+                return;
+            plate.ShowCopiedNote(detail + "\n" + string.Join("\n", lines.Select(l => "• " + l)), copy.Anchor, copy.Game.Screen, copy.Cursor,
+                PlatePresenter.PinFor);
+            log.LogInformation("Ctrl+Alt+C levelling: {Lines}", string.Join(" | ", lines));
+        }
+        catch (Exception e)
+        {
+            log.LogWarning(e, "Ctrl+Alt+C levelling hint failed");
         }
     }
 
