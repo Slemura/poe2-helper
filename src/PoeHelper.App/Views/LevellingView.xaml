@@ -46,6 +46,15 @@
                         <TextBlock Text="{x:Static res:Strings.Levelling_Title}" Style="{StaticResource CardTitle}"/>
                         <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Text="{x:Static res:Strings.Levelling_Hint}"/>
                         <TextBlock Text="{Binding AreaText}" Margin="0,10,0,0" FontWeight="SemiBold" AutomationProperties.AutomationId="LevellingArea"/>
+                        <DockPanel Margin="0,12,0,0">
+                            <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding Notices}" VerticalAlignment="Center"
+                                          Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                          AutomationProperties.AutomationId="LevellingNotices"/>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="{x:Static res:Strings.Levelling_Notices}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{x:Static res:Strings.Levelling_NoticesHint}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
                         <TextBlock Text="{x:Static res:Strings.Levelling_NoClasses}" Style="{StaticResource Muted}" Margin="0,10,0,0"
                                    Visibility="{Binding NothingChosen, Converter={StaticResource Visible}}"/>
                     </StackPanel>

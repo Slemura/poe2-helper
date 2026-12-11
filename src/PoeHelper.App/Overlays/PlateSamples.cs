@@ -102,5 +102,13 @@ internal static class PlateSamples
             encoder.Save(file);
         }
         zoneOverlay.Close();
+
+        var notice = new LevellingNotice();
+        var noticeEncoder = new PngBitmapEncoder();
+        noticeEncoder.Frames.Add(BitmapFrame.Create(notice.Render(16,
+            [new("One Hand Swords", "Scimitar", 16), new("Body Armours (Str)", "Chieftain Plate", 15)])));
+        using (var file = File.Create(Path.Combine(dir, "levelling-notice.png")))
+            noticeEncoder.Save(file);
+        notice.Close();
     }
 }

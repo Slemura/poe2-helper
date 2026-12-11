@@ -1455,4 +1455,22 @@
   <data name="Levelling_Next" xml:space="preserve">
     <value>следующая</value>
   </data>
+  <data name="Levelling_Notices" xml:space="preserve">
+    <value>Уведомлять поверх игры</value>
+  </data>
+  <data name="Levelling_NoticesHint" xml:space="preserve">
+    <value>При входе в зону выше уровнем, чем все пройденные, вверху окна игры на 12 секунд появляется список баз отмеченных классов, которые начинают падать с этой зоны. Возврат в старые зоны и город уведомлений не дают.</value>
+  </data>
+  <data name="LevellingNotice_WindowTitle" xml:space="preserve">
+    <value>PoE Helper — новые базы</value>
+  </data>
+  <data name="LevellingNotice_Title" xml:space="preserve">
+    <value>С этой зоны падают новые базы</value>
+  </data>
+  <data name="LevellingNotice_Level" xml:space="preserve">
+    <value> (ур. {0})</value>
+  </data>
+  <data name="LevellingNotice_Footer" xml:space="preserve">
+    <value>Уровень зоны {0} · перед алхимией проверьте, не лучше ли новая база</value>
+  </data>
 </root>

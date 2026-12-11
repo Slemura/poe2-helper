@@ -51,11 +51,15 @@ public sealed partial class LevellingViewModel : ObservableObject
     private readonly ILogger<LevellingViewModel> _log;
     private readonly CampaignZones _zones;
     private readonly List<LevellingPageOption> _options;
+    private readonly LevellingNoticeController _notice;
+    private readonly LevellingProgress _progress = new();
     private bool _loading;
 
-    public LevellingViewModel(SettingsService settings, ZoneHintsController zones, ILogger<LevellingViewModel> log)
+    public LevellingViewModel(SettingsService settings, ZoneHintsController zones, LevellingNoticeController notice,
+        ILogger<LevellingViewModel> log)
     {
         _settings = settings;
+        _notice = notice;
         _log = log;
         _zones = CampaignZoneData.Load();
         var chosen = settings.Current.LevellingPages.ToHashSet(StringComparer.Ordinal);
@@ -93,10 +97,38 @@ public sealed partial class LevellingViewModel : ObservableObject
         if (area.Level <= 0 || area.Code.StartsWith("Hideout", StringComparison.OrdinalIgnoreCase))
             return;
         AreaLevel = area.Level;
+        var from = _progress.Enter(area.Level, area.Initial);
         var name = _zones.All.FirstOrDefault(z => string.Equals(z.Code, area.Code, StringComparison.OrdinalIgnoreCase))?.Name ?? area.Code;
         AreaText = UiText.Format(Strings.Levelling_Area, name, area.Level);
         foreach (var section in Sections)
             Fill(section);
+        if (from is { } previous)
+            Announce(previous, area.Level);
+    }
+
+    public bool Notices
+    {
+        get => _settings.Current.LevellingNotices;
+        set
+        {
+            _settings.Current.SaveLevellingNotices(value);
+            if (!value)
+                _notice.Hide();
+            OnPropertyChanged();
+        }
+    }
+
+    // A new highest area level: the bases of the chosen classes that start to drop on the way there.
+    private void Announce(int previousLevel, int level)
+    {
+        var lines = Sections.SelectMany(s => LevellingBases.StartingBetween(s.Bases, previousLevel, level)
+            .Select(b => new LevellingNoticeLine(s.Title, b.Name, b.Level))).ToList();
+        if (lines.Count == 0)
+            return;
+        _log.LogInformation("Area level {Previous} -> {Level}: new bases {Bases}", previousLevel, level,
+            string.Join(", ", lines.Select(l => l.Base)));
+        if (Notices)
+            _notice.Show(level, lines);
     }
 
     private void OnSelectionChanged()

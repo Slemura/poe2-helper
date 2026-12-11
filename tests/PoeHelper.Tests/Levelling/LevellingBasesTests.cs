@@ -58,4 +58,21 @@ public sealed class LevellingBasesTests
         Assert.Equal(["Scimitar"], LevellingBases.StartingBetween(swords, 15, 17).Select(b => b.Name));
         Assert.Empty(LevellingBases.StartingBetween(swords, 17, 17));
     }
+
+    [Fact]
+    public void OnlyANewHighestAreaLevelAnnouncesBases()
+    {
+        var progress = new LevellingProgress();
+
+        Assert.Null(progress.Enter(12, initial: true)); // the zone the program starts in: remembered only
+        Assert.Equal(12, progress.Enter(14, initial: false));
+        Assert.Null(progress.Enter(13, initial: false)); // back to an older zone
+        Assert.Null(progress.Enter(14, initial: false));
+        Assert.Equal(14, progress.Enter(16, initial: false));
+        Assert.Equal(16, progress.Highest);
+
+        var fresh = new LevellingProgress();
+        Assert.Null(fresh.Enter(5, initial: false)); // nothing known before: no "from" level
+        Assert.Equal(5, fresh.Highest);
+    }
 }

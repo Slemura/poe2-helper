@@ -257,6 +257,12 @@ public static class Strings
     public static string Levelling_AfterCampaign => Get(nameof(Levelling_AfterCampaign));
     public static string Levelling_Now => Get(nameof(Levelling_Now));
     public static string Levelling_Next => Get(nameof(Levelling_Next));
+    public static string Levelling_Notices => Get(nameof(Levelling_Notices));
+    public static string Levelling_NoticesHint => Get(nameof(Levelling_NoticesHint));
+    public static string LevellingNotice_WindowTitle => Get(nameof(LevellingNotice_WindowTitle));
+    public static string LevellingNotice_Title => Get(nameof(LevellingNotice_Title));
+    public static string LevellingNotice_Level => Get(nameof(LevellingNotice_Level));
+    public static string LevellingNotice_Footer => Get(nameof(LevellingNotice_Footer));
     public static string Main_TabCraft => Get(nameof(Main_TabCraft));
     public static string Main_TabDebug => Get(nameof(Main_TabDebug));
     public static string Main_TabFarm => Get(nameof(Main_TabFarm));

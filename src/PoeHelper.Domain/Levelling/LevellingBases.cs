@@ -20,6 +20,23 @@ public sealed class CampaignZones
     public CampaignZone? FirstAt(int level) => _byLevel.FirstOrDefault(z => z.Level >= level);
 }
 
+// The highest area level reached so far, so only a zone above it announces new bases: going back to an older zone
+// or a town says nothing, and the zone the program starts in is only remembered (its bases are not new to the player).
+public sealed class LevellingProgress
+{
+    public int? Highest { get; private set; }
+
+    // The level the player came from when this area is a new high, otherwise null.
+    public int? Enter(int level, bool initial)
+    {
+        var previous = Highest;
+        if (previous is { } p && level <= p)
+            return null;
+        Highest = level;
+        return initial ? null : previous;
+    }
+}
+
 public static class LevellingBases
 {
     // Bases that start to drop on the way from one area level to the next (previous exclusive, next inclusive):

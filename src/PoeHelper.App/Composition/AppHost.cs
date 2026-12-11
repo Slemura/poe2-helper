@@ -66,6 +66,7 @@ public static class AppHost
         services.AddSingleton<CraftPlanViewModel>();
         services.AddSingleton<CraftSandboxViewModel>();
         services.AddSingleton<CraftViewModel>();
+        services.AddSingleton<LevellingNoticeController>();
         services.AddSingleton<LevellingViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

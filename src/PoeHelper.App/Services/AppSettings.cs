@@ -42,6 +42,9 @@ public sealed class AppSettings
     // Item class pages (ModPage ids) chosen on the levelling tab.
     public IReadOnlyList<string> LevellingPages { get; private set; } = [];
 
+    // A notice over the game when a zone starts new bases of those classes.
+    public bool LevellingNotices { get; private set; } = true;
+
     // The crafting plan (stages to all targets) is computed; off leaves only the step hints.
     public bool CraftPlan { get; private set; } = true;
 
@@ -73,6 +76,8 @@ public sealed class AppSettings
                 if (json["levellingPages"] is JsonArray lp)
                     settings.LevellingPages = lp.OfType<JsonValue>().Select(v => v.TryGetValue<string>(out var id) ? id : null)
                         .OfType<string>().ToList();
+                if (json["levellingNotices"] is JsonValue ln && ln.TryGetValue<bool>(out var levellingNotices))
+                    settings.LevellingNotices = levellingNotices;
                 if (json["window"] is JsonObject w && Num(w, "left") is { } left && Num(w, "top") is { } top &&
                     Num(w, "width") is { } width && Num(w, "height") is { } height && width > 0 && height > 0)
                 {
@@ -137,6 +142,12 @@ public sealed class AppSettings
     {
         LevellingPages = ids.ToList();
         Merge(json => json["levellingPages"] = new JsonArray(LevellingPages.Select(id => (JsonNode)JsonValue.Create(id)).ToArray()));
+    }
+
+    public void SaveLevellingNotices(bool on)
+    {
+        LevellingNotices = on;
+        Merge(json => json["levellingNotices"] = on);
     }
 
     public void SaveFarmPreset(string? name)
