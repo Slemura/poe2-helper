@@ -10,6 +10,7 @@ public sealed class ClientLogTail : IDisposable
     private string? _path;
     private long _position;
     private readonly StringBuilder _partial = new();
+    private int _disposed;
 
     public TimeSpan Poll { get; init; } = TimeSpan.FromMilliseconds(500);
 
@@ -106,9 +107,12 @@ public sealed class ClientLogTail : IDisposable
                 AreaEntered?.Invoke(area);
     }
 
+    // Safe to call twice (the main window and the DI container both dispose the zone controller on exit).
+    // The token source is only cancelled, not disposed: the polling loop may still read its token after this
+    // returns, and a source without a timer holds nothing that needs releasing.
     public void Dispose()
     {
-        _stop.Cancel();
-        _stop.Dispose();
+        if (Interlocked.Exchange(ref _disposed, 1) == 0)
+            _stop.Cancel();
     }
 }

@@ -37,6 +37,24 @@ public sealed class ClientLogTailTests : IDisposable
         Assert.Equal(3, _events.Count);
     }
 
+    [Fact]
+    public async Task DisposingTwiceStopsWithoutThrowing()
+    {
+        File.WriteAllText(LogFile, Line("G1_1", 1));
+        var tail = new ClientLogTail(() => LogFile) { Poll = TimeSpan.FromMilliseconds(10) };
+        tail.AreaEntered += a => { lock (_events) _events.Add(a); };
+        tail.Start();
+        Assert.True(await WaitFor(1));
+
+        tail.Dispose();
+        tail.Dispose();
+
+        await Task.Delay(100);
+        File.AppendAllText(LogFile, Line("G1_2", 2));
+        await Task.Delay(200);
+        Assert.Single(_events);
+    }
+
     [Theory]
     [InlineData("G1_13_1", true)]
     [InlineData("C_G2_4_1", true)]
