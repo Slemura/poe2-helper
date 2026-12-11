@@ -21,10 +21,23 @@ public partial class PriceOverlay : Window
         SourceInitialized += (_, _) =>
         {
             _hwnd = new WindowInteropHelper(this).Handle;
-            var style = (long)Native.GetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE);
-            style |= Native.WS_EX_TRANSPARENT | Native.WS_EX_NOACTIVATE | Native.WS_EX_TOOLWINDOW | Native.WS_EX_LAYERED;
-            Native.SetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE, new IntPtr(style));
+            OverlayWindow.Apply(_hwnd, _capturable);
         };
+    }
+
+    private bool _capturable;
+
+    // Listed in OBS's "Window Capture" sources (see OverlayWindow).
+    public bool Capturable
+    {
+        get => _capturable;
+        set
+        {
+            if (value == _capturable)
+                return;
+            _capturable = value;
+            OverlayWindow.Apply(_hwnd, value);
+        }
     }
 
     // Created ahead (shown, transparent) so the first show is instant.

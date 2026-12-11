@@ -767,6 +767,12 @@
   <data name="PlatePosition_TopCenter" xml:space="preserve">
     <value>Вверху по центру экрана</value>
   </data>
+  <data name="PlateSettings_Capture" xml:space="preserve">
+    <value>Оверлеи для записи (OBS)</value>
+  </data>
+  <data name="PlateSettings_CaptureHint" xml:space="preserve">
+    <value>«Захват игры» в OBS пишет только кадр самой игры, оверлеи в него не попадают. С этим переключателем окна «PoE Helper — цена» и «PoE Helper — подсказка по зоне» появляются в списке источника «Захват окна»: добавьте их поверх «Захвата игры». Подсказка по зоне стоит на месте, а плашка цены в записи будет там, где поставлен источник, а не рядом с предметом. «Захват экрана» показывает оверлеи и без переключателя.</value>
+  </data>
   <data name="PlateSettings_FadeIn" xml:space="preserve">
     <value>Плавное появление</value>
   </data>

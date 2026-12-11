@@ -74,6 +74,17 @@ public sealed partial class PlateViewModel : ObservableObject
         }
     }
 
+    public bool CaptureOverlays
+    {
+        get => _settings.Current.CaptureOverlays;
+        set
+        {
+            Apply(s => s.CaptureOverlays = value);
+            Zones.ApplyCapture();
+            OnPropertyChanged();
+        }
+    }
+
     public void SetDpi(double dpi)
     {
         _dpi = dpi;

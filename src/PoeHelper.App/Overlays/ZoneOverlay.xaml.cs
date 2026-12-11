@@ -6,7 +6,7 @@ using System.Windows.Media.Imaging;
 
 namespace PoeHelper.App.Overlays;
 
-// PoE 2 campaign zone hint over the game. Like the price plate: click-through, no focus, not captured.
+// PoE 2 campaign zone hint over the game. Like the price plate: click-through, no focus, not in the game window's frames.
 public partial class ZoneOverlay : Window
 {
     private IntPtr _hwnd;
@@ -22,10 +22,23 @@ public partial class ZoneOverlay : Window
         SourceInitialized += (_, _) =>
         {
             _hwnd = new WindowInteropHelper(this).Handle;
-            var style = (long)Native.GetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE);
-            style |= Native.WS_EX_TRANSPARENT | Native.WS_EX_NOACTIVATE | Native.WS_EX_TOOLWINDOW | Native.WS_EX_LAYERED;
-            Native.SetWindowLongPtr(_hwnd, Native.GWL_EXSTYLE, new IntPtr(style));
+            OverlayWindow.Apply(_hwnd, _capturable);
         };
+    }
+
+    private bool _capturable;
+
+    // Listed in OBS's "Window Capture" sources (see OverlayWindow).
+    public bool Capturable
+    {
+        get => _capturable;
+        set
+        {
+            if (value == _capturable)
+                return;
+            _capturable = value;
+            OverlayWindow.Apply(_hwnd, value);
+        }
     }
 
     public void Prepare()

@@ -29,6 +29,9 @@ public sealed class AppSettings
 
     public bool ZoneHints { get; set; } = true;
 
+    // The overlays are listed in OBS's "Window Capture" (no tool window style).
+    public bool CaptureOverlays { get; set; }
+
     // DIP, not maximized; null until saved.
     public System.Windows.Rect? Window { get; private set; }
 
@@ -61,6 +64,8 @@ public sealed class AppSettings
                     settings.FadeIn = fade;
                 if (json["zoneHints"] is JsonValue z && z.TryGetValue<bool>(out var zoneHints))
                     settings.ZoneHints = zoneHints;
+                if (json["captureOverlays"] is JsonValue co && co.TryGetValue<bool>(out var captureOverlays))
+                    settings.CaptureOverlays = captureOverlays;
                 if (Num(json, "craftItemWidth") is { } itemWidth and > 0)
                     settings.CraftItemWidth = itemWidth;
                 if (json["craftPlan"] is JsonValue cp && cp.TryGetValue<bool>(out var craftPlan))
@@ -94,6 +99,7 @@ public sealed class AppSettings
             json["position"] = Position.ToString();
             json["fadeIn"] = FadeIn;
             json["zoneHints"] = ZoneHints;
+            json["captureOverlays"] = CaptureOverlays;
             json.Remove("zoneRecord"); // minimap recording, removed in 0.5.1
             Directory.CreateDirectory(AppPaths.DataDir);
             File.WriteAllText(FilePath, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
