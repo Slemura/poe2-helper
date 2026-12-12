@@ -62,6 +62,8 @@ public sealed partial class LevellingViewModel : ObservableObject
         _notice = notice;
         _log = log;
         _zones = CampaignZoneData.Load();
+        // The saved choice is restored through IsSelected, which calls OnSelectionChanged before _options exists.
+        _loading = true;
         var chosen = settings.Current.LevellingPages.ToHashSet(StringComparer.Ordinal);
         _options = ModPages.All.Where(p => p.Group is ModPageGroup.Jewellery or ModPageGroup.Armour or ModPageGroup.Weapons)
             .Select(p => new LevellingPageOption(p, OnSelectionChanged) { IsSelected = chosen.Contains(p.Id) }).ToList();
@@ -74,7 +76,6 @@ public sealed partial class LevellingViewModel : ObservableObject
         zones.AreaChanged += OnAreaChanged;
         if (zones.LastArea is { } area)
             OnAreaChanged(area);
-        _loading = true;
         RebuildSections();
         _loading = false;
     }
