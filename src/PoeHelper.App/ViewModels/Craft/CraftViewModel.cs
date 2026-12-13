@@ -109,7 +109,21 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         _ = LoadPoolAsync(value);
     }
 
-    private async Task LoadPoolAsync(ModPage page)
+    // The game changes mods between patches while the cache keeps a page for days: download the chosen class again.
+    // poe2db unreachable: the cached page stays and the status says so.
+    [RelayCommand]
+    private async Task RefreshData()
+    {
+        if (SelectedPage is not { } page)
+            return;
+        var started = DateTime.UtcNow;
+        _pools.Remove(page.Id);
+        await LoadPoolAsync(page, force: true);
+        if (State.Pool is { } pool && pool.Page == page.Id && pool.FetchedAt < started)
+            State.Status = UiText.Format(Strings.Craft_RefreshFailed, pool.FetchedAt.ToLocalTime()) + State.Status;
+    }
+
+    private async Task LoadPoolAsync(ModPage page, bool force = false)
     {
         var version = ++_loadVersion;
         if (!_pools.TryGetValue(page.Id, out var pool))
@@ -120,7 +134,8 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
             try
             {
                 // Parsing a page (hundreds of mods) on the UI thread would stall it.
-                pool = await Task.Run(() => Poe2DbClient.LoadModsAsync(page.Id, AppPaths.Poe2DbCache, AppPaths.Poe2DbMaxAge));
+                var maxAge = force ? TimeSpan.Zero : AppPaths.Poe2DbMaxAge;
+                pool = await Task.Run(() => Poe2DbClient.LoadModsAsync(page.Id, AppPaths.Poe2DbCache, maxAge));
                 _pools[page.Id] = pool;
                 _log.LogInformation("poe2db {Page}: {Normal} normal, {Desecrated} desecrated, {Essence} essence mods",
                     page.Id, pool.Normal.Count, pool.Desecrated.Count, pool.Essence.Count);

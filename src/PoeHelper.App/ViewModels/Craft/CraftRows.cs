@@ -60,6 +60,8 @@ public sealed class CraftModRow : System.ComponentModel.INotifyPropertyChanged
     public bool IsEmpty { get; init; }
     public Visibility EmptyVisibility => IsEmpty ? Visibility.Visible : Visibility.Collapsed;
     public string? Ladder { get; init; }
+    // A "Crafted" mod of the item: made by an essence, so its catalog row is the essence one.
+    public bool FromEssence { get; init; }
     public System.Windows.Input.Cursor? Cursor => IsEmpty || Ladder != null ? System.Windows.Input.Cursors.Hand : null;
 }
 
@@ -105,6 +107,8 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     public IReadOnlyList<CraftTierRow> Tiers { get; set; } = [];
     public IReadOnlyList<SourceOption> SourceOptions { get; init; } = [];
     public SourceGroup Group { get; init; } = AffixSources.Category("normal");
+    // An essence row shares its ladder key with the base ladder of the same mod.
+    public bool IsEssence { get; init; }
     public IReadOnlyList<SourceChip> Sources { get; set; } = [];
     // Null for non-ladder mods (essences, special desecrated mods).
     public string? LadderKey { get; init; }

@@ -89,13 +89,25 @@ public static class AffixRowFactory
         };
     }
 
-    public static CraftRow EssenceRow(List<AffixMod> grades, int ilvl, string? normalLadder, IReadOnlySet<string>? targets)
+    // Taken family and slots as for base mods: an essence cannot add a mod of a family the item already has. A plain
+    // essence turns a magic item rare (new slots), a perfect one replaces a mod, so only a full rare item lacks a slot.
+    public static CraftRow EssenceRow(List<AffixMod> grades, int ilvl, string? normalLadder, IReadOnlySet<string>? targets,
+        IReadOnlySet<string> blocked, IReadOnlySet<AffixKind> full, CraftAnalysis? analysis)
     {
         var first = grades[0];
         var category = ModLook.Category(first.Tags, [first.Text]);
         var available = grades.Where(m => m.Level <= ilvl).ToList();
+        var onItem = analysis?.Mods.FirstOrDefault(m => m.Mod.Origin == ModOrigin.Essence && m.Match != null && m.Match.LadderKey == first.LadderKey);
+        var noSlot = !first.PerfectEssence && analysis?.Item.Rarity == "Rare" && full.Contains(first.Kind);
+        var isBlocked = first.SharesFamily(blocked) || noSlot;
         var detail = (normalLadder != null ? Strings.Affix_EssenceAlsoBase : Strings.Affix_EssenceOnly) + " · " +
-                     AffixSources.EssenceAction(first.PerfectEssence);
+                     AffixSources.EssenceAction(first.PerfectEssence).Text();
+        if (onItem != null)
+            detail += UiText.Format(Strings.Affix_OnItem, onItem.Match!.Tier);
+        else if (noSlot)
+            detail += first.Kind == AffixKind.Prefix ? Strings.Affix_NoFreePrefix : Strings.Affix_NoFreeSuffix;
+        else if (isBlocked)
+            detail += Strings.Affix_FamilyTaken;
         // The target is the Base ladder of the same mod; an essence-only mod gets its own ladder
         // (other non-Essence sources are never suggested by the next step).
         var targetLadder = normalLadder ?? (grades.Any(m => m.Name.Contains("Essence", StringComparison.Ordinal)) ? first.LadderKey : null);
@@ -107,8 +119,9 @@ public static class AffixRowFactory
             Detail = available.Count > 0 ? detail : UiText.Format(Strings.Affix_FromModLevel, detail, first.Level),
             CategoryBrush = CraftColors.Category(category),
             CategoryLabel = category.Text(),
-            RowOpacity = available.Count > 0 ? 1 : 0.45,
+            RowOpacity = available.Count > 0 && !isBlocked ? 1 : 0.45,
             Group = AffixSources.Category(first.PerfectEssence ? "perfect_essence" : "essence"),
+            IsEssence = true,
             LadderKey = targets == null ? null : targetLadder,
             IsTarget = targetLadder != null && targets?.Contains(targetLadder) == true,
             SourceOptions = AffixSources.Essences(grades).ToList(),

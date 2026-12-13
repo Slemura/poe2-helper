@@ -73,24 +73,30 @@ public partial class AffixTable : UserControl
         CountText.Text = value.Count.ToString();
     }
 
-    public void Highlight(string? ladder)
+    public void Highlight(string? ladder, bool essence = false)
     {
         if (_rows is not { } rows)
             return;
+        var target = ladder == null ? null : RowOf(ladder, essence);
         foreach (var row in rows.OfType<CraftRow>())
-            row.Highlighted = ladder != null && row.Ladder == ladder;
+            row.Highlighted = row == target;
     }
 
     // False when the row is filtered out.
-    public bool Reveal(string ladder)
+    public bool Reveal(string ladder, bool essence = false)
     {
-        if (_rows?.FirstOrDefault(r => r.Ladder == ladder) is not { } row)
+        if (RowOf(ladder, essence) is not { } row)
             return false;
         Table.SelectedItem = row;
         Table.UpdateLayout();
         Table.ScrollIntoView(row);
         return true;
     }
+
+    // A base mod and its essence version share the ladder: the item's mod tells which one it is ("Crafted" = essence).
+    // The other row only when the preferred one is filtered out.
+    private CraftRow? RowOf(string ladder, bool essence) =>
+        _rows?.FirstOrDefault(r => r.Ladder == ladder && r.IsEssence == essence) ?? _rows?.FirstOrDefault(r => r.Ladder == ladder);
 
     private static bool TryUpdate(ObservableCollection<CraftRow> current, List<CraftRow> next)
     {

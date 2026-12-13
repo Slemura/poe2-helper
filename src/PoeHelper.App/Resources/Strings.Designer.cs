@@ -70,6 +70,9 @@ public static class Strings
     public static string Copied_InCraftNeedsAdvancedCopy => Get(nameof(Copied_InCraftNeedsAdvancedCopy));
     public static string Copied_NotPriced => Get(nameof(Copied_NotPriced));
     public static string Copied_PricesLoading => Get(nameof(Copied_PricesLoading));
+    public static string Craft_RefreshData => Get(nameof(Craft_RefreshData));
+    public static string Craft_RefreshDataTip => Get(nameof(Craft_RefreshDataTip));
+    public static string Craft_RefreshFailed => Get(nameof(Craft_RefreshFailed));
     public static string Craft_AllSources => Get(nameof(Craft_AllSources));
     public static string Craft_ExitSandboxTip => Get(nameof(Craft_ExitSandboxTip));
     public static string Craft_IlvlHint => Get(nameof(Craft_IlvlHint));
