@@ -1703,4 +1703,10 @@
   <data name="Upgrade_DetailsTip" xml:space="preserve">
     <value>Подробнее: что заменить, шанс Annul, шанс тира и Greater/Perfect-сферы</value>
   </data>
+  <data name="Upgrade_NeedItem" xml:space="preserve">
+    <value>Загрузите оружие: в игре курсор на предмет, Ctrl+Alt+C, затем «Из буфера» — здесь появится, какие аффиксы сильнее всего поднимут DPS.</value>
+  </data>
+  <data name="Upgrade_NeedWeaponText" xml:space="preserve">
+    <value>В тексте предмета нет урона и скорости атаки — скопируйте его в игре через Ctrl+Alt+C.</value>
+  </data>
 </root>
