@@ -1567,7 +1567,7 @@
     <value>Качество {0:0}% → 20%: {1} × Blacksmith's Whetstone, +{2:0} DPS</value>
   </data>
   <data name="Upgrade_Runes" xml:space="preserve">
-    <value>Руна в пустое гнездо: {0}</value>
+    <value>Руны в гнездо (прирост — если гнездо свободно): {0}</value>
   </data>
   <data name="Upgrade_Rune" xml:space="preserve">
     <value>{0} +{1:0}</value>
@@ -1627,7 +1627,7 @@
     <value>, {0}: {1:0.#}%</value>
   </data>
   <data name="Upgrade_PerHit" xml:space="preserve">
-    <value>, в среднем за попадание +{0:0}</value>
+    <value>, в среднем за попадание {0:+0;−0;0}</value>
   </data>
   <data name="Upgrade_OrEssence" xml:space="preserve">
     <value>или {0}</value>

@@ -42,11 +42,15 @@ internal static class WeaponExtras
         var fixedEffect = WeaponDps.Effect(fixedMods, RollPick.Current);
         var taken = analysis.Mods.Where(i => fixedMods.Contains(i.Mod) && i.Match != null).SelectMany(i => i.Match!.Families).ToHashSet();
         var start = dps.Of(fixedEffect, view);
+        // Candidates are ranked on the item as it is: on a bare base attack speed or increased elemental damage
+        // multiply nothing and would never be picked.
+        var current = WeaponDps.Effect(item.Mods, RollPick.Current);
+        var now = dps.Of(current, view);
         var (prefixes, suffixes) = CraftAnalysis.Slots(item with { Rarity = "Rare" });
         List<AffixMod> Side(AffixKind kind) => analysis.Pool.Normal
             .Where(m => m.Kind == kind && m.Weight != null && m.Level <= item.ItemLevel && !m.SharesFamily(taken))
             .GroupBy(m => m.LadderKey).Select(g => g.MinBy(m => m.Tier)!)
-            .Select(m => (Mod: m, Gain: dps.Of(fixedEffect.Plus(WeaponEffect.Of(m, RollPick.Average)), view) - start))
+            .Select(m => (Mod: m, Gain: dps.Of(current.Plus(WeaponEffect.Of(m, RollPick.Average)), view) - now))
             .Where(x => x.Gain > 0).OrderByDescending(x => x.Gain).Take(MaxCandidates).Select(x => x.Mod).ToList();
         var pre = Sets(Side(AffixKind.Prefix), prefixes - fixedMods.Count(m => m.Kind == AffixKind.Prefix));
         var suf = Sets(Side(AffixKind.Suffix), suffixes - fixedMods.Count(m => m.Kind == AffixKind.Suffix));
