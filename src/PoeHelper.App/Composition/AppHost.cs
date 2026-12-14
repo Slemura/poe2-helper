@@ -64,6 +64,7 @@ public static class AppHost
         services.AddSingleton<AffixCatalogViewModel>();
         services.AddSingleton<CraftItemViewModel>();
         services.AddSingleton<CraftStepsViewModel>();
+        services.AddSingleton<CraftUpgradeViewModel>();
         services.AddSingleton<CraftPlanViewModel>();
         services.AddSingleton<CraftSandboxViewModel>();
         services.AddSingleton<CraftViewModel>();

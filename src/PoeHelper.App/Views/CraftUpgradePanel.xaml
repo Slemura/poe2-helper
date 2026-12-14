@@ -1,0 +1,59 @@
+<UserControl x:Class="PoeHelper.App.Views.CraftUpgradePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:PoeHelper.App"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vm="clr-namespace:PoeHelper.App.ViewModels.Craft"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:CraftViewModel}">
+    <Border BorderThickness="1" BorderBrush="#4DC8AA6E" CornerRadius="8" Padding="10,6,10,8" Margin="0,4,12,6">
+        <StackPanel>
+            <DockPanel>
+                <ListBox x:Name="CraftUpgradeMetric" DockPanel.Dock="Right" Style="{StaticResource MaterialDesignToolToggleListBox}"
+                         SelectedIndex="{Binding Upgrade.MetricIndex}" VerticalAlignment="Center"
+                         ToolTip="{x:Static res:Strings.Upgrade_MetricTip}" AutomationProperties.AutomationId="CraftUpgradeMetric">
+                    <ListBoxItem Content="{x:Static res:Strings.Upgrade_MetricTotal}" Padding="8,4"/>
+                    <ListBoxItem Content="{x:Static res:Strings.Upgrade_MetricPhysical}" Padding="8,4"/>
+                    <ListBoxItem Content="{x:Static res:Strings.Upgrade_MetricElemental}" Padding="8,4"/>
+                </ListBox>
+                <Button DockPanel.Dock="Right" Content="{Binding Upgrade.FoldText}" Command="{Binding Upgrade.ToggleFoldCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <TextBlock Text="{x:Static res:Strings.Upgrade_Title}" FontWeight="SemiBold" VerticalAlignment="Center"
+                           ToolTip="{x:Static res:Strings.Upgrade_Hint}"/>
+                <TextBlock Text="{Binding Upgrade.Summary}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"
+                           AutomationProperties.AutomationId="CraftUpgradeSummary"/>
+            </DockPanel>
+            <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding Upgrade.RowsVisibility}" Focusable="False">
+                <ItemsControl ItemsSource="{Binding Upgrade.Rows}" AutomationProperties.AutomationId="CraftUpgradeRows">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,6,0,0">
+                                <StackPanel DockPanel.Dock="Right" MinWidth="96" Margin="8,0,0,0">
+                                    <TextBlock Text="{Binding Gain}" FontWeight="SemiBold" HorizontalAlignment="Right"
+                                               Foreground="{DynamicResource MaterialDesign.Brush.Primary}"/>
+                                    <TextBlock Text="{x:Static res:Strings.Upgrade_GainLabel}" FontSize="12" Opacity="0.6" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                                <Button DockPanel.Dock="Left" Style="{StaticResource MaterialDesignFlatButton}" Padding="6,2" Height="28"
+                                        Margin="0,0,6,0" VerticalAlignment="Top" IsEnabled="{Binding CanTarget}"
+                                        Command="{Binding DataContext.Upgrade.MakeTargetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" ToolTip="{x:Static res:Strings.Upgrade_TargetTip}"
+                                        AutomationProperties.AutomationId="CraftUpgradeTarget">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Target" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{x:Static res:Strings.Upgrade_Target}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Detail}" FontSize="13" Opacity="0.6" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -519,4 +519,26 @@ public static class Strings
     public static string Sandbox_NewBase => Get(nameof(Sandbox_NewBase));
     public static string Sandbox_NewBaseWhy => Get(nameof(Sandbox_NewBaseWhy));
     public static string Sandbox_NewBaseDone => Get(nameof(Sandbox_NewBaseDone));
+    public static string Upgrade_Title => Get(nameof(Upgrade_Title));
+    public static string Upgrade_Hint => Get(nameof(Upgrade_Hint));
+    public static string Upgrade_MetricTotal => Get(nameof(Upgrade_MetricTotal));
+    public static string Upgrade_MetricPhysical => Get(nameof(Upgrade_MetricPhysical));
+    public static string Upgrade_MetricElemental => Get(nameof(Upgrade_MetricElemental));
+    public static string Upgrade_MetricTip => Get(nameof(Upgrade_MetricTip));
+    public static string Upgrade_Current => Get(nameof(Upgrade_Current));
+    public static string Upgrade_Divine => Get(nameof(Upgrade_Divine));
+    public static string Upgrade_Nothing => Get(nameof(Upgrade_Nothing));
+    public static string Upgrade_Gain => Get(nameof(Upgrade_Gain));
+    public static string Upgrade_GainLabel => Get(nameof(Upgrade_GainLabel));
+    public static string Upgrade_Tier => Get(nameof(Upgrade_Tier));
+    public static string Upgrade_Desecrated => Get(nameof(Upgrade_Desecrated));
+    public static string Upgrade_FreePrefix => Get(nameof(Upgrade_FreePrefix));
+    public static string Upgrade_FreeSuffix => Get(nameof(Upgrade_FreeSuffix));
+    public static string Upgrade_ExaltChance => Get(nameof(Upgrade_ExaltChance));
+    public static string Upgrade_BetterTier => Get(nameof(Upgrade_BetterTier));
+    public static string Upgrade_SameFamily => Get(nameof(Upgrade_SameFamily));
+    public static string Upgrade_ReplacePrefix => Get(nameof(Upgrade_ReplacePrefix));
+    public static string Upgrade_ReplaceSuffix => Get(nameof(Upgrade_ReplaceSuffix));
+    public static string Upgrade_TargetTip => Get(nameof(Upgrade_TargetTip));
+    public static string Upgrade_Target => Get(nameof(Upgrade_Target));
 }

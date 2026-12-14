@@ -76,6 +76,7 @@
                                Text="{x:Static res:Strings.Plan_Hint}" Visibility="{Binding Plan.StagesVisibility}"/>
                 </StackPanel>
             </Border>
+            <views:CraftUpgradePanel DockPanel.Dock="Top" Visibility="{Binding Upgrade.Visibility}"/>
             <ItemsControl ItemsSource="{Binding Steps.Rows}" VirtualizingPanel.IsVirtualizing="True"
                           VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
                 <ItemsControl.Template>

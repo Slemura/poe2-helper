@@ -26,10 +26,10 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     private ModPage? _selectedPage;
 
     public CraftViewModel(CraftState state, AffixCatalogViewModel catalog, CraftItemViewModel item, CraftStepsViewModel steps,
-        CraftPlanViewModel plan, CraftSandboxViewModel sandbox, CraftPricing pricing, IconCache icons, IDesktop desktop,
-        SettingsService settings, ILogger<CraftViewModel> log)
+        CraftPlanViewModel plan, CraftSandboxViewModel sandbox, CraftUpgradeViewModel upgrade, CraftPricing pricing, IconCache icons,
+        IDesktop desktop, SettingsService settings, ILogger<CraftViewModel> log)
     {
-        (State, Catalog, Item, Steps, Plan, Sandbox) = (state, catalog, item, steps, plan, sandbox);
+        (State, Catalog, Item, Steps, Plan, Sandbox, Upgrade) = (state, catalog, item, steps, plan, sandbox, upgrade);
         (_pricing, _desktop, _settings, _log) = (pricing, desktop, settings.Current, log);
         state.RefreshRequested += Refresh;
         plan.Enabled = _settings.CraftPlan;
@@ -58,6 +58,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     public CraftPlanViewModel Plan { get; }
     public CraftPricing Pricing => _pricing;
     public CraftSandboxViewModel Sandbox { get; }
+    public CraftUpgradeViewModel Upgrade { get; }
 
     public double? ItemWidth => _settings.CraftItemWidth;
 
@@ -225,6 +226,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         if (what == CraftRefresh.All)
             _pricing.IconsMissing = false;
         Item.Show(analysis, Sandbox.Previous);
+        Upgrade.Show(analysis);
         if (what == CraftRefresh.All)
             Sandbox.Show();
         var item = watch.ElapsedMilliseconds;
