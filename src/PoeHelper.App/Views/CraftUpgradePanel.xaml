@@ -7,9 +7,9 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:vm="clr-namespace:PoeHelper.App.ViewModels.Craft"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:CraftViewModel}">
-    <Border BorderThickness="1" BorderBrush="#4DC8AA6E" CornerRadius="8" Padding="10,6,10,8" Margin="0,4,12,6">
-        <StackPanel>
-            <DockPanel>
+    <materialDesign:Card UniformCornerRadius="12" Padding="16,12">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top">
                 <ListBox x:Name="CraftUpgradeMetric" DockPanel.Dock="Right" Style="{StaticResource MaterialDesignToolToggleListBox}"
                          SelectedIndex="{Binding Upgrade.MetricIndex}" VerticalAlignment="Center"
                          ToolTip="{x:Static res:Strings.Upgrade_MetricTip}" AutomationProperties.AutomationId="CraftUpgradeMetric">
@@ -21,17 +21,14 @@
                 <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Upgrade_Character}" IsChecked="{Binding Upgrade.Character}"
                           ToolTip="{x:Static res:Strings.Upgrade_CharacterTip}" VerticalAlignment="Center" Margin="0,0,10,0"
                           AutomationProperties.AutomationId="CraftUpgradeCharacter"/>
-                <Button DockPanel.Dock="Right" Content="{Binding Upgrade.FoldText}" Command="{Binding Upgrade.ToggleFoldCommand}"
-                        Style="{StaticResource MaterialDesignFlatButton}" Padding="8,2" Height="28" Margin="0,0,6,0" VerticalAlignment="Center"/>
                 <TextBlock Text="{x:Static res:Strings.Upgrade_Title}" FontWeight="SemiBold" VerticalAlignment="Center"
                            ToolTip="{x:Static res:Strings.Upgrade_Hint}"/>
                 <TextBlock Text="{Binding Upgrade.Summary}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"
                            AutomationProperties.AutomationId="CraftUpgradeSummary"/>
             </DockPanel>
-            <TextBlock Text="{Binding Upgrade.Extras}" Visibility="{Binding Upgrade.ExtrasVisibility}" Style="{StaticResource Muted}"
+            <TextBlock DockPanel.Dock="Top" Text="{Binding Upgrade.Extras}" Visibility="{Binding Upgrade.ExtrasVisibility}" Style="{StaticResource Muted}"
                        FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.AutomationId="CraftUpgradeExtras"/>
-            <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                          Visibility="{Binding Upgrade.RowsVisibility}" Focusable="False">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Margin="0,6,0,0">
                 <ItemsControl ItemsSource="{Binding Upgrade.Rows}" AutomationProperties.AutomationId="CraftUpgradeRows">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -60,6 +57,6 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
-        </StackPanel>
-    </Border>
+        </DockPanel>
+    </materialDesign:Card>
 </UserControl>

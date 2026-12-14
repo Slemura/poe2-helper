@@ -1,4 +1,4 @@
-param([int]$ProcId, [string]$OutDir = "spike-out/ui", [string]$ItemFile, [string]$Shot = "craft.png", [int]$SelectRow = -1, [string]$Search = "", [int]$TargetRow = -1, [int]$TierIndex = -1, [int]$TierPick = -1, [string]$MinValue = "", [switch]$Sandbox, [string]$Steps = "")
+param([int]$ProcId, [string]$OutDir = "spike-out/ui", [string]$ItemFile, [string]$Shot = "craft.png", [ValidateSet("", "Goals", "Steps", "Dps")][string]$Section = "", [int]$SelectRow = -1, [string]$Search = "", [int]$TargetRow = -1, [int]$TierIndex = -1, [int]$TierPick = -1, [string]$MinValue = "", [switch]$Sandbox, [string]$Steps = "")
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
 Add-Type -ReferencedAssemblies System.Drawing @"
 using System; using System.Runtime.InteropServices; using System.Drawing;
@@ -29,6 +29,12 @@ if ($ItemFile) {
   Start-Sleep -Seconds 4
   if ($saved) { [System.Windows.Forms.Clipboard]::SetText($saved) } else { [System.Windows.Forms.Clipboard]::Clear() }
 }
+# Sections of the right side (Goals: catalog, Steps: next step and plan, Dps): only the open one is in the tree
+function Section($name) {
+  $item = ById "CraftSection$name"
+  if ($item) { $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 500 }
+}
+if ($Search -or $TargetRow -ge 0 -or $TierPick -ge 0 -or $MinValue -or $TierIndex -ge 0 -or $SelectRow -ge 0) { Section "Goals" }
 if ($Search) { (ById "CraftSearch").GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($Search); Start-Sleep -Milliseconds 500 }
 # Catalog: two tables (prefixes, then suffixes); rows are numbered across both
 function TableItems($type) {
@@ -72,10 +78,12 @@ if ($SelectRow -ge 0) {
 function ByIdAll($id) { @($root.FindAll($TS::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::AutomationIdProperty, $id)))) }
 function Press($el) { $el.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep -Milliseconds 500 }
 if ($Sandbox) { Press (ById "CraftSandboxButton") }
+if ($Steps) { Section "Steps" }
 foreach ($s in ($Steps -split "," | Where-Object { $_ })) {
   if ($s -eq "u") { Press (ById "CraftSandboxUndo") }
   elseif ($s.StartsWith("r")) { Press ((ByIdAll "RevealOption")[[int]$s.Substring(1)]) }
   else { Press ((ByIdAll "StepApply")[[int]$s]) }
 }
+if ($Section) { Section $Section }
 "status: " + (ById "CraftStatus").Current.Name
 [PW4]::Shot($hwnd, "$dir\$Shot")

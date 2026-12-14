@@ -7,7 +7,7 @@ public sealed record UpgradeRow(string Label, string Detail, string Gain, string
 // Which affix raises the weapon's damage per second the most; a row becomes a craft target in one click.
 public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalogViewModel catalog) : ObservableObject
 {
-    private const int MaxRows = 8;
+    private const int MaxRows = 20;
     private CraftAnalysis? _analysis;
 
     [ObservableProperty]
@@ -26,16 +26,10 @@ public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalog
     [NotifyPropertyChangedFor(nameof(ExtrasVisibility))]
     private string _extras = "";
 
-    [ObservableProperty]
-    private Visibility _visibility = Visibility.Collapsed;
+    // The largest average gain, for the section's tab; null when the item is not an attack weapon.
+    public string? Best { get; private set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(FoldText), nameof(RowsVisibility), nameof(ExtrasVisibility))]
-    private bool _folded;
-
-    public string FoldText => Folded ? Strings.Plan_Unfold : Strings.Plan_Fold;
-    public Visibility RowsVisibility => Folded ? Visibility.Collapsed : Visibility.Visible;
-    public Visibility ExtrasVisibility => Folded || Extras.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility ExtrasVisibility => Extras.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
 
     public void Show(CraftAnalysis? analysis)
     {
@@ -45,9 +39,6 @@ public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalog
 
     partial void OnMetricIndexChanged(int value) => Build();
     partial void OnCharacterChanged(bool value) => Build();
-
-    [RelayCommand]
-    private void ToggleFold() => Folded = !Folded;
 
     [RelayCommand]
     private void MakeTarget(UpgradeRow? row)
@@ -62,11 +53,11 @@ public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalog
         var targets = _analysis == null ? [] : state.Goals.Targets(_analysis.Pool.Page);
         if (_analysis is not { } analysis || WeaponUpgrades.Evaluate(analysis, new DpsView(metric, Character), targets) is not { } report)
         {
-            Visibility = Visibility.Collapsed;
+            Best = null;
             Rows = [];
             return;
         }
-        Visibility = Visibility.Visible;
+        Best = report.Options.Count > 0 ? UiText.Format(Strings.Upgrade_Best, report.Options[0].AverageGain) : "";
         Summary = UpgradeRowFactory.Summary(report);
         Extras = UpgradeRowFactory.Extras(report);
         Rows = report.Options.Take(MaxRows).Select(o => UpgradeRowFactory.Row(o, metric, targets)).ToList();

@@ -448,7 +448,6 @@ public static class Strings
     public static string Steps_RepeatTip => Get(nameof(Steps_RepeatTip));
     public static string Steps_RevealApprox => Get(nameof(Steps_RevealApprox));
     public static string Steps_Risk => Get(nameof(Steps_Risk));
-    public static string Steps_Title => Get(nameof(Steps_Title));
     public static string Steps_ToHitOnAverage => Get(nameof(Steps_ToHitOnAverage));
     public static string Steps_TryHint => Get(nameof(Steps_TryHint));
     public static string Steps_WithMissLoop => Get(nameof(Steps_WithMissLoop));
@@ -482,9 +481,6 @@ public static class Strings
     public static string Sandbox_StageRunning => Get(nameof(Sandbox_StageRunning));
     public static string Sandbox_StageFailed => Get(nameof(Sandbox_StageFailed));
     public static string Sandbox_StageDone => Get(nameof(Sandbox_StageDone));
-    public static string Steps_HideTables => Get(nameof(Steps_HideTables));
-    public static string Steps_ShowTables => Get(nameof(Steps_ShowTables));
-    public static string Steps_TablesTip => Get(nameof(Steps_TablesTip));
     public static string Steps_SortPerHit => Get(nameof(Steps_SortPerHit));
     public static string Steps_SortChance => Get(nameof(Steps_SortChance));
     public static string Steps_SortAttempt => Get(nameof(Steps_SortAttempt));
@@ -514,7 +510,6 @@ public static class Strings
     public static string Finish_Failed => Get(nameof(Finish_Failed));
     public static string Plan_Fold => Get(nameof(Plan_Fold));
     public static string Plan_Unfold => Get(nameof(Plan_Unfold));
-    public static string Craft_RowsSplitterTip => Get(nameof(Craft_RowsSplitterTip));
     public static string Plan_CurrentNewBase => Get(nameof(Plan_CurrentNewBase));
     public static string Sandbox_NewBase => Get(nameof(Sandbox_NewBase));
     public static string Sandbox_NewBaseWhy => Get(nameof(Sandbox_NewBaseWhy));
@@ -559,4 +554,11 @@ public static class Strings
     public static string Upgrade_TotalChange => Get(nameof(Upgrade_TotalChange));
     public static string Upgrade_TargetTip => Get(nameof(Upgrade_TargetTip));
     public static string Upgrade_Target => Get(nameof(Upgrade_Target));
+    public static string Section_Goals => Get(nameof(Section_Goals));
+    public static string Section_Steps => Get(nameof(Section_Steps));
+    public static string Section_Dps => Get(nameof(Section_Dps));
+    public static string Section_GoalsTip => Get(nameof(Section_GoalsTip));
+    public static string Section_StepsTip => Get(nameof(Section_StepsTip));
+    public static string Section_DpsTip => Get(nameof(Section_DpsTip));
+    public static string Upgrade_Best => Get(nameof(Upgrade_Best));
 }
