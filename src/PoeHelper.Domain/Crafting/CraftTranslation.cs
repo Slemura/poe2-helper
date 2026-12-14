@@ -8,8 +8,13 @@ namespace PoeHelper.Domain.Crafting;
 // analysis shows it as unknown.
 public static partial class CraftTranslation
 {
-    public static CraftItem Translate(CraftItem item, ModPool local, ModPool english) =>
-        item with { Mods = item.Mods.Select(m => Translate(m, local, english)).ToList() };
+    public static CraftItem Translate(CraftItem item, ModPool local, ModPool english)
+    {
+        var mods = item.Mods.Select(m => Translate(m, local, english)).ToList();
+        // The weapon's shown damage was read with these mods: they are worked back out of it in English.
+        var weapon = item.Weapon is { } w && ReferenceEquals(w.ShownMods, item.Mods) ? w with { ShownMods = mods } : item.Weapon;
+        return item with { Mods = mods, Weapon = weapon };
+    }
 
     public static CraftMod Translate(CraftMod mod, ModPool local, ModPool english)
     {

@@ -1521,4 +1521,70 @@
   <data name="Levelling_HintUnlock" xml:space="preserve">
     <value>Следующие тиры модов — с ур. предмета {0} ({1} шт.), первая зона: {2}</value>
   </data>
+  <data name="Upgrade_Title" xml:space="preserve">
+    <value>Улучшение DPS</value>
+  </data>
+  <data name="Upgrade_Hint" xml:space="preserve">
+    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия с учётом того, что на нём уже есть: флэт умножается на % физического урона и качество, скорость атаки — на весь урон. Считается урон самого оружия, как на трейде: средний урон × атаки в секунду, без крита. Тир — лучший, что доступен на уровне предмета; прирост — при среднем и при максимальном ролле. «Цель» отмечает аффикс целью крафта, дальше его ведут шаги и план.</value>
+  </data>
+  <data name="Upgrade_MetricTotal" xml:space="preserve">
+    <value>Весь</value>
+  </data>
+  <data name="Upgrade_MetricPhysical" xml:space="preserve">
+    <value>Физ.</value>
+  </data>
+  <data name="Upgrade_MetricElemental" xml:space="preserve">
+    <value>Стихии</value>
+  </data>
+  <data name="Upgrade_MetricTip" xml:space="preserve">
+    <value>Какой урон считать: весь, только физический или только стихийный</value>
+  </data>
+  <data name="Upgrade_Current" xml:space="preserve">
+    <value>Сейчас {0:0} DPS</value>
+  </data>
+  <data name="Upgrade_Divine" xml:space="preserve">
+    <value> · Divine до {0:0} при лучших роллах</value>
+  </data>
+  <data name="Upgrade_Nothing" xml:space="preserve">
+    <value> · аффиксов, которые подняли бы его, на этом уровне предмета нет</value>
+  </data>
+  <data name="Upgrade_Gain" xml:space="preserve">
+    <value>+{0:0} / +{1:0}</value>
+  </data>
+  <data name="Upgrade_GainLabel" xml:space="preserve">
+    <value>DPS ср. / макс.</value>
+  </data>
+  <data name="Upgrade_Tier" xml:space="preserve">
+    <value> · T{0}</value>
+  </data>
+  <data name="Upgrade_Desecrated" xml:space="preserve">
+    <value>осквернение</value>
+  </data>
+  <data name="Upgrade_FreePrefix" xml:space="preserve">
+    <value>свободный префикс</value>
+  </data>
+  <data name="Upgrade_FreeSuffix" xml:space="preserve">
+    <value>свободный суффикс</value>
+  </data>
+  <data name="Upgrade_ExaltChance" xml:space="preserve">
+    <value> · {0:0.#}% за Exalted Orb</value>
+  </data>
+  <data name="Upgrade_BetterTier" xml:space="preserve">
+    <value>тир выше, вместо «{0}» (T{1})</value>
+  </data>
+  <data name="Upgrade_SameFamily" xml:space="preserve">
+    <value>вместо «{0}»: та же группа модов</value>
+  </data>
+  <data name="Upgrade_ReplacePrefix" xml:space="preserve">
+    <value>вместо «{0}»: префиксы заняты, Annul снимает случайный мод</value>
+  </data>
+  <data name="Upgrade_ReplaceSuffix" xml:space="preserve">
+    <value>вместо «{0}»: суффиксы заняты, Annul снимает случайный мод</value>
+  </data>
+  <data name="Upgrade_TargetTip" xml:space="preserve">
+    <value>Отметить аффикс целью крафта</value>
+  </data>
+  <data name="Upgrade_Target" xml:space="preserve">
+    <value>Цель</value>
+  </data>
 </root>
