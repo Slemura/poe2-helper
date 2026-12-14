@@ -33,6 +33,7 @@ public partial class MainWindow : Window
         _messages.Attach(this);
         _clipboard.Start();
         _plate.Prepare();
+        _prices.Language = _settings.GameLanguage;
         _prices.Start();
         _zones.Start();
         _hover.Start();

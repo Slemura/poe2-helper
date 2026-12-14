@@ -40,6 +40,9 @@ public static class HeaderFilter
                && Classify(f).Distance <= MaxPaletteDistance;
     }
 
+    // A one-line banner is 59-71 px high at 4K, a two-line one 107-115.
+    public static bool IsSingleLine(HeaderCandidate candidate, double scale) => candidate.ScreenRect.Height / scale < 88;
+
     public static (string Rarity, double Distance) Classify(HeaderFeatures f)
     {
         var byText = Classify(f.TextColor);

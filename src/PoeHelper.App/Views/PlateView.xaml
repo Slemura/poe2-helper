@@ -55,6 +55,19 @@
             <materialDesign:Card Style="{StaticResource PageCard}">
                 <StackPanel>
                     <DockPanel>
+                        <ComboBox DockPanel.Dock="Right" Width="200" VerticalAlignment="Center"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}" Padding="10,8"
+                                  ItemsSource="{Binding GameLanguages}" DisplayMemberPath="Label" SelectedItem="{Binding GameLanguage}"
+                                  AutomationProperties.AutomationId="GameLanguage"/>
+                        <TextBlock Text="{x:Static res:Strings.PlateSettings_GameLanguage}" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="{x:Static res:Strings.PlateSettings_GameLanguageHint}"/>
+                </StackPanel>
+            </materialDesign:Card>
+            <materialDesign:Card Style="{StaticResource PageCard}">
+                <StackPanel>
+                    <DockPanel>
                         <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding ZoneHints}" VerticalAlignment="Center"
                                       Style="{StaticResource MaterialDesignSwitchToggleButton}"
                                       AutomationProperties.AutomationId="ZoneHints"/>

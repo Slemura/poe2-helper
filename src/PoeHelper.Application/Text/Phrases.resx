@@ -789,4 +789,37 @@
   <data name="ComboStatus_Pointless" xml:space="preserve">
     <value>бессмысленно</value>
   </data>
+  <data name="Section_normal" xml:space="preserve">
+    <value>Базовые</value>
+  </data>
+  <data name="Section_desecrated" xml:space="preserve">
+    <value>Очернённые свойства</value>
+  </data>
+  <data name="Section_essence" xml:space="preserve">
+    <value>Сущности</value>
+  </data>
+  <data name="Section_perfect_essence" xml:space="preserve">
+    <value>Совершенные сущности / сплавы</value>
+  </data>
+  <data name="Section_breach_otherworldly" xml:space="preserve">
+    <value>Потусторонние</value>
+  </data>
+  <data name="Section_breach_minion" xml:space="preserve">
+    <value>Древо Генезиса: приспешники</value>
+  </data>
+  <data name="Section_breach_caster" xml:space="preserve">
+    <value>Древо Генезиса: заклинатели</value>
+  </data>
+  <data name="Section_liquid" xml:space="preserve">
+    <value>Жидкие эмоции</value>
+  </data>
+  <data name="Section_corrupted" xml:space="preserve">
+    <value>Осквернённые</value>
+  </data>
+  <data name="Section_bonded" xml:space="preserve">
+    <value>Связанные свойства</value>
+  </data>
+  <data name="Section_enchant" xml:space="preserve">
+    <value>Зачарования</value>
+  </data>
 </root>

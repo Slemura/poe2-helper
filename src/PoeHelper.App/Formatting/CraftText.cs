@@ -40,6 +40,7 @@ public static class CraftText
     // "T10 +15 to maximum Life", without tier ranges.
     public static string ShortMod(CraftMod mod)
     {
+        mod = CraftLocal.Of(mod);
         if (mod.Name == null)
             return mod.Kind == AffixKind.Prefix ? Strings.Item_HiddenPrefix : Strings.Item_HiddenSuffix;
         var lines = mod.Lines.Select(l => Regex.Replace(l, @"\(-?[\d.]+[–-]-?[\d.]+\)", ""));

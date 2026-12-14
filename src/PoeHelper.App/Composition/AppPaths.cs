@@ -15,6 +15,8 @@ public static class AppPaths
     public static string Poe2DbCache => Path.Combine(DataDir, "poe2db");
     public static readonly TimeSpan Poe2DbMaxAge = TimeSpan.FromDays(7);
     public static string TradeCache => Path.Combine(DataDir, "trade-cache");
+    public static string NamesCache => Path.Combine(DataDir, "item-names");
+    public static readonly TimeSpan NamesMaxAge = TimeSpan.FromDays(3);
     public static string ZoneLayouts => Path.Combine(DataDir, "zone-layouts");
     public static string Icons => Path.Combine(DataDir, "icons");
     public static string FarmPresets => Path.Combine(DataDir, "farm-presets.json");

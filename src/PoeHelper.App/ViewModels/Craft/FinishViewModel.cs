@@ -73,7 +73,7 @@ public sealed partial class FinishViewModel : ObservableObject, IDisposable
     private static FinishRow Row(FinishBase start, GoalPlanResult plan, bool scheme, CraftPricing pricing, PriceQuery query)
     {
         static string Names(IEnumerable<TargetGroup> groups) => string.Join(", ", groups.Select(g => g.Text.Text()));
-        var mods = string.Join("\n", start.Item.Mods.Select(m => $"T{m.Tier} {string.Join(" / ", m.Lines)}"));
+        var mods = string.Join("\n", start.Item.Mods.Select(m => $"T{m.Tier} {string.Join(" / ", CraftLocal.Of(m).Lines)}"));
         var done = plan.Stopped == null && plan.Stages.Count > 0;
         IReadOnlyList<TextPart> cost = done
             ? ["≈ ", .. pricing.Money(plan.Total, query), scheme ? Strings.Finish_Scheme : ""]

@@ -35,7 +35,7 @@ public static class StepRowFactory
         if (r.Spec?.Echo == true)
             detail += Strings.Steps_Echo;
         if (r.Plan != null)
-            detail = Strings.Steps_OnAverage + string.Join(", ", r.Plan.Select(x => $"{(x.Count == Math.Round(x.Count) ? "" : "≈ ")}{Math.Ceiling(x.Count - 1e-9):0}× {x.Currency}")) +
+            detail = Strings.Steps_OnAverage + string.Join(", ", r.Plan.Select(x => $"{(x.Count == Math.Round(x.Count) ? "" : "≈ ")}{Math.Ceiling(x.Count - 1e-9):0}× {GameNames.Of(x.Currency)}")) +
                      Strings.Steps_NextStep + (detail.Length > 0 ? " · " + detail : "");
         if (r.Approximate)
             detail += (detail.Length > 0 ? " · " : "") + (r.Spec?.Lord != null
@@ -43,9 +43,9 @@ public static class StepRowFactory
                 : Strings.Steps_RevealApprox);
         // A miss takes a slot: how to clear it (the cheapest way) and what it all costs on average.
         if ((loop ?? (r.Loops is { Count: > 0 } loops ? loops[0] : null)) is { } l && hasTargets && r.Good > 0)
-            detail += (detail.Length > 0 ? " · " : "") + UiText.Format(Strings.Steps_MissTakesSlot, l.How) +
+            detail += (detail.Length > 0 ? " · " : "") + UiText.Format(Strings.Steps_MissTakesSlot, GameNames.Of(l.How)) +
                       (l.Risk > 0 ? UiText.Format(Strings.Steps_MissRisk, Percent(l.Risk)) : "") +
-                      Strings.Steps_MissTotal + string.Join(", ", l.Expected.Select(x => $"{Math.Ceiling(x.Count - 1e-9):0}× {x.Currency}"));
+                      Strings.Steps_MissTotal + string.Join(", ", l.Expected.Select(x => $"{Math.Ceiling(x.Count - 1e-9):0}× {GameNames.Of(x.Currency)}"));
         var showGood = hasTargets || r.GoodLabel == StepGoal.RemoveExtra || r.Plan != null;
         return new CraftStepRow(r.Label.Text(), detail, costText,
             showGood ? Percent(r.Good) : "", showGood ? r.GoodLabel.Text() : "",
