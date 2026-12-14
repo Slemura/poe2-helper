@@ -65,7 +65,8 @@ public sealed partial class CraftSandboxViewModel
     {
         if (state.Page is not { } page)
             return;
-        var white = BlankItems.For(page, state.Item!.ItemLevel);
+        // The same base type: its damage stays known without quality, runes or affixes.
+        var white = BlankItems.For(page, state.Item!.ItemLevel) with { Weapon = state.Item.Weapon is { } w ? new WeaponDps(w).Bare() : null };
         var before = state.Item;
         StageRunning = true;
         state.Status = UiText.Format(Strings.Sandbox_StageRunning, current.Number);

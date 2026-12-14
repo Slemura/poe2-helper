@@ -28,6 +28,7 @@ public static partial class ClientText
         ("Урон от молнии: ", "Lightning Damage: "), // unverified
         ("Урон хаосом: ", "Chaos Damage: "), // unverified
         ("Атак в секунду: ", "Attacks per Second: "), // unverified
+        ("Шанс критического удара: ", "Critical Hit Chance: "), // unverified
         // Waystone properties (FarmMods.PropertyNames)
         ("Доступно возрождений: ", "Revives Available: "),
         ("Редкость предметов: ", "Item Rarity: "),

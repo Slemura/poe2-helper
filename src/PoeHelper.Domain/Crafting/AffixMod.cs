@@ -26,6 +26,8 @@ public sealed record AffixMod(
     public bool SharesFamily(IEnumerable<string> families) => Families.Any(families.Contains);
 }
 
+public sealed record Socketable(string Name, int Level, string Text);
+
 public sealed class ModPool
 {
     public required string Page { get; init; }
@@ -33,6 +35,8 @@ public sealed class ModPool
     public required IReadOnlyList<AffixMod> Desecrated { get; init; }
     public required IReadOnlyList<AffixMod> Essence { get; init; }
     public IReadOnlyList<AffixMod> Others { get; init; } = [];
+    // Runes and soul cores for the class's sockets, with their effect on this class.
+    public IReadOnlyList<Socketable> Socketables { get; init; } = [];
     // Non-empty poe2db sections with their mod counts, including non-affix ones (corruption, augments).
     public IReadOnlyList<(string Key, int Count)> Sections { get; init; } = [];
     public DateTime FetchedAt { get; init; }
