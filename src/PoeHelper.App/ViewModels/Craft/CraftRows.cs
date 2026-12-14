@@ -127,6 +127,8 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
         }
     }
     private int _selectedTier;
+    // The target settings below: created only for target rows (a row is cheaper to draw without them).
+    public Visibility TargetOptionsVisibility => IsTarget ? Visibility.Visible : Visibility.Collapsed;
     public Visibility TierPickVisibility => IsTarget && TierChoices.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
     public bool HasRange { get; set; }
     public string MinValueText { get; set; } = "";
@@ -147,6 +149,7 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
             return;
         IsTarget = on;
         PropertyChanged?.Invoke(this, new(nameof(IsTarget)));
+        PropertyChanged?.Invoke(this, new(nameof(TargetOptionsVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(NormalOnlyVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(FractureVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(TierPickVisibility)));

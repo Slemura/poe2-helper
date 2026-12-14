@@ -18,6 +18,9 @@ public sealed class IconCache : IDisposable
     private readonly ConcurrentDictionary<string, List<Action<BitmapImage>>> _webWaiting = new();
     // Fast scrolling of the price list may request hundreds of images.
     private readonly SemaphoreSlim _webSlots = new(4);
+    // Item icons with no file on disk and no URL: not checked on disk again on every rebuild of the craft tab.
+    private readonly ConcurrentDictionary<string, bool> _noFile = new();
+    private static readonly HashSet<char> InvalidFileChars = [.. Path.GetInvalidFileNameChars()];
 
     static IconCache() => Http.DefaultRequestHeaders.UserAgent.ParseAdd("poe-price-dev/0.1");
 
@@ -67,12 +70,17 @@ public sealed class IconCache : IDisposable
     // Returns null and loads in the background (disk or the price index URL), then raises Loaded.
     public BitmapImage? GetItem(string game, string name, string? url)
     {
-        var unit = "item-" + string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
+        var unit = "item-" + string.Concat(name.Select(c => InvalidFileChars.Contains(c) ? '_' : c));
         if (Get(game, unit) is { } image)
             return image;
         // Without a URL (prices not loaded yet) only a file already on disk is used.
-        if (url != null || File.Exists(Path.Combine(_dir, Key(game, unit) + ".png")))
-            Prefetch(game, new Dictionary<string, string> { [unit] = url ?? "" });
+        var key = Key(game, unit);
+        if (url == null && (_noFile.ContainsKey(key) || !File.Exists(Path.Combine(_dir, key + ".png"))))
+        {
+            _noFile[key] = true;
+            return null;
+        }
+        Prefetch(game, new Dictionary<string, string> { [unit] = url ?? "" });
         return null;
     }
 

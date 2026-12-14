@@ -7,6 +7,10 @@ public sealed partial class CraftStepsViewModel(CraftState state, CraftPricing p
 {
     private sealed record Priced(StepResult Result, double? Cost, double? PerHit, string? Note, MissLoop? Loop);
 
+    // The last evaluation: hundreds of milliseconds on a white base with targets, and the tab is rebuilt for other
+    // reasons too (icons arriving, sandbox log, prices). Same item, page and target give the same steps.
+    private (CraftItem Item, ModPool Pool, string Target, IReadOnlyList<StepResult> Steps)? _last;
+
     [ObservableProperty]
     private IReadOnlyList<TextPart> _summary = [];
 
@@ -27,8 +31,7 @@ public sealed partial class CraftStepsViewModel(CraftState state, CraftPricing p
         }
         var hasTargets = state.Goals.Targets(analysis.Pool.Page).Count > 0;
         var query = pricing.Query;
-        var priced = NextStep.Evaluate(analysis, state.Target(analysis.Pool))
-            .Select(r => Price(r, hasTargets, query)).ToList();
+        var priced = Evaluate(analysis).Select(r => Price(r, hasTargets, query)).ToList();
         // One strategy only: the one with the cheapest hit (without prices, the best chance per orb).
         var bestPlan = priced.Where(x => x.Result.Plan != null)
             .OrderBy(x => x.PerHit ?? double.MaxValue).ThenByDescending(x => x.Result.Good).Select(x => x.Result).FirstOrDefault();
@@ -49,6 +52,17 @@ public sealed partial class CraftStepsViewModel(CraftState state, CraftPricing p
         Summary = hasTargets
             ? TargetSummary(priced, query)
             : [Strings.Steps_MarkTargets];
+    }
+
+    private IReadOnlyList<StepResult> Evaluate(CraftAnalysis analysis)
+    {
+        var target = state.Target(analysis.Pool);
+        var key = CraftPlanViewModel.Key(analysis, target);
+        if (_last is { } last && ReferenceEquals(last.Item, analysis.Item) && ReferenceEquals(last.Pool, analysis.Pool) && last.Target == key)
+            return last.Steps;
+        var steps = NextStep.Evaluate(analysis, target).ToList();
+        _last = (analysis.Item, analysis.Pool, key, steps);
+        return steps;
     }
 
     private static int Order(StepResult r, bool hasTargets) => r.Unavailable != null ? 9 : r.Plan != null ? (hasTargets ? 0 : 3)

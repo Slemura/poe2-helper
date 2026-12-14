@@ -64,7 +64,8 @@ if ($TierIndex -ge 0) {
   $items[$TierIndex].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 400
 }
 if ($SelectRow -ge 0) {
-  $rows = TableItems ([System.Windows.Automation.ControlType]::DataItem)
+  # Section titles are list items too: rows are the CraftRow ones
+  $rows = @(TableItems ([System.Windows.Automation.ControlType]::ListItem) | Where-Object { $_.Current.Name -like "*CraftRow*" })
   $rows[$SelectRow].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 400
 }
 # Sandbox: -Sandbox toggles it; -Steps "3,r0,u" = apply step row 3, reveal option 0, undo (comma-separated, in order)
