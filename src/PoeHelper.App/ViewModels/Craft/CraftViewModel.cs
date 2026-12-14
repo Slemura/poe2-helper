@@ -18,6 +18,8 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     private readonly ILogger<CraftViewModel> _log;
     private readonly DispatcherTimer _iconTimer = new() { Interval = TimeSpan.FromMilliseconds(400) };
     private int _loadVersion;
+    // A class picked by hand: logged with the time until the tab is drawn.
+    private System.Diagnostics.Stopwatch? _switch;
     private bool _settingPage;
 
     [ObservableProperty]
@@ -112,6 +114,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
             return;
         // Another class picked by hand: the parsed item and the sandbox no longer apply.
         Sandbox.Leave();
+        _switch = System.Diagnostics.Stopwatch.StartNew();
         if (State.Item != null && ModPages.For(State.Item)?.Id != value.Id)
             State.Item = null;
         _ = LoadPoolAsync(value);
@@ -157,7 +160,16 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         _untranslated = null;
         CraftLocal.Current = _settings.GameLanguage == "ru" && russian != null ? new ModLocale(pool, russian) : null;
         State.Pool = pool;
+        var loaded = _switch?.ElapsedMilliseconds;
         Refresh(CraftRefresh.All);
+        if (_switch is { } watch)
+        {
+            _switch = null;
+            var built = watch.ElapsedMilliseconds;
+            _ = Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () =>
+                _log.LogInformation("Craft page {Page}: mods ready in {Loaded} ms, tab built in {Built} ms, drawn in {Drawn} ms",
+                    page.Id, loaded, built - loaded, watch.ElapsedMilliseconds - built));
+        }
     }
 
     private async Task<ModPool?> RussianPoolAsync(ModPage page)
@@ -183,6 +195,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
             return;
         // Currency, omen and essence names of the Russian client, from the trade site (loaded with the prices).
         GameNames.Names = _settings.GameLanguage == "ru" ? _pricing.Query?.Names : null;
+        var watch = System.Diagnostics.Stopwatch.StartNew();
         var analysis = State.Analysis();
         if (what == CraftRefresh.Steps)
         {
@@ -199,10 +212,17 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
         Item.Show(analysis, Sandbox.Previous);
         if (what == CraftRefresh.All)
             Sandbox.Show();
+        var item = watch.ElapsedMilliseconds;
         Plan.Show(analysis);
+        var plan = watch.ElapsedMilliseconds;
         Steps.Show(analysis);
+        var steps = watch.ElapsedMilliseconds;
         if (what == CraftRefresh.All)
             Catalog.Show(analysis);
+        // Slow rebuilds only, with their parts, to find what stalls the window.
+        if (watch.ElapsedMilliseconds >= 100)
+            _log.LogInformation("Craft refresh {What}: {Total} ms (item {Item}, plan {Plan}, steps {Steps}, catalog {Catalog})",
+                what, watch.ElapsedMilliseconds, item, plan - item, steps - plan, watch.ElapsedMilliseconds - steps);
     }
 }
 
