@@ -221,5 +221,9 @@ public class WeaponUpgradeTests
     }
 
     [Fact]
+    public void ElementalCeilingTakesAttackSpeed() =>
+        Assert.Contains(Report(Crossbow(), new DpsView(DpsMetric.Elemental)).Ceiling!.Mods, m => m.Template == "#% increased Attack Speed");
+
+    [Fact]
     public void DivineCeilingUsesTheTopOfEveryRange() => Assert.True(Report(Crossbow()).DivineMax > Report(Crossbow()).Current);
 }
