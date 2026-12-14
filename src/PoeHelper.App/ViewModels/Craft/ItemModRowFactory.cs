@@ -143,6 +143,7 @@ public static class ItemModRowFactory
             TargetBrush = targetBrush,
             TargetToolTip = targetTip,
             Ladder = ladder,
+            FromEssence = mod.Origin == ModOrigin.Essence,
         };
     }
 

@@ -22,7 +22,7 @@ public partial class CraftView
             table.TierChanged += (ladder, tier) => Model?.Catalog.SetTier(ladder, tier);
             table.MinValueChanged += (ladder, text) => Model?.Catalog.SetMinValue(ladder, text);
         }
-        ItemPanel.ModHovered += (row, ladder) => TableFor(row.Kind).Highlight(ladder);
+        ItemPanel.ModHovered += (row, ladder) => TableFor(row.Kind).Highlight(ladder, row.FromEssence);
         ItemPanel.ModClicked += OnModClicked;
         DataContextChanged += (_, e) => OnDataContextChanged(e);
     }
@@ -85,12 +85,12 @@ public partial class CraftView
         var table = TableFor(row.Kind);
         if (state.Kind != "all" && state.Kind != kind)
             state.SelectKind("all");
-        if (table.Reveal(ladder))
+        if (table.Reveal(ladder, row.FromEssence))
             return;
         model.Catalog.ClearFilters();
         Dispatcher.BeginInvoke(() =>
         {
-            if (!table.Reveal(ladder))
+            if (!table.Reveal(ladder, row.FromEssence))
                 state.Status = Strings.Craft_ModNotInCatalog;
         }, DispatcherPriority.Loaded);
     }

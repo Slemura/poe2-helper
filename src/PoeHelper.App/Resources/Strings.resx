@@ -1410,4 +1410,13 @@
   <data name="GameLanguage_Ru" xml:space="preserve">
     <value>Русский</value>
   </data>
+  <data name="Craft_RefreshData" xml:space="preserve">
+    <value>Обновить с poe2db</value>
+  </data>
+  <data name="Craft_RefreshDataTip" xml:space="preserve">
+    <value>Скачать моды выбранного класса с poe2db заново, не дожидаясь, пока устареет кэш (7 дней). Нужно после патча, когда моды, тиры или веса поменялись. Цели и пороги сохраняются.</value>
+  </data>
+  <data name="Craft_RefreshFailed" xml:space="preserve">
+    <value>Не удалось обновить с poe2db, показаны данные от {0:g}. </value>
+  </data>
 </root>

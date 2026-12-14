@@ -35,6 +35,14 @@
                      materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
                      materialDesign:TextFieldAssist.HasClearButton="True"
                      Padding="8" Text="{Binding State.Search, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button x:Name="CraftRefreshData" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Command="{Binding RefreshDataCommand}" ToolTip="{x:Static res:Strings.Craft_RefreshDataTip}"
+                    AutomationProperties.AutomationId="CraftRefreshData">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Refresh" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{x:Static res:Strings.Craft_RefreshData}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
         </WrapPanel>
         <TextBlock x:Name="CraftStatus" Text="{Binding State.Status}" DockPanel.Dock="Bottom" Style="{StaticResource Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
         <Grid>
