@@ -112,7 +112,7 @@ public sealed class TooltipReader(HeaderOcr ocr)
             return Done(last.Header with { FromCache = true });
         }
 
-        var lines = await ocr.RecognizeAsync(mask);
+        var lines = await ocr.RecognizeAsync(mask, HeaderFilter.IsSingleLine(nearest.Candidate, scale));
         t.Ocr = Lap();
         var header = new TooltipHeader(rect, HeaderFilter.Classify(nearest.Features).Rarity, lines, false);
         _last = (rect, hash, header);

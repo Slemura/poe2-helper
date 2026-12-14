@@ -55,7 +55,14 @@ public sealed partial class FarmModsViewModel(FarmModCatalog catalog) : Observab
 
     partial void OnFilterIndexChanged(int value) => ApplyFilter();
 
-    partial void OnSearchChanged(string value) => ApplyFilter();
+    // The search box's clear button sets null: every later filter would throw and the mod list would stay empty.
+    partial void OnSearchChanged(string value)
+    {
+        if (value is null)
+            Search = "";
+        else
+            ApplyFilter();
+    }
 
     private void ApplyFilter()
     {
@@ -85,11 +92,20 @@ public sealed partial class FarmModsViewModel(FarmModCatalog catalog) : Observab
         return want + avoid == 0 ? $"{rows.Count}" : UiText.Format(Strings.Farm_Counts, want, avoid, rows.Count);
     }
 
+    // object: a recycled row container can briefly hold a section header, and a typed command would throw.
     [RelayCommand]
-    private void ToggleWant(FarmModRow row) => Toggle(row, FarmRuleMode.Want);
+    private void ToggleWant(object? item)
+    {
+        if (item is FarmModRow row)
+            Toggle(row, FarmRuleMode.Want);
+    }
 
     [RelayCommand]
-    private void ToggleAvoid(FarmModRow row) => Toggle(row, FarmRuleMode.Avoid);
+    private void ToggleAvoid(object? item)
+    {
+        if (item is FarmModRow row)
+            Toggle(row, FarmRuleMode.Avoid);
+    }
 
     private void Toggle(FarmModRow row, FarmRuleMode mode)
     {

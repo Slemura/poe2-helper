@@ -80,7 +80,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
             if (analysis.Suffixes >= analysis.MaxSuffixes) full.Add(AffixKind.Suffix);
         }
         var modSearch = new ModSearch((_state.Search ?? "").Trim());
-        bool SearchOk(AffixMod m) => modSearch.Matches(m.Text, m.Name);
+        bool SearchOk(AffixMod m) => modSearch.Matches(m.Text, m.Name, CraftLocal.Text(m), CraftLocal.Name(m));
 
         var essencesByTemplate = pool.Essence.ToLookup(m => (m.Kind, m.Template));
         var orbs = AffixSources.Orbs();
@@ -98,7 +98,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
                     options.Add(bone);
                 options.AddRange(AffixSources.Essences(essencesByTemplate[(top.Kind, top.Template)]));
                 return LadderRow(ladder, ilvl, blocked, full, analysis, totals, targets, options, goals.NormalOnly(pool.Page),
-                    goals.TierPick(pool.Page), AffixSources.Category("normal"));
+                    goals.TierPick(pool.Page), CraftLocal.Group("normal"));
             }).ToList();
 
         rows.AddRange(pool.Desecrated.GroupBy(m => m.LadderKey)
@@ -108,7 +108,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
                 var ladder = g.OrderBy(m => m.Tier).ToList();
                 var lordBone = AffixSources.Bone(pool.Page, AffixSources.Lord(ladder[0]));
                 return LadderRow(ladder, ilvl, blocked, full, analysis, [], targets, lordBone != null ? [lordBone] : [], null,
-                    goals.TierPick(pool.Page), AffixSources.Category("desecrated"));
+                    goals.TierPick(pool.Page), CraftLocal.Group("desecrated"));
             }));
 
         var normalLadders = pool.Normal.GroupBy(m => (m.Kind, m.Template)).ToDictionary(g => g.Key, g => g.First().LadderKey);
@@ -180,7 +180,7 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
     {
         var otherSections = pool.Others.Select(m => m.Category).ToHashSet();
         var elsewhere = pool.Sections.Where(s => !TableSections.Contains(s.Key) && !otherSections.Contains(s.Key))
-            .OrderBy(s => AffixSources.Category(s.Key).Order).Select(s => $"{AffixSources.Category(s.Key).Label} — {s.Count}").ToList();
+            .OrderBy(s => AffixSources.Category(s.Key).Order).Select(s => $"{CraftLocal.Group(s.Key).Label} — {s.Count}").ToList();
         return UiText.Format(Strings.Catalog_Counts, _state.Page?.Label.Text(), prefixes, suffixes, ilvl == 100 ? Strings.Catalog_AnyIlvl : ilvl) +
                (elsewhere.Count > 0 ? UiText.Format(Strings.Catalog_Elsewhere, string.Join(", ", elsewhere)) : "") +
                Strings.Catalog_ChanceHint +
