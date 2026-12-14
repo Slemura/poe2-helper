@@ -80,7 +80,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="52"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto" MinWidth="40"/>
+                            <ColumnDefinition Width="104"/>
                             <ColumnDefinition Width="64"/>
                             <ColumnDefinition Width="56"/>
                         </Grid.ColumnDefinitions>
@@ -136,11 +136,12 @@
                                 </ContentControl>
                             </StackPanel>
                         </DockPanel>
-                        <!-- Sources as small icons (the name and what it does in the tooltip); a label when there is no icon -->
-                        <ItemsControl Grid.Column="2" ItemsSource="{Binding Sources}" Margin="4,0" VerticalAlignment="Center" Focusable="False">
+                        <!-- Sources as small icons (the name and what it does in the tooltip); a label when there is no icon. A fixed column:
+                             with an Auto one the grid measures the wrapping text without a width limit -->
+                        <ItemsControl Grid.Column="2" ItemsSource="{Binding Sources}" Margin="2,0" VerticalAlignment="Center" Focusable="False">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <WrapPanel MaxWidth="120"/>
+                                    <WrapPanel HorizontalAlignment="Right"/>
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
@@ -223,7 +224,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="52"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto" MinWidth="40"/>
+                    <ColumnDefinition Width="104"/>
                     <ColumnDefinition Width="64"/>
                     <ColumnDefinition Width="56"/>
                 </Grid.ColumnDefinitions>
