@@ -1525,7 +1525,7 @@
     <value>Улучшение DPS</value>
   </data>
   <data name="Upgrade_Hint" xml:space="preserve">
-    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия с учётом того, что на нём уже есть: флэт умножается на % физического урона и качество, скорость атаки — на весь урон. Считается урон самого оружия, как на трейде: средний урон × атаки в секунду, без крита. Тир — лучший, что доступен на уровне предмета; прирост — при среднем и при максимальном ролле. «Цель» отмечает аффикс целью крафта, дальше его ведут шаги и план.</value>
+    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия с учётом того, что на нём уже есть: флэт умножается на % физического урона и качество, скорость атаки — на весь урон. Считается урон самого оружия, как на трейде: средний урон × атаки в секунду. Тир — лучший, что доступен на уровне предмета; прирост — при среднем и при максимальном ролле. Цели крафта не предлагаются к замене. «Цель» отмечает аффикс целью крафта, дальше его ведут шаги и план.</value>
   </data>
   <data name="Upgrade_MetricTotal" xml:space="preserve">
     <value>Весь</value>
@@ -1536,8 +1536,17 @@
   <data name="Upgrade_MetricElemental" xml:space="preserve">
     <value>Стихии</value>
   </data>
+  <data name="Upgrade_MetricCritical" xml:space="preserve">
+    <value>С критом</value>
+  </data>
   <data name="Upgrade_MetricTip" xml:space="preserve">
-    <value>Какой урон считать: весь, только физический или только стихийный</value>
+    <value>Какой урон считать: весь, только физический, только стихийный или весь с критом оружия (шанс крита оружия, бонус +100% и моды оружия на бонус)</value>
+  </data>
+  <data name="Upgrade_Character" xml:space="preserve">
+    <value>Урон персонажа</value>
+  </data>
+  <data name="Upgrade_CharacterTip" xml:space="preserve">
+    <value>Добавить глобальные моды оружия, которых нет в его тултипе: % к стихийному урону атак, % к урону огнём, холодом, молнией, «Gain % of Damage as Extra». Считается так, будто других модификаторов у персонажа нет, поэтому это грубая оценка: с пассивками прирост от них меньше.</value>
   </data>
   <data name="Upgrade_Current" xml:space="preserve">
     <value>Сейчас {0:0} DPS</value>
@@ -1547,6 +1556,21 @@
   </data>
   <data name="Upgrade_Nothing" xml:space="preserve">
     <value> · аффиксов, которые подняли бы его, на этом уровне предмета нет</value>
+  </data>
+  <data name="Upgrade_Corrupted" xml:space="preserve">
+    <value> · предмет осквернён (Corrupted): менять его нельзя</value>
+  </data>
+  <data name="Upgrade_Ceiling" xml:space="preserve">
+    <value>Потолок на этом уровне предмета: {0:0} DPS — {1}</value>
+  </data>
+  <data name="Upgrade_Quality" xml:space="preserve">
+    <value>Качество {0:0}% → 20%: {1} × Blacksmith's Whetstone, +{2:0} DPS</value>
+  </data>
+  <data name="Upgrade_Runes" xml:space="preserve">
+    <value>Руна в пустое гнездо: {0}</value>
+  </data>
+  <data name="Upgrade_Rune" xml:space="preserve">
+    <value>{0} +{1:0}</value>
   </data>
   <data name="Upgrade_Gain" xml:space="preserve">
     <value>+{0:0} / +{1:0}</value>
@@ -1560,14 +1584,20 @@
   <data name="Upgrade_Desecrated" xml:space="preserve">
     <value>осквернение</value>
   </data>
+  <data name="Upgrade_Unrevealed" xml:space="preserve">
+    <value>нераскрытый осквернённый мод</value>
+  </data>
   <data name="Upgrade_FreePrefix" xml:space="preserve">
     <value>свободный префикс</value>
   </data>
   <data name="Upgrade_FreeSuffix" xml:space="preserve">
     <value>свободный суффикс</value>
   </data>
-  <data name="Upgrade_ExaltChance" xml:space="preserve">
-    <value> · {0:0.#}% за Exalted Orb</value>
+  <data name="Upgrade_Essence" xml:space="preserve">
+    <value>эссенцией: магический предмет станет редким</value>
+  </data>
+  <data name="Upgrade_PerfectEssence" xml:space="preserve">
+    <value>заменит случайный мод из {0}, прирост — в среднем</value>
   </data>
   <data name="Upgrade_BetterTier" xml:space="preserve">
     <value>тир выше, вместо «{0}» (T{1})</value>
@@ -1576,10 +1606,34 @@
     <value>вместо «{0}»: та же группа модов</value>
   </data>
   <data name="Upgrade_ReplacePrefix" xml:space="preserve">
-    <value>вместо «{0}»: префиксы заняты, Annul снимает случайный мод</value>
+    <value>вместо «{0}»: префиксы заняты</value>
   </data>
   <data name="Upgrade_ReplaceSuffix" xml:space="preserve">
-    <value>вместо «{0}»: суффиксы заняты, Annul снимает случайный мод</value>
+    <value>вместо «{0}»: суффиксы заняты</value>
+  </data>
+  <data name="Upgrade_ReplaceAnyPrefix" xml:space="preserve">
+    <value>префиксы заняты, вместо любого из: {0}</value>
+  </data>
+  <data name="Upgrade_ReplaceAnySuffix" xml:space="preserve">
+    <value>суффиксы заняты, вместо любого из: {0}</value>
+  </data>
+  <data name="Upgrade_Annul" xml:space="preserve">
+    <value>Annul снимет нужный: {0} из {1}, с {3}: {0} из {2}</value>
+  </data>
+  <data name="Upgrade_Odds" xml:space="preserve">
+    <value>{0}: {1:0.#}% этот мод, {3:0.#}% T{2}</value>
+  </data>
+  <data name="Upgrade_OrbOdds" xml:space="preserve">
+    <value>, {0}: {1:0.#}%</value>
+  </data>
+  <data name="Upgrade_PerHit" xml:space="preserve">
+    <value>, в среднем за попадание +{0:0}</value>
+  </data>
+  <data name="Upgrade_OrEssence" xml:space="preserve">
+    <value>или {0}</value>
+  </data>
+  <data name="Upgrade_TotalChange" xml:space="preserve">
+    <value>весь DPS {0:+0;−0;0}</value>
   </data>
   <data name="Upgrade_TargetTip" xml:space="preserve">
     <value>Отметить аффикс целью крафта</value>
