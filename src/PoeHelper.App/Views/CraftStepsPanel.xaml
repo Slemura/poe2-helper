@@ -126,10 +126,16 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                    <TextBlock controls:RichText.Parts="{Binding Cost}" FontSize="13" Foreground="{DynamicResource MaterialDesign.Brush.Primary}" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{Binding Detail}" FontSize="13" Opacity="0.6" TextWrapping="Wrap"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock TextWrapping="Wrap">
+                                        <Run Text="{Binding Label, Mode=OneWay}" FontWeight="SemiBold"/>
+                                        <Run Text="{Binding Note, Mode=OneWay}" FontSize="13" Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"/>
+                                    </TextBlock>
+                                    <TextBlock controls:RichText.Parts="{Binding Cost}" Visibility="{Binding CostVisibility}" FontSize="13"
+                                               Foreground="{DynamicResource MaterialDesign.Brush.Primary}" TextWrapping="Wrap"/>
+                                    <!-- One line; the whole text in the tooltip -->
+                                    <TextBlock Text="{Binding Detail}" Visibility="{Binding DetailVisibility}" ToolTip="{Binding Detail}" FontSize="13"
+                                               Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Text="{Binding Warning, StringFormat=⚠ {0}}" Visibility="{Binding WarningVisibility}"
                                                FontSize="13" Foreground="#FFB74D" TextWrapping="Wrap"/>
                                 </StackPanel>

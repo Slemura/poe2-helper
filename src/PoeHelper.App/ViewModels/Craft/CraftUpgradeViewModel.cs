@@ -2,8 +2,6 @@ using System.Windows;
 
 namespace PoeHelper.App.ViewModels.Craft;
 
-public sealed record UpgradeRow(string Label, string Detail, string Gain, string Ladder, bool CanTarget);
-
 // Which affix raises the weapon's damage per second the most; a row becomes a craft target in one click.
 public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalogViewModel catalog) : ObservableObject
 {
@@ -20,16 +18,17 @@ public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalog
     private IReadOnlyList<UpgradeRow> _rows = [];
 
     [ObservableProperty]
-    private string _summary = "";
+    private IReadOnlyList<UpgradeTile> _tiles = [];
 
+    // Why there is nothing to suggest (corrupted, no better affix), else empty.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ExtrasVisibility))]
-    private string _extras = "";
+    [NotifyPropertyChangedFor(nameof(NoteVisibility))]
+    private string _note = "";
 
     // The largest average gain, for the section's tab; null when the item is not an attack weapon.
     public string? Best { get; private set; }
 
-    public Visibility ExtrasVisibility => Extras.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility NoteVisibility => Note.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
 
     public void Show(CraftAnalysis? analysis)
     {
@@ -58,8 +57,8 @@ public sealed partial class CraftUpgradeViewModel(CraftState state, AffixCatalog
             return;
         }
         Best = report.Options.Count > 0 ? UiText.Format(Strings.Upgrade_Best, report.Options[0].AverageGain) : "";
-        Summary = UpgradeRowFactory.Summary(report);
-        Extras = UpgradeRowFactory.Extras(report);
+        Tiles = UpgradeRowFactory.Tiles(report);
+        Note = UpgradeRowFactory.Note(report);
         Rows = report.Options.Take(MaxRows).Select(o => UpgradeRowFactory.Row(o, metric, targets)).ToList();
     }
 }
