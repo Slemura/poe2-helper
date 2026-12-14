@@ -1095,7 +1095,7 @@
     <value> · магический предмет станет редким</value>
   </data>
   <data name="Steps_MarkTargets" xml:space="preserve">
-    <value>Отметьте цели в каталоге справа (колонка «Цель») — посчитаю шанс получить их каждой валютой. Пока — самые вероятные исходы.</value>
+    <value>Отметьте цели на вкладке «Цели» (колонка «Цель») — посчитаю шанс получить их каждой валютой. Пока — самые вероятные исходы.</value>
   </data>
   <data name="Steps_MissRisk" xml:space="preserve">
     <value> (снимет цель с шансом {0})</value>
@@ -1150,9 +1150,6 @@
   </data>
   <data name="Steps_Risk" xml:space="preserve">
     <value>риск {0}</value>
-  </data>
-  <data name="Steps_Title" xml:space="preserve">
-    <value>Следующий шаг</value>
   </data>
   <data name="Steps_ToHitOnAverage" xml:space="preserve">
     <value> до попадания в среднем</value>
@@ -1255,23 +1252,11 @@
   <data name="Sandbox_StageDone" xml:space="preserve">
     <value>Этап {0} выполнен: {1}</value>
   </data>
-  <data name="Steps_HideTables" xml:space="preserve">
-    <value>Скрыть таблицы</value>
-  </data>
-  <data name="Steps_ShowTables" xml:space="preserve">
-    <value>Показать таблицы</value>
-  </data>
-  <data name="Steps_TablesTip" xml:space="preserve">
-    <value>Временно спрятать таблицы префиксов и суффиксов — панель следующего шага займёт их место. Отмеченные цели остаются.</value>
-  </data>
   <data name="Plan_Fold" xml:space="preserve">
     <value>Свернуть</value>
   </data>
   <data name="Plan_Unfold" xml:space="preserve">
     <value>Развернуть</value>
-  </data>
-  <data name="Craft_RowsSplitterTip" xml:space="preserve">
-    <value>Потяните, чтобы поменять высоту таблиц и панели следующего шага; двойной щелчок — поровну</value>
   </data>
   <data name="Plan_CurrentNewBase" xml:space="preserve">
     <value>Этап {0}: раскол попал не на цель — «Выполнить этап» возьмёт новую основу и повторит этапы до раскола включительно.</value>
@@ -1640,5 +1625,26 @@
   </data>
   <data name="Upgrade_Target" xml:space="preserve">
     <value>Цель</value>
+  </data>
+  <data name="Section_Goals" xml:space="preserve">
+    <value>Цели</value>
+  </data>
+  <data name="Section_Steps" xml:space="preserve">
+    <value>Шаги</value>
+  </data>
+  <data name="Section_Dps" xml:space="preserve">
+    <value>DPS</value>
+  </data>
+  <data name="Section_GoalsTip" xml:space="preserve">
+    <value>Каталог аффиксов класса: отметьте цели крафта (колонка «Цель»)</value>
+  </data>
+  <data name="Section_StepsTip" xml:space="preserve">
+    <value>Следующий шаг и план крафта к отмеченным целям</value>
+  </data>
+  <data name="Section_DpsTip" xml:space="preserve">
+    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия</value>
+  </data>
+  <data name="Upgrade_Best" xml:space="preserve">
+    <value>+{0:0}</value>
   </data>
 </root>

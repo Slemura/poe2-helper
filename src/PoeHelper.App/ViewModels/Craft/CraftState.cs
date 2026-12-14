@@ -26,16 +26,6 @@ public sealed partial class CraftState(CraftGoals goals) : ObservableObject
     [ObservableProperty]
     private int _sortIndex;
 
-    // The prefix and suffix tables are hidden for a while (the next-step panel takes their place).
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TablesToggleText))]
-    private bool _tablesHidden;
-
-    public string TablesToggleText => TablesHidden ? Strings.Steps_ShowTables : Strings.Steps_HideTables;
-
-    [RelayCommand]
-    private void ToggleTables() => TablesHidden = !TablesHidden;
-
     [ObservableProperty]
     private string _status = UiText.Format(Strings.Craft_Intro, Strings.Poe2Db_Source);
 

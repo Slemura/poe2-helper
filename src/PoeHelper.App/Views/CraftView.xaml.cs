@@ -44,35 +44,27 @@ public partial class CraftView
     {
         if (e.PropertyName == nameof(CraftState.KindIndex))
             LayoutTables();
-        if (e.PropertyName == nameof(CraftState.TablesHidden))
-            ShowTables();
-    }
-
-    // The prefix and suffix tables can be hidden for a while: the next-step panel takes the whole column.
-    private void ShowTables()
-    {
-        var hidden = Model?.State.TablesHidden == true;
-        var visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
-        (CraftTablesCard.Visibility, CraftRowsSplitter.Visibility) = (visibility, visibility);
-        CraftTablesRow.MinHeight = hidden ? 0 : 120;
-        CraftTablesRow.Height = hidden ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-        CraftRowsGap.Height = new GridLength(hidden ? 0 : 12);
-        CraftStepsRow.Height = new GridLength(1, GridUnitType.Star);
-    }
-
-    private void OnRowsSplitterReset(object sender, MouseButtonEventArgs e)
-    {
-        CraftTablesRow.Height = new GridLength(1, GridUnitType.Star);
-        CraftStepsRow.Height = new GridLength(1, GridUnitType.Star);
     }
 
     private AffixTable TableFor(AffixKind kind) => kind == AffixKind.Prefix ? CraftPrefixTable : CraftSuffixTable;
 
     // A mod of the item shows its ladder in the catalog; a free slot narrows the catalog to its kind (again: all).
+    // The catalog section opens first: its tables are laid out only once they are shown.
     private void OnModClicked(CraftModRow row)
     {
         if (Model is not { } model)
             return;
+        if (model.Sections.Current != CraftSection.Goals)
+        {
+            model.Sections.Select(CraftSection.Goals);
+            Dispatcher.BeginInvoke(() => ShowInCatalog(model, row), DispatcherPriority.Loaded);
+            return;
+        }
+        ShowInCatalog(model, row);
+    }
+
+    private void ShowInCatalog(CraftViewModel model, CraftModRow row)
+    {
         var state = model.State;
         var kind = row.Kind == AffixKind.Prefix ? "prefix" : "suffix";
         if (row.IsEmpty)

@@ -21,6 +21,8 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     // A class picked by hand: logged with the time until the tab is drawn.
     private System.Diagnostics.Stopwatch? _switch;
     private bool _settingPage;
+    // A new item opens the section that fits it: the steps when it has targets, else the catalog to pick them.
+    private bool _newItem;
 
     [ObservableProperty]
     private ModPage? _selectedPage;
@@ -59,6 +61,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     public CraftPricing Pricing => _pricing;
     public CraftSandboxViewModel Sandbox { get; }
     public CraftUpgradeViewModel Upgrade { get; }
+    public CraftSections Sections { get; } = new();
 
     public double? ItemWidth => _settings.CraftItemWidth;
 
@@ -98,6 +101,7 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
     {
         Sandbox.Reset();
         State.Item = item;
+        _newItem = true;
         _untranslated = russian ? item : null;
         _settingPage = true;
         SelectedPage = page;
@@ -227,6 +231,13 @@ public sealed partial class CraftViewModel : ObservableObject, ICraftItemInbox
             _pricing.IconsMissing = false;
         Item.Show(analysis, Sandbox.Previous);
         Upgrade.Show(analysis);
+        var targets = State.Pool is { } pool ? State.Goals.Targets(pool.Page).Count : 0;
+        Sections.Update(targets, Upgrade.Best);
+        if (_newItem && analysis != null)
+        {
+            _newItem = false;
+            Sections.Select(targets > 0 ? CraftSection.Steps : CraftSection.Goals);
+        }
         if (what == CraftRefresh.All)
             Sandbox.Show();
         var item = watch.ElapsedMilliseconds;
