@@ -579,4 +579,6 @@ public static class Strings
     public static string Upgrade_Instead => Get(nameof(Upgrade_Instead));
     public static string Upgrade_GainHeader => Get(nameof(Upgrade_GainHeader));
     public static string Upgrade_DetailsTip => Get(nameof(Upgrade_DetailsTip));
+    public static string Upgrade_NeedItem => Get(nameof(Upgrade_NeedItem));
+    public static string Upgrade_NeedWeaponText => Get(nameof(Upgrade_NeedWeaponText));
 }
