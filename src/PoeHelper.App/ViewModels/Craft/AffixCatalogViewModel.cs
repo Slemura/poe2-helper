@@ -115,7 +115,8 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
         rows.AddRange(pool.Essence
             .GroupBy(m => (m.Kind, m.Template, m.PerfectEssence))
             .Where(g => g.Any(SearchOk))
-            .Select(g => EssenceRow(g.OrderBy(m => m.Level).ToList(), ilvl, normalLadders.GetValueOrDefault((g.Key.Kind, g.Key.Template)), targets)));
+            .Select(g => EssenceRow(g.OrderBy(m => m.Level).ToList(), ilvl, normalLadders.GetValueOrDefault((g.Key.Kind, g.Key.Template)), targets,
+                blocked, full, analysis)));
 
         rows.AddRange(pool.Others.GroupBy(m => (m.Category, m.LadderKey))
             .Where(g => g.Any(SearchOk))
