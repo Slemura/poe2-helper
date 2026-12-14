@@ -107,6 +107,8 @@
                              materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
                              materialDesign:TextFieldAssist.HasClearButton="True"
                              Padding="8" Text="{Binding State.Search, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="{Binding Catalog.SlotsNote}" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"
+                                           Margin="4,0,0,6" AutomationProperties.AutomationId="CraftSlotsNote"/>
                             </WrapPanel>
                             <Grid x:Name="CraftTables" SizeChanged="OnTablesSizeChanged">
                                 <Grid.ColumnDefinitions>

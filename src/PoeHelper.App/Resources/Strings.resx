@@ -1533,35 +1533,24 @@
   <data name="Upgrade_CharacterTip" xml:space="preserve">
     <value>Добавить глобальные моды оружия, которых нет в его тултипе: % к стихийному урону атак, % к урону огнём, холодом, молнией, «Gain % of Damage as Extra». Считается так, будто других модификаторов у персонажа нет, поэтому это грубая оценка: с пассивками прирост от них меньше.</value>
   </data>
-  <data name="Upgrade_Current" xml:space="preserve">
-    <value>Сейчас {0:0} DPS</value>
-  </data>
-  <data name="Upgrade_Divine" xml:space="preserve">
-    <value> · Divine до {0:0} при лучших роллах</value>
-  </data>
   <data name="Upgrade_Nothing" xml:space="preserve">
-    <value> · аффиксов, которые подняли бы его, на этом уровне предмета нет</value>
+    <value>Аффиксов, которые подняли бы урон, на этом уровне предмета нет</value>
   </data>
   <data name="Upgrade_Corrupted" xml:space="preserve">
-    <value> · предмет осквернён (Corrupted): менять его нельзя</value>
-  </data>
-  <data name="Upgrade_Ceiling" xml:space="preserve">
-    <value>Потолок на этом уровне предмета: {0:0} DPS — {1}</value>
+    <value>Предмет осквернён (Corrupted): менять его нельзя</value>
   </data>
   <data name="Upgrade_Quality" xml:space="preserve">
     <value>Качество {0:0}% → 20%: {1} × Blacksmith's Whetstone, +{2:0} DPS</value>
   </data>
   <data name="Upgrade_Runes" xml:space="preserve">
-    <value>Руны в гнездо (прирост — если гнездо свободно): {0}</value>
+    <value>Руна в гнездо (прирост — если гнездо свободно):
+{0}</value>
   </data>
   <data name="Upgrade_Rune" xml:space="preserve">
     <value>{0} +{1:0}</value>
   </data>
   <data name="Upgrade_Gain" xml:space="preserve">
     <value>+{0:0} / +{1:0}</value>
-  </data>
-  <data name="Upgrade_GainLabel" xml:space="preserve">
-    <value>DPS ср. / макс.</value>
   </data>
   <data name="Upgrade_Tier" xml:space="preserve">
     <value> · T{0}</value>
@@ -1646,5 +1635,72 @@
   </data>
   <data name="Upgrade_Best" xml:space="preserve">
     <value>+{0:0}</value>
+  </data>
+  <data name="Affix_NoteFromIlvl" xml:space="preserve">
+    <value>от ilvl {0}</value>
+  </data>
+  <data name="Affix_NoteFromModLevel" xml:space="preserve">
+    <value>от уровня мода {0}</value>
+  </data>
+  <data name="Affix_NoteOnItem" xml:space="preserve">
+    <value>на предмете T{0}</value>
+  </data>
+  <data name="Affix_NoteFamilyTaken" xml:space="preserve">
+    <value>группа занята</value>
+  </data>
+  <data name="Affix_NoteBothFull" xml:space="preserve">
+    <value>Префиксы и суффиксы заняты: сферы не добавят новый мод, шанс не считается</value>
+  </data>
+  <data name="Affix_NotePrefixesFull" xml:space="preserve">
+    <value>Префиксы заняты: сферы не добавят новый префикс, шанс для них не считается</value>
+  </data>
+  <data name="Affix_NoteSuffixesFull" xml:space="preserve">
+    <value>Суффиксы заняты: сферы не добавят новый суффикс, шанс для них не считается</value>
+  </data>
+  <data name="Upgrade_TileCurrent" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="Upgrade_TileCurrentTip" xml:space="preserve">
+    <value>Урон в секунду предмета сейчас, как на трейде: средний урон × атаки в секунду</value>
+  </data>
+  <data name="Upgrade_TileDivine" xml:space="preserve">
+    <value>Divine</value>
+  </data>
+  <data name="Upgrade_TileDivineTip" xml:space="preserve">
+    <value>Если Divine Orb выкинет лучшие роллы всех модов (кроме фрактурных)</value>
+  </data>
+  <data name="Upgrade_TileCeiling" xml:space="preserve">
+    <value>Потолок</value>
+  </data>
+  <data name="Upgrade_TileCeilingTip" xml:space="preserve">
+    <value>Лучшие аффиксы на этом уровне предмета, 3 + 3 вокруг фрактурных, средние роллы:
+{0}</value>
+  </data>
+  <data name="Upgrade_TileQuality" xml:space="preserve">
+    <value>Качество</value>
+  </data>
+  <data name="Upgrade_TileRune" xml:space="preserve">
+    <value>Руна</value>
+  </data>
+  <data name="Upgrade_TileDps" xml:space="preserve">
+    <value>{0:0}</value>
+  </data>
+  <data name="Upgrade_OddsShort" xml:space="preserve">
+    <value>{0} {1:0.#}%</value>
+  </data>
+  <data name="Upgrade_EssenceShort" xml:space="preserve">
+    <value>эссенцией</value>
+  </data>
+  <data name="Upgrade_AnyOf" xml:space="preserve">
+    <value>вместо любого из {0}</value>
+  </data>
+  <data name="Upgrade_Instead" xml:space="preserve">
+    <value>вместо {0} (T{1})</value>
+  </data>
+  <data name="Upgrade_GainHeader" xml:space="preserve">
+    <value>Прирост DPS: ср. / макс.</value>
+  </data>
+  <data name="Upgrade_DetailsTip" xml:space="preserve">
+    <value>Подробнее: что заменить, шанс Annul, шанс тира и Greater/Perfect-сферы</value>
   </data>
 </root>
