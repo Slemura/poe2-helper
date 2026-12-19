@@ -16,35 +16,17 @@
                       ItemsSource="{Binding Pages}" SelectedValuePath="Page" SelectedValue="{Binding SelectedPage}"/>
             <TextBox x:Name="CraftIlvlBox" Width="130" Margin="12,0,0,0" Style="{StaticResource MaterialDesignOutlinedTextBox}"
                      materialDesign:HintAssist.Hint="{x:Static res:Strings.Craft_IlvlHint}" Padding="10,8" Text="{Binding State.IlvlText, UpdateSourceTrigger=PropertyChanged}"/>
-            <ListBox x:Name="CraftKindBox" Margin="12,0,0,0" Style="{StaticResource MaterialDesignToolToggleListBox}"
-                     VerticalAlignment="Center" SelectedIndex="{Binding State.KindIndex}">
-                <ListBoxItem Content="{x:Static res:Strings.Ui_All}" Tag="all" Padding="12,8"/>
-                <ListBoxItem Content="{x:Static res:Strings.Craft_Prefixes}" Tag="prefix" Padding="12,8"/>
-                <ListBoxItem Content="{x:Static res:Strings.Craft_Suffixes}" Tag="suffix" Padding="12,8"/>
-            </ListBox>
-            <ListBox x:Name="CraftSourceBox" Margin="12,0,0,0" Style="{StaticResource MaterialDesignToolToggleListBox}"
-                     VerticalAlignment="Center" SelectedIndex="{Binding State.SourceIndex}"
-                     ToolTip="{x:Static res:Strings.Craft_SourceTip}">
-                <ListBoxItem Content="{x:Static res:Strings.Craft_AllSources}" Tag="all" Padding="12,8"/>
-                <ListBoxItem Content="{x:Static res:Strings.Craft_SourceOrbs}" Tag="orbs" Padding="12,8"/>
-                <ListBoxItem Content="{x:Static res:Strings.Craft_SourceDesecration}" Tag="desecration" Padding="12,8"/>
-                <ListBoxItem Content="{x:Static res:Strings.Craft_SourceEssences}" Tag="essence" Padding="12,8"/>
-            </ListBox>
-            <TextBox x:Name="CraftSearch" Width="220" Margin="12,0,0,0" Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                     materialDesign:HintAssist.Hint="{x:Static res:Strings.Craft_SearchHint}"
-                     materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
-                     materialDesign:TextFieldAssist.HasClearButton="True"
-                     Padding="8" Text="{Binding State.Search, UpdateSourceTrigger=PropertyChanged}"/>
-            <Button x:Name="CraftRefreshData" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource MaterialDesignOutlinedButton}"
+        </WrapPanel>
+        <!-- One line of status (the whole text in its tooltip) and the rarely needed data refresh -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <Button x:Name="CraftRefreshData" DockPanel.Dock="Left" Style="{StaticResource MaterialDesignIconButton}" Width="28" Height="28"
                     Command="{Binding RefreshDataCommand}" ToolTip="{x:Static res:Strings.Craft_RefreshDataTip}"
                     AutomationProperties.AutomationId="CraftRefreshData">
-                <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Refresh" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                    <TextBlock Text="{x:Static res:Strings.Craft_RefreshData}" VerticalAlignment="Center"/>
-                </StackPanel>
+                <materialDesign:PackIcon Kind="Refresh" Width="16" Height="16"/>
             </Button>
-        </WrapPanel>
-        <TextBlock x:Name="CraftStatus" Text="{Binding State.Status}" DockPanel.Dock="Bottom" Style="{StaticResource Muted}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+            <TextBlock x:Name="CraftStatus" Text="{Binding State.Status}" ToolTip="{Binding State.Status}" Style="{StaticResource Muted}" FontSize="13"
+                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="6,0,0,0"/>
+        </DockPanel>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="CraftItemColumn" Width="0.28*" MinWidth="360" MaxWidth="640"/>
@@ -79,56 +61,78 @@
             <views:CraftItemPanel x:Name="ItemPanel"/>
 
 
-            <Grid Grid.Column="2">
-            <Grid.RowDefinitions>
-                <RowDefinition x:Name="CraftTablesRow" Height="*" MinHeight="120"/>
-                <RowDefinition x:Name="CraftRowsGap" Height="12"/>
-                <RowDefinition x:Name="CraftStepsRow" Height="*" MinHeight="160"/>
-            </Grid.RowDefinitions>
-            <materialDesign:Card x:Name="CraftTablesCard" UniformCornerRadius="12" Padding="8">
-                <Grid x:Name="CraftTables" SizeChanged="OnTablesSizeChanged">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="10"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="0"/>
-                        <RowDefinition Height="0"/>
-                    </Grid.RowDefinitions>
-                    <controls:AffixTable x:Name="CraftPrefixTable" Title="{x:Static res:Strings.Ui_PrefixesCaps}" ItemsSource="{Binding Catalog.PrefixRows}"
-                                      Accent="{StaticResource PrefixBrush}" Fill="{StaticResource PrefixFill}"/>
-                    <controls:AffixTable x:Name="CraftSuffixTable" Grid.Column="2" Title="{x:Static res:Strings.Ui_SuffixesCaps}" ItemsSource="{Binding Catalog.SuffixRows}"
-                                      Accent="{StaticResource SuffixBrush}" Fill="{StaticResource SuffixFill}"/>
+            <DockPanel Grid.Column="2">
+                <ListBox x:Name="CraftSections" DockPanel.Dock="Top" Style="{StaticResource SectionTabs}" Margin="0,0,0,8"
+                         SelectedIndex="{Binding Sections.Index}" AutomationProperties.AutomationId="CraftSections">
+                    <ListBoxItem AutomationProperties.AutomationId="CraftSectionGoals" ToolTip="{x:Static res:Strings.Section_GoalsTip}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Section_Goals}"/>
+                            <Border Style="{StaticResource Badge}" Tag="{Binding Sections.GoalsBadge}">
+                                <TextBlock Text="{Binding Sections.GoalsBadge}"/>
+                            </Border>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem AutomationProperties.AutomationId="CraftSectionSteps" ToolTip="{x:Static res:Strings.Section_StepsTip}">
+                        <TextBlock Text="{x:Static res:Strings.Section_Steps}"/>
+                    </ListBoxItem>
+                    <ListBoxItem AutomationProperties.AutomationId="CraftSectionDps" ToolTip="{x:Static res:Strings.Section_DpsTip}"
+                                 Visibility="{Binding Sections.DpsTab}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static res:Strings.Section_Dps}"/>
+                            <Border Style="{StaticResource Badge}" Tag="{Binding Sections.DpsBadge}">
+                                <TextBlock Text="{Binding Sections.DpsBadge}" Foreground="{StaticResource GainBrush}"/>
+                            </Border>
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+                <Grid>
+                    <materialDesign:Card x:Name="CraftTablesCard" UniformCornerRadius="12" Padding="8" Visibility="{Binding Sections.GoalsVisibility}">
+                        <DockPanel>
+                            <WrapPanel DockPanel.Dock="Top" Margin="4,2,0,2">
+                    <ListBox x:Name="CraftKindBox" Margin="0,0,12,6" Style="{StaticResource MaterialDesignToolToggleListBox}"
+                             VerticalAlignment="Center" SelectedIndex="{Binding State.KindIndex}">
+                        <ListBoxItem Content="{x:Static res:Strings.Ui_All}" Tag="all" Padding="10,5"/>
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_Prefixes}" Tag="prefix" Padding="10,5"/>
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_Suffixes}" Tag="suffix" Padding="10,5"/>
+                    </ListBox>
+                    <ListBox x:Name="CraftSourceBox" Margin="0,0,12,6" Style="{StaticResource MaterialDesignToolToggleListBox}"
+                             VerticalAlignment="Center" SelectedIndex="{Binding State.SourceIndex}"
+                             ToolTip="{x:Static res:Strings.Craft_SourceTip}">
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_AllSources}" Tag="all" Padding="10,5"/>
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_SourceOrbs}" Tag="orbs" Padding="10,5"/>
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_SourceDesecration}" Tag="desecration" Padding="10,5"/>
+                        <ListBoxItem Content="{x:Static res:Strings.Craft_SourceEssences}" Tag="essence" Padding="10,5"/>
+                    </ListBox>
+                    <TextBox x:Name="CraftSearch" Width="220" Margin="0,0,12,6" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             materialDesign:HintAssist.Hint="{x:Static res:Strings.Craft_SearchHint}"
+                             materialDesign:TextFieldAssist.HasLeadingIcon="True" materialDesign:TextFieldAssist.LeadingIcon="Magnify"
+                             materialDesign:TextFieldAssist.HasClearButton="True"
+                             Padding="8" Text="{Binding State.Search, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="{Binding Catalog.SlotsNote}" Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"
+                                           Margin="4,0,0,6" AutomationProperties.AutomationId="CraftSlotsNote"/>
+                            </WrapPanel>
+                            <Grid x:Name="CraftTables" SizeChanged="OnTablesSizeChanged">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="0"/>
+                                    <RowDefinition Height="0"/>
+                                </Grid.RowDefinitions>
+                                <controls:AffixTable x:Name="CraftPrefixTable" Title="{x:Static res:Strings.Ui_PrefixesCaps}" ItemsSource="{Binding Catalog.PrefixRows}"
+                                                  Accent="{StaticResource PrefixBrush}" Fill="{StaticResource PrefixFill}"/>
+                                <controls:AffixTable x:Name="CraftSuffixTable" Grid.Column="2" Title="{x:Static res:Strings.Ui_SuffixesCaps}" ItemsSource="{Binding Catalog.SuffixRows}"
+                                                  Accent="{StaticResource SuffixBrush}" Fill="{StaticResource SuffixFill}"/>
+                            </Grid>
+                        </DockPanel>
+                    </materialDesign:Card>
+                    <views:CraftStepsPanel Visibility="{Binding Sections.StepsVisibility}"/>
+                    <views:CraftUpgradePanel Visibility="{Binding Sections.DpsVisibility}"/>
                 </Grid>
-            </materialDesign:Card>
-
-            <GridSplitter x:Name="CraftRowsSplitter" Grid.Row="1" Height="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                          ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" Focusable="False"
-                          MouseDoubleClick="OnRowsSplitterReset" ToolTip="{x:Static res:Strings.Craft_RowsSplitterTip}">
-                <GridSplitter.Template>
-                    <ControlTemplate TargetType="GridSplitter">
-                        <Border Background="Transparent">
-                            <Border x:Name="Grip" Height="3" Width="48" CornerRadius="1.5" HorizontalAlignment="Center"
-                                    Background="{DynamicResource MaterialDesign.Brush.Foreground}" Opacity="0.15"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Grip" Property="Opacity" Value="0.5"/>
-                                <Setter TargetName="Grip" Property="Width" Value="96"/>
-                            </Trigger>
-                            <Trigger Property="IsDragging" Value="True">
-                                <Setter TargetName="Grip" Property="Opacity" Value="0.7"/>
-                                <Setter TargetName="Grip" Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </GridSplitter.Template>
-            </GridSplitter>
-
-            <views:CraftStepsPanel Grid.Row="2"/>
-            </Grid>
+            </DockPanel>
         </Grid>
     </DockPanel>
 </UserControl>

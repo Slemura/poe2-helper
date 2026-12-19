@@ -15,6 +15,9 @@ public sealed record CraftItem(
         @"^\{ (?:(?<origin>Crafted|Desecrated|Fractured) )?(?<kind>Prefix|Suffix) Modifier(?: ""(?<name>[^""]+)"")?(?: \(Tier: (?<tier>\d+)\))?(?: — (?<tags>.+?))? \}$",
         RegexOptions.Compiled);
 
+    // Attack weapons only; kept as copied (with the mods it showed) when the sandbox changes the mods.
+    public WeaponProperties? Weapon { get; init; }
+
     // null: not an item with affixes (currency, gem...).
     public static CraftItem? Parse(string text)
     {
@@ -62,7 +65,10 @@ public sealed record CraftItem(
                     values));
             }
         }
-        return new CraftItem(itemClass, rarity, name, baseType, ilvl, armour, evasion, es, corrupted, mods);
+        return new CraftItem(itemClass, rarity, name, baseType, ilvl, armour, evasion, es, corrupted, mods)
+        {
+            Weapon = WeaponProperties.Parse(lines, mods),
+        };
     }
 
     // Only Ctrl+Alt+C adds "{ ... Modifier }" headers.

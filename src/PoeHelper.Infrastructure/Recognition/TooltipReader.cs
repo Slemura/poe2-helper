@@ -30,6 +30,7 @@ public sealed class ReadTimings
 public sealed class TooltipReader(HeaderOcr ocr)
 {
     private const double BaseHeight = 2160;
+    private const int GemNameMargin4K = 12;
 
     // Corpus (4K): headers of inventory items are 170-1470 px above the cursor and up to ~1800 px to the side.
     // For ground items the cursor is on the label and the tooltip may be beside or below it, so search the full height.
@@ -82,6 +83,19 @@ public sealed class TooltipReader(HeaderOcr ocr)
         if (image.Width == 0 || image.Height == 0)
             return Done(null);
 
+        var localX = cursorX - area.Left;
+        var localY = cursorY - area.Top;
+        var gem = GemHeaderFinder.Find(image, scale).MinBy(g => g.Header.DistanceTo(localX, localY));
+        if (gem != null)
+        {
+            t.Filter = Lap();
+            t.Candidates = t.Accepted = 1;
+            var margin = (int)Math.Round(GemNameMargin4K * scale);
+            var name = ScreenRect.FromEdges(gem.Name.Left - margin, gem.Name.Top - margin, gem.Name.Right + margin, gem.Name.Bottom + margin);
+            return await RecognizeAsync(gem.Header, name, "Gem", singleLine: true,
+                scale >= 0.95 ? Preprocess.ColorMask : Preprocess.GrayInverted);
+        }
+
         var lum = image.Luminance(parallel: true);
         t.Lum = Lap();
         var candidates = _detector.Detect(image, lum, scale, allowVirtualTop: area.Top == 0);
@@ -98,25 +112,31 @@ public sealed class TooltipReader(HeaderOcr ocr)
         if (accepted.Count == 0)
             return Done(null);
 
-        var localX = cursorX - area.Left;
-        var localY = cursorY - area.Top;
         var nearest = HeaderSelection.Nearest(accepted, c => c.Candidate.ScreenRect, localX, localY, scale);
-        var rect = nearest.Candidate.ScreenRect.Offset(area.Left, area.Top);
-        var mask = HeaderOcr.Prepare(HeaderOcr.ToBaseScale(image.Crop(nearest.Area), scale), Preprocess.ColorMask);
-        var hash = Hash(mask.Pixels);
+        return await RecognizeAsync(nearest.Candidate.ScreenRect, nearest.Area, HeaderFilter.Classify(nearest.Features).Rarity,
+            HeaderFilter.IsSingleLine(nearest.Candidate, scale));
 
-        // Same banner, same place, same text mask: no OCR needed.
-        if (_last is { } last && last.ScreenRect == rect && last.MaskHash == hash)
+        async Task<TooltipHeader?> RecognizeAsync(ScreenRect localHeader, ScreenRect text, string rarity, bool singleLine,
+            Preprocess mode = Preprocess.ColorMask)
         {
-            t.Ocr = Lap();
-            return Done(last.Header with { FromCache = true });
-        }
+            var rect = localHeader.Offset(area.Left, area.Top);
+            var crop = HeaderOcr.ToBaseScale(image.Crop(text), scale);
+            var mask = HeaderOcr.Prepare(crop, Preprocess.ColorMask);
+            var hash = Hash(mask.Pixels);
 
-        var lines = await ocr.RecognizeAsync(mask, HeaderFilter.IsSingleLine(nearest.Candidate, scale));
-        t.Ocr = Lap();
-        var header = new TooltipHeader(rect, HeaderFilter.Classify(nearest.Features).Rarity, lines, false);
-        _last = (rect, hash, header);
-        return Done(header);
+            // Same banner, same place, same text mask: no OCR needed.
+            if (_last is { } last && last.ScreenRect == rect && last.MaskHash == hash)
+            {
+                t.Ocr = Lap();
+                return Done(last.Header with { FromCache = true });
+            }
+
+            var lines = await ocr.RecognizeAsync(mode == Preprocess.ColorMask ? mask : HeaderOcr.Prepare(crop, mode), singleLine);
+            t.Ocr = Lap();
+            var header = new TooltipHeader(rect, rarity, lines, false);
+            _last = (rect, hash, header);
+            return Done(header);
+        }
 
         TooltipHeader? Done(TooltipHeader? result)
         {

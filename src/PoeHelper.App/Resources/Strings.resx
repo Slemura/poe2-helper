@@ -1095,7 +1095,7 @@
     <value> · магический предмет станет редким</value>
   </data>
   <data name="Steps_MarkTargets" xml:space="preserve">
-    <value>Отметьте цели в каталоге справа (колонка «Цель») — посчитаю шанс получить их каждой валютой. Пока — самые вероятные исходы.</value>
+    <value>Отметьте цели на вкладке «Цели» (колонка «Цель») — посчитаю шанс получить их каждой валютой. Пока — самые вероятные исходы.</value>
   </data>
   <data name="Steps_MissRisk" xml:space="preserve">
     <value> (снимет цель с шансом {0})</value>
@@ -1150,9 +1150,6 @@
   </data>
   <data name="Steps_Risk" xml:space="preserve">
     <value>риск {0}</value>
-  </data>
-  <data name="Steps_Title" xml:space="preserve">
-    <value>Следующий шаг</value>
   </data>
   <data name="Steps_ToHitOnAverage" xml:space="preserve">
     <value> до попадания в среднем</value>
@@ -1255,23 +1252,11 @@
   <data name="Sandbox_StageDone" xml:space="preserve">
     <value>Этап {0} выполнен: {1}</value>
   </data>
-  <data name="Steps_HideTables" xml:space="preserve">
-    <value>Скрыть таблицы</value>
-  </data>
-  <data name="Steps_ShowTables" xml:space="preserve">
-    <value>Показать таблицы</value>
-  </data>
-  <data name="Steps_TablesTip" xml:space="preserve">
-    <value>Временно спрятать таблицы префиксов и суффиксов — панель следующего шага займёт их место. Отмеченные цели остаются.</value>
-  </data>
   <data name="Plan_Fold" xml:space="preserve">
     <value>Свернуть</value>
   </data>
   <data name="Plan_Unfold" xml:space="preserve">
     <value>Развернуть</value>
-  </data>
-  <data name="Craft_RowsSplitterTip" xml:space="preserve">
-    <value>Потяните, чтобы поменять высоту таблиц и панели следующего шага; двойной щелчок — поровну</value>
   </data>
   <data name="Plan_CurrentNewBase" xml:space="preserve">
     <value>Этап {0}: раскол попал не на цель — «Выполнить этап» возьмёт новую основу и повторит этапы до раскола включительно.</value>
@@ -1520,5 +1505,208 @@
   </data>
   <data name="Levelling_HintUnlock" xml:space="preserve">
     <value>Следующие тиры модов — с ур. предмета {0} ({1} шт.), первая зона: {2}</value>
+  </data>
+  <data name="Upgrade_Title" xml:space="preserve">
+    <value>Улучшение DPS</value>
+  </data>
+  <data name="Upgrade_Hint" xml:space="preserve">
+    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия с учётом того, что на нём уже есть: флэт умножается на % физического урона и качество, скорость атаки — на весь урон. Считается урон самого оружия, как на трейде: средний урон × атаки в секунду. Тир — лучший, что доступен на уровне предмета; прирост — при среднем и при максимальном ролле. Цели крафта не предлагаются к замене. «Цель» отмечает аффикс целью крафта, дальше его ведут шаги и план.</value>
+  </data>
+  <data name="Upgrade_MetricTotal" xml:space="preserve">
+    <value>Весь</value>
+  </data>
+  <data name="Upgrade_MetricPhysical" xml:space="preserve">
+    <value>Физ.</value>
+  </data>
+  <data name="Upgrade_MetricElemental" xml:space="preserve">
+    <value>Стихии</value>
+  </data>
+  <data name="Upgrade_MetricCritical" xml:space="preserve">
+    <value>С критом</value>
+  </data>
+  <data name="Upgrade_MetricTip" xml:space="preserve">
+    <value>Какой урон считать: весь, только физический, только стихийный или весь с критом оружия (шанс крита оружия, бонус +100% и моды оружия на бонус)</value>
+  </data>
+  <data name="Upgrade_Character" xml:space="preserve">
+    <value>Урон персонажа</value>
+  </data>
+  <data name="Upgrade_CharacterTip" xml:space="preserve">
+    <value>Добавить глобальные моды оружия, которых нет в его тултипе: % к стихийному урону атак, % к урону огнём, холодом, молнией, «Gain % of Damage as Extra». Считается так, будто других модификаторов у персонажа нет, поэтому это грубая оценка: с пассивками прирост от них меньше.</value>
+  </data>
+  <data name="Upgrade_Nothing" xml:space="preserve">
+    <value>Аффиксов, которые подняли бы урон, на этом уровне предмета нет</value>
+  </data>
+  <data name="Upgrade_Corrupted" xml:space="preserve">
+    <value>Предмет осквернён (Corrupted): менять его нельзя</value>
+  </data>
+  <data name="Upgrade_Quality" xml:space="preserve">
+    <value>Качество {0:0}% → 20%: {1} × Blacksmith's Whetstone, +{2:0} DPS</value>
+  </data>
+  <data name="Upgrade_Runes" xml:space="preserve">
+    <value>Руна в гнездо (прирост — если гнездо свободно):
+{0}</value>
+  </data>
+  <data name="Upgrade_Rune" xml:space="preserve">
+    <value>{0} +{1:0}</value>
+  </data>
+  <data name="Upgrade_Gain" xml:space="preserve">
+    <value>+{0:0} / +{1:0}</value>
+  </data>
+  <data name="Upgrade_Tier" xml:space="preserve">
+    <value> · T{0}</value>
+  </data>
+  <data name="Upgrade_Desecrated" xml:space="preserve">
+    <value>осквернение</value>
+  </data>
+  <data name="Upgrade_Unrevealed" xml:space="preserve">
+    <value>нераскрытый осквернённый мод</value>
+  </data>
+  <data name="Upgrade_FreePrefix" xml:space="preserve">
+    <value>свободный префикс</value>
+  </data>
+  <data name="Upgrade_FreeSuffix" xml:space="preserve">
+    <value>свободный суффикс</value>
+  </data>
+  <data name="Upgrade_Essence" xml:space="preserve">
+    <value>эссенцией: магический предмет станет редким</value>
+  </data>
+  <data name="Upgrade_PerfectEssence" xml:space="preserve">
+    <value>заменит случайный мод из {0}, прирост — в среднем</value>
+  </data>
+  <data name="Upgrade_BetterTier" xml:space="preserve">
+    <value>тир выше, вместо «{0}» (T{1})</value>
+  </data>
+  <data name="Upgrade_SameFamily" xml:space="preserve">
+    <value>вместо «{0}»: та же группа модов</value>
+  </data>
+  <data name="Upgrade_ReplacePrefix" xml:space="preserve">
+    <value>вместо «{0}»: префиксы заняты</value>
+  </data>
+  <data name="Upgrade_ReplaceSuffix" xml:space="preserve">
+    <value>вместо «{0}»: суффиксы заняты</value>
+  </data>
+  <data name="Upgrade_ReplaceAnyPrefix" xml:space="preserve">
+    <value>префиксы заняты, вместо любого из: {0}</value>
+  </data>
+  <data name="Upgrade_ReplaceAnySuffix" xml:space="preserve">
+    <value>суффиксы заняты, вместо любого из: {0}</value>
+  </data>
+  <data name="Upgrade_Annul" xml:space="preserve">
+    <value>Annul снимет нужный: {0} из {1}, с {3}: {0} из {2}</value>
+  </data>
+  <data name="Upgrade_Odds" xml:space="preserve">
+    <value>{0}: {1:0.#}% этот мод, {3:0.#}% T{2}</value>
+  </data>
+  <data name="Upgrade_OrbOdds" xml:space="preserve">
+    <value>, {0}: {1:0.#}%</value>
+  </data>
+  <data name="Upgrade_PerHit" xml:space="preserve">
+    <value>, в среднем за попадание {0:+0;−0;0}</value>
+  </data>
+  <data name="Upgrade_OrEssence" xml:space="preserve">
+    <value>или {0}</value>
+  </data>
+  <data name="Upgrade_TotalChange" xml:space="preserve">
+    <value>весь DPS {0:+0;−0;0}</value>
+  </data>
+  <data name="Upgrade_TargetTip" xml:space="preserve">
+    <value>Отметить аффикс целью крафта</value>
+  </data>
+  <data name="Upgrade_Target" xml:space="preserve">
+    <value>Цель</value>
+  </data>
+  <data name="Section_Goals" xml:space="preserve">
+    <value>Цели</value>
+  </data>
+  <data name="Section_Steps" xml:space="preserve">
+    <value>Шаги</value>
+  </data>
+  <data name="Section_Dps" xml:space="preserve">
+    <value>DPS</value>
+  </data>
+  <data name="Section_GoalsTip" xml:space="preserve">
+    <value>Каталог аффиксов класса: отметьте цели крафта (колонка «Цель»)</value>
+  </data>
+  <data name="Section_StepsTip" xml:space="preserve">
+    <value>Следующий шаг и план крафта к отмеченным целям</value>
+  </data>
+  <data name="Section_DpsTip" xml:space="preserve">
+    <value>Какой аффикс сильнее всего поднимет урон в секунду оружия</value>
+  </data>
+  <data name="Upgrade_Best" xml:space="preserve">
+    <value>+{0:0}</value>
+  </data>
+  <data name="Affix_NoteFromIlvl" xml:space="preserve">
+    <value>от ilvl {0}</value>
+  </data>
+  <data name="Affix_NoteFromModLevel" xml:space="preserve">
+    <value>от уровня мода {0}</value>
+  </data>
+  <data name="Affix_NoteOnItem" xml:space="preserve">
+    <value>на предмете T{0}</value>
+  </data>
+  <data name="Affix_NoteFamilyTaken" xml:space="preserve">
+    <value>группа занята</value>
+  </data>
+  <data name="Affix_NoteBothFull" xml:space="preserve">
+    <value>Префиксы и суффиксы заняты: сферы не добавят новый мод, шанс не считается</value>
+  </data>
+  <data name="Affix_NotePrefixesFull" xml:space="preserve">
+    <value>Префиксы заняты: сферы не добавят новый префикс, шанс для них не считается</value>
+  </data>
+  <data name="Affix_NoteSuffixesFull" xml:space="preserve">
+    <value>Суффиксы заняты: сферы не добавят новый суффикс, шанс для них не считается</value>
+  </data>
+  <data name="Upgrade_TileCurrent" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="Upgrade_TileCurrentTip" xml:space="preserve">
+    <value>Урон в секунду предмета сейчас, как на трейде: средний урон × атаки в секунду</value>
+  </data>
+  <data name="Upgrade_TileDivine" xml:space="preserve">
+    <value>Divine</value>
+  </data>
+  <data name="Upgrade_TileDivineTip" xml:space="preserve">
+    <value>Если Divine Orb выкинет лучшие роллы всех модов (кроме фрактурных)</value>
+  </data>
+  <data name="Upgrade_TileCeiling" xml:space="preserve">
+    <value>Потолок</value>
+  </data>
+  <data name="Upgrade_TileCeilingTip" xml:space="preserve">
+    <value>Лучшие аффиксы на этом уровне предмета, 3 + 3 вокруг фрактурных, средние роллы:
+{0}</value>
+  </data>
+  <data name="Upgrade_TileQuality" xml:space="preserve">
+    <value>Качество</value>
+  </data>
+  <data name="Upgrade_TileRune" xml:space="preserve">
+    <value>Руна</value>
+  </data>
+  <data name="Upgrade_TileDps" xml:space="preserve">
+    <value>{0:0}</value>
+  </data>
+  <data name="Upgrade_OddsShort" xml:space="preserve">
+    <value>{0} {1:0.#}%</value>
+  </data>
+  <data name="Upgrade_EssenceShort" xml:space="preserve">
+    <value>эссенцией</value>
+  </data>
+  <data name="Upgrade_AnyOf" xml:space="preserve">
+    <value>вместо любого из {0}</value>
+  </data>
+  <data name="Upgrade_Instead" xml:space="preserve">
+    <value>вместо {0} (T{1})</value>
+  </data>
+  <data name="Upgrade_GainHeader" xml:space="preserve">
+    <value>Прирост DPS: ср. / макс.</value>
+  </data>
+  <data name="Upgrade_DetailsTip" xml:space="preserve">
+    <value>Подробнее: что заменить, шанс Annul, шанс тира и Greater/Perfect-сферы</value>
+  </data>
+  <data name="Upgrade_NeedItem" xml:space="preserve">
+    <value>Загрузите оружие: в игре курсор на предмет, Ctrl+Alt+C, затем «Из буфера» — здесь появится, какие аффиксы сильнее всего поднимут DPS.</value>
+  </data>
+  <data name="Upgrade_NeedWeaponText" xml:space="preserve">
+    <value>В тексте предмета нет урона и скорости атаки — скопируйте его в игре через Ctrl+Alt+C.</value>
   </data>
 </root>

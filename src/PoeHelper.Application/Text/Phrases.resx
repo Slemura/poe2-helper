@@ -586,7 +586,7 @@
     <value>Неогранённые камни</value>
   </data>
   <data name="NinjaCategory_LineageSupportGems" xml:space="preserve">
-    <value>Камни линии</value>
+    <value>Династические камни</value>
   </data>
   <data name="NinjaCategory_Essences" xml:space="preserve">
     <value>Эссенции</value>
@@ -614,6 +614,9 @@
   </data>
   <data name="NinjaCategory_Verisium" xml:space="preserve">
     <value>Верисий</value>
+  </data>
+  <data name="NinjaCategory_Forgemarks" xml:space="preserve">
+    <value>Клейма ковки и крови</value>
   </data>
   <data name="NinjaCategory_UniqueWeapons" xml:space="preserve">
     <value>Уникальное оружие</value>
