@@ -64,7 +64,22 @@ public sealed partial class AffixCatalogViewModel : ObservableObject
         SetChanceBars(suffixes);
         PrefixRows = Reuse(PrefixRows, prefixes);
         SuffixRows = Reuse(SuffixRows, suffixes);
+        SlotsNote = SlotsText(analysis);
         _state.Status = StatusText(pool, prefixes.Count, suffixes.Count, ilvl);
+    }
+
+    // Shown once above the tables instead of on every row: orbs cannot add mods of a full side.
+    [ObservableProperty]
+    private string _slotsNote = "";
+
+    private static string SlotsText(CraftAnalysis? analysis)
+    {
+        if (analysis == null || analysis.MaxPrefixes + analysis.MaxSuffixes == 0)
+            return "";
+        var (prefixes, suffixes) = (analysis.Prefixes >= analysis.MaxPrefixes, analysis.Suffixes >= analysis.MaxSuffixes);
+        return prefixes && suffixes ? Strings.Affix_NoteBothFull
+            : prefixes ? Strings.Affix_NotePrefixesFull
+            : suffixes ? Strings.Affix_NoteSuffixesFull : "";
     }
 
     private List<CraftRow> BuildRows(ModPool pool, CraftAnalysis? analysis, int ilvl)

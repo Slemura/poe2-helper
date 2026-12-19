@@ -94,7 +94,9 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     // Item-dependent values: on a new item the row is not recreated but copies them, see CopyFrom and AffixTable.ItemsSource.
     public required AffixKind Kind { get; init; }
     public required string Text { get; set; }
+    // The full description (a tooltip); Note is its short form next to the text: tiers on this item level, on the item.
     public required string Detail { get; set; }
+    public string Note { get; set; } = "";
     public Brush CategoryBrush { get; set; } = Brushes.Transparent;
     public string CategoryLabel { get; set; } = "";
     public string ChanceText { get; set; } = "—";
@@ -172,6 +174,7 @@ public sealed class CraftRow : System.ComponentModel.INotifyPropertyChanged
     {
         Text = other.Text;
         Detail = other.Detail;
+        Note = other.Note;
         CategoryBrush = other.CategoryBrush;
         CategoryLabel = other.CategoryLabel;
         ChanceText = other.ChanceText;
@@ -202,4 +205,8 @@ public sealed record CraftStepRow(string Label, string Detail, IReadOnlyList<Tex
     public Visibility RepeatVisibility => CanApply && Result.Repeatable && HasTargets && Result.Good > 0 ? Visibility.Visible : Visibility.Collapsed;
     public string? Warning => Result.Unavailable == null ? Result.Warning?.Text() : null;
     public Visibility WarningVisibility => Warning != null ? Visibility.Visible : Visibility.Collapsed;
+    // An unavailable step is one line: its name and why.
+    public string Note => Result.Unavailable != null ? Detail : "";
+    public Visibility CostVisibility => Cost.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility DetailVisibility => Result.Unavailable == null && Detail.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 }

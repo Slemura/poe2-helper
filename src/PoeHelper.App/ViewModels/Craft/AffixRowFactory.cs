@@ -31,6 +31,8 @@ public static class AffixRowFactory
             detail += top.Kind == AffixKind.Prefix ? Strings.Affix_NoFreePrefix : Strings.Affix_NoFreeSuffix;
         else if (isBlocked)
             detail += Strings.Affix_FamilyTaken;
+        var range = available.Count == 0 ? UiText.Format(Strings.Affix_NoteFromIlvl, ladder[^1].Level)
+            : best.Tier == ladder[^1].Tier ? $"T{best.Tier}" : $"T{best.Tier}–T{ladder[^1].Tier}";
 
         return new CraftRow
         {
@@ -41,6 +43,7 @@ public static class AffixRowFactory
             CategoryBrush = CraftColors.Category(ModLook.Category(top.Tags, [top.Text])),
             CategoryLabel = ModLook.Category(top.Tags, [top.Text]).Text(),
             Detail = detail,
+            Note = Note(range, onItem?.Match?.Tier, isBlocked && !noSlot),
             Group = group,
             ChanceText = chance is { } c ? (c * 100).ToString(c < 0.1 ? "0.0" : "0", CultureInfo.InvariantCulture) + "%" : "—",
             ChanceSort = chance ?? -1,
@@ -67,6 +70,14 @@ public static class AffixRowFactory
         };
     }
 
+    private static string Note(string range, int? onItem, bool familyTaken) =>
+        string.Join(" · ", new[]
+        {
+            range,
+            onItem is { } tier ? UiText.Format(Strings.Affix_NoteOnItem, tier) : "",
+            familyTaken && onItem == null ? Strings.Affix_NoteFamilyTaken : "",
+        }.Where(s => s.Length > 0));
+
     public static CraftRow OtherRow(List<AffixMod> ladder, int ilvl)
     {
         var top = ladder[0];
@@ -80,6 +91,7 @@ public static class AffixRowFactory
             Ladder = $"{top.Category}|{top.LadderKey}",
             Text = CraftLocal.Text(best),
             Detail = UiText.Format(Strings.Affix_SpecialSource, group.Label) + (available.Count == 0 ? UiText.Format(Strings.Affix_FromIlvl, ladder[^1].Level) : ""),
+            Note = available.Count == 0 ? UiText.Format(Strings.Affix_NoteFromIlvl, ladder[^1].Level) : "",
             CategoryBrush = CraftColors.Category(category),
             CategoryLabel = category.Text(),
             RowOpacity = available.Count > 0 ? 1 : 0.45,
@@ -117,6 +129,7 @@ public static class AffixRowFactory
             Ladder = first.LadderKey,
             Text = CraftLocal.Text(available.LastOrDefault() ?? first),
             Detail = available.Count > 0 ? detail : UiText.Format(Strings.Affix_FromModLevel, detail, first.Level),
+            Note = Note(available.Count > 0 ? "" : UiText.Format(Strings.Affix_NoteFromModLevel, first.Level), onItem?.Match?.Tier, isBlocked && !noSlot),
             CategoryBrush = CraftColors.Category(category),
             CategoryLabel = category.Text(),
             RowOpacity = available.Count > 0 && !isBlocked ? 1 : 0.45,

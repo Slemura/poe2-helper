@@ -37,6 +37,7 @@ public static partial class Poe2DbModParser
             Desecrated = ReadSection(root, "desecrated", AffixSource.Desecrated),
             Essence = essences,
             Others = others,
+            Socketables = ReadSocketables(root),
             Sections = sections,
             FetchedAt = fetchedAt,
             WeightsGuessed = guessed,
@@ -55,6 +56,13 @@ public static partial class Poe2DbModParser
         text = WebUtility.HtmlDecode(text).Replace('—', '–');
         return Whitespace().Replace(text, " ").Trim();
     }
+
+    private static List<Socketable> ReadSocketables(JsonElement root) =>
+        root.TryGetProperty("socketable", out var array) && array.ValueKind == JsonValueKind.Array
+            ? array.EnumerateArray().Where(m => m.ValueKind == JsonValueKind.Object)
+                .Select(m => new Socketable(CleanText(Str(m, "Name") ?? ""), Int(m, "Level") ?? 1, CleanText(Str(m, "str") ?? "")))
+                .Where(s => s.Name.Length > 0 && s.Text.Length > 0).ToList()
+            : [];
 
     private static List<(string Key, int Count)> SectionsOf(JsonElement root) =>
         root.EnumerateObject()

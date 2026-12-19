@@ -80,6 +80,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="52"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="104"/>
                             <ColumnDefinition Width="64"/>
                             <ColumnDefinition Width="56"/>
                         </Grid.ColumnDefinitions>
@@ -91,8 +92,11 @@
                             <Border DockPanel.Dock="Left" Width="3" Margin="0,1,9,1" CornerRadius="1.5" Background="{Binding CategoryBrush}"
                                     ToolTip="{Binding CategoryLabel}"/>
                             <StackPanel>
-                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
-                                <TextBlock Text="{Binding Detail}" Opacity="0.6" FontSize="13" TextWrapping="Wrap"/>
+                                <!-- One line: the mod and its short note; the full description is the tooltip -->
+                                <TextBlock TextWrapping="Wrap" ToolTip="{Binding Detail}">
+                                    <Run Text="{Binding Text, Mode=OneWay}"/>
+                                    <Run Text="{Binding Note, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"/>
+                                </TextBlock>
                                 <!-- Target settings: a template, so rows that are not targets do not create these controls -->
                                 <ContentControl Content="{Binding}" Visibility="{Binding TargetOptionsVisibility}" Focusable="False" IsTabStop="False">
                                     <ContentControl.ContentTemplate>
@@ -130,44 +134,50 @@
                                         </DataTemplate>
                                     </ContentControl.ContentTemplate>
                                 </ContentControl>
-                                <ItemsControl ItemsSource="{Binding Sources}" Margin="0,2,0,0" Focusable="False">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <WrapPanel/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Background="{Binding Fill}" CornerRadius="9" Padding="4,1,8,1" Margin="0,2,6,0"
-                                                    ToolTip="{Binding Detail}">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,4,0"
-                                                           RenderOptions.BitmapScalingMode="HighQuality">
-                                                        <Image.Style>
-                                                            <Style TargetType="Image">
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
-                                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Image.Style>
-                                                    </Image>
-                                                    <TextBlock Text="{Binding Label}" FontSize="12" Foreground="{Binding Foreground}"
-                                                               VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
                             </StackPanel>
                         </DockPanel>
-                        <StackPanel Grid.Column="2" Margin="8,6" VerticalAlignment="Center">
+                        <!-- Sources as small icons (the name and what it does in the tooltip); a label when there is no icon. A fixed column:
+                             with an Auto one the grid measures the wrapping text without a width limit -->
+                        <ItemsControl Grid.Column="2" ItemsSource="{Binding Sources}" Margin="2,0" VerticalAlignment="Center" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Right"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding Fill}" CornerRadius="9" Padding="3,1" Margin="2,1">
+                                        <Border.ToolTip>
+                                            <StackPanel MaxWidth="420">
+                                                <TextBlock Text="{Binding Label}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Detail}" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </Border.ToolTip>
+                                        <Grid>
+                                            <Image Source="{Binding Icon}" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <TextBlock Text="{Binding Label}" FontSize="11" Foreground="{Binding Foreground}" Margin="3,0" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Grid.Column="3" Margin="8,6" VerticalAlignment="Center">
                             <TextBlock Text="{Binding ChanceText}" FontWeight="SemiBold"/>
                             <Border Height="3" Margin="0,3,0,0" HorizontalAlignment="Left" CornerRadius="1.5"
                                     Width="{Binding ChanceBarWidth}" Background="{DynamicResource MaterialDesign.Brush.Primary}"/>
                         </StackPanel>
-                        <TextBlock Grid.Column="3" Margin="8,6" VerticalAlignment="Center" Text="{Binding WeightText}"/>
+                        <TextBlock Grid.Column="4" Margin="8,6" VerticalAlignment="Center" Text="{Binding WeightText}"/>
                     </Grid>
                     <!-- Tiers of the selected row. Hidden by the style until the row is selected, and a template: a binding
                          to IsSelected alone resolves after the first layout, when every row has already built its tiers. -->
@@ -214,6 +224,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="52"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="104"/>
                     <ColumnDefinition Width="64"/>
                     <ColumnDefinition Width="56"/>
                 </Grid.ColumnDefinitions>
@@ -223,10 +234,10 @@
                 <Button Grid.Column="1" Style="{StaticResource HeaderButton}" Tag="text" Click="OnHeaderClick">
                     <TextBlock x:Name="TextHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_ModHeader}"/>
                 </Button>
-                <Button Grid.Column="2" Style="{StaticResource HeaderButton}" Tag="chance" Click="OnHeaderClick">
+                <Button Grid.Column="3" Style="{StaticResource HeaderButton}" Tag="chance" Click="OnHeaderClick">
                     <TextBlock x:Name="ChanceHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_ChanceHeader}"/>
                 </Button>
-                <Button Grid.Column="3" Style="{StaticResource HeaderButton}" Tag="weight" Click="OnHeaderClick">
+                <Button Grid.Column="4" Style="{StaticResource HeaderButton}" Tag="weight" Click="OnHeaderClick">
                     <TextBlock x:Name="WeightHeader" Style="{StaticResource HeaderText}" Text="{x:Static res:Strings.Affix_WeightHeader}"/>
                 </Button>
             </Grid>

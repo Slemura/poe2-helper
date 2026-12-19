@@ -116,7 +116,8 @@ public sealed class HoverController(
         _misses = 0;
         _hitCursor = cursor;
         // Rare, magic and normal items have other tools; a plate would only get in the way.
-        if (header.Rarity is "Rare" or "Magic" or "Normal")
+        // Cut gems are hovered all the time in the skills panel and have no price by name: only lineage gems get a plate.
+        if (header.Rarity is "Rare" or "Magic" or "Normal" || header.Rarity == "Gem" && u.Answer?.Kind == "NoPrice")
         {
             plate.Hide();
             return;

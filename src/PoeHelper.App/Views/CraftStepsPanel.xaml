@@ -24,15 +24,11 @@
                         Padding="8,2" Height="28" Margin="0,0,8,0" VerticalAlignment="Center"/>
                 <CheckBox DockPanel.Dock="Right" Content="{x:Static res:Strings.Plan_Toggle}" IsChecked="{Binding Plan.Enabled}"
                           ToolTip="{x:Static res:Strings.Plan_ToggleTip}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <Button DockPanel.Dock="Right" Content="{Binding State.TablesToggleText}" Command="{Binding State.ToggleTablesCommand}"
-                        ToolTip="{x:Static res:Strings.Steps_TablesTip}" Style="{StaticResource MaterialDesignFlatButton}"
-                        Padding="8,2" Height="28" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                <TextBlock Text="{x:Static res:Strings.Steps_Title}" Style="{StaticResource CardTitle}" VerticalAlignment="Center" Margin="0"/>
-                <TextBlock Style="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center" Margin="14,2,12,0"
-                           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
-                           Text="{x:Static res:Strings.Steps_TryHint}"/>
+                <materialDesign:PackIcon DockPanel.Dock="Left" Kind="InformationOutline" Width="18" Height="18" VerticalAlignment="Center"
+                                         Margin="0,0,8,0" Background="Transparent" Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
+                                         ToolTip="{x:Static res:Strings.Steps_TryHint}"/>
+                <TextBlock controls:RichText.Parts="{Binding Steps.Summary}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
             </DockPanel>
-            <TextBlock controls:RichText.Parts="{Binding Steps.Summary}" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,8,0,4"/>
             <Border DockPanel.Dock="Top" Visibility="{Binding Plan.Visibility}" BorderThickness="1" BorderBrush="#4DC8AA6E"
                     CornerRadius="8" Padding="10,6,10,8" Margin="0,4,12,6">
                 <StackPanel>
@@ -130,10 +126,16 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                    <TextBlock controls:RichText.Parts="{Binding Cost}" FontSize="13" Foreground="{DynamicResource MaterialDesign.Brush.Primary}" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{Binding Detail}" FontSize="13" Opacity="0.6" TextWrapping="Wrap"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock TextWrapping="Wrap">
+                                        <Run Text="{Binding Label, Mode=OneWay}" FontWeight="SemiBold"/>
+                                        <Run Text="{Binding Note, Mode=OneWay}" FontSize="13" Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"/>
+                                    </TextBlock>
+                                    <TextBlock controls:RichText.Parts="{Binding Cost}" Visibility="{Binding CostVisibility}" FontSize="13"
+                                               Foreground="{DynamicResource MaterialDesign.Brush.Primary}" TextWrapping="Wrap"/>
+                                    <!-- One line; the whole text in the tooltip -->
+                                    <TextBlock Text="{Binding Detail}" Visibility="{Binding DetailVisibility}" ToolTip="{Binding Detail}" FontSize="13"
+                                               Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Text="{Binding Warning, StringFormat=⚠ {0}}" Visibility="{Binding WarningVisibility}"
                                                FontSize="13" Foreground="#FFB74D" TextWrapping="Wrap"/>
                                 </StackPanel>
