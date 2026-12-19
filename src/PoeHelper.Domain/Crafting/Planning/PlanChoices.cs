@@ -127,6 +127,8 @@ public static class PlanChoices
         }
         if (full != null && LordSlotReserved(current, full, stageTarget))
             choices.RemoveAll(c => c.Step.Spec?.Action == StepAction.Desecrate);
+        if (full != null && CraftedSlotReserved(current, full, stageTarget))
+            choices.RemoveAll(c => c.Step.Spec?.Action == StepAction.Essence);
         return choices;
     }
 
@@ -137,6 +139,15 @@ public static class PlanChoices
         var whole = full.Whole ?? full.Ladders;
         return current.Pool.Desecrated.Any(m =>
             whole.Contains(m.LadderKey) && !stage.Ladders.Contains(m.LadderKey) && !normal.Contains(m.LadderKey));
+    }
+
+    // Targets that only essences and alloys give are still ahead, are not this stage's and need every crafted slot left.
+    private static bool CraftedSlotReserved(CraftAnalysis current, CraftTarget full, CraftTarget stage)
+    {
+        var whole = full.Whole ?? full.Ladders;
+        var ahead = current.Pool.Essence.Where(m => m.CraftedOnly && whole.Contains(m.LadderKey) && !stage.Ladders.Contains(m.LadderKey))
+            .Select(m => m.LadderKey).Distinct().Count();
+        return ahead > 0 && ahead >= current.Item.MaxCrafted - current.Item.Mods.Count(m => m.Origin == ModOrigin.Essence);
     }
 
     // Recoveries nested deeper than this take no risk and price no stripped targets (RiskyEssence and ClearSlot price at this depth).

@@ -1,6 +1,6 @@
 namespace PoeHelper.Domain.Crafting;
 
-// Perfect Essence that may remove a collected target (the removed mod is random): the essence mod always lands, so one
+// Perfect Essence or alloy that may remove a collected target (the removed mod is random): the essence mod always lands, so one
 // attempt per stage and cost = fill + essence + Risk x recovery. Recovery is priced on the item the essence leaves, per
 // target it can remove: when one of them cannot come back safely (its slots are full), the variant is dropped. Junk of
 // the removed kind dilutes the risk, hence "1-2 Exalted Orb + Sinistral/Dextral Exaltation first" variants for a
@@ -20,7 +20,8 @@ internal static class RiskyEssence
         var (maxPrefixes, maxSuffixes) = CraftAnalysis.Slots(item);
         var rng = new Random(item.Mods.Count * 37 + stageTarget.Ladders.Count);
         var backs = new Dictionary<string, PlanChoice?>();
-        var essences = results.Where(r => r.Currencies.Count > 0 && r.Currencies[0].StartsWith("Perfect Essence", StringComparison.Ordinal)).ToList();
+        var replacing = current.Pool.Essence.Where(e => e.PerfectEssence).Select(e => e.Name).ToHashSet();
+        var essences = results.Where(r => r.Currencies.Count > 0 && replacing.Contains(r.Currencies[0])).ToList();
         // A Crystallisation variant with the same odds as the plain essence is dropped from the results (all of that kind are
         // targets now), yet junk of that kind added first is what dilutes the risk: offer it for the fills.
         var synthetic = essences.Where(r => r.Currencies.Count == 1).SelectMany(r => new[] { ("Sinistral", AffixKind.Prefix), ("Dextral", AffixKind.Suffix) }

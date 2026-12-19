@@ -14,9 +14,14 @@ public sealed record AffixMod(
 {
     public int Tier { get; internal set; } = 1;
 
-    // Perfect and corrupted essences replace a random mod of a rare item; other essences turn a magic item rare.
+    // Perfect and corrupted essences and alloys replace a random mod of a rare item; other essences turn a magic item rare.
     public bool PerfectEssence { get; init; }
+    // Expedition currency that works as a perfect essence, Crystallisation omens included (poe2db, checked 2026-12-19).
+    public bool Alloy { get; init; }
     public int TierCount { get; internal set; } = 1;
+
+    // No orb gives this mod: only an essence or an alloy.
+    public bool CraftedOnly => Source == AffixSource.Essence && LadderTag != null;
 
     public string Category { get; init; } = "";
 

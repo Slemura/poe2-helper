@@ -210,8 +210,11 @@
   <data name="SimHiddenSuffix" xml:space="preserve">
     <value>десекрейт: скрытый суффикс — выберите мод</value>
   </data>
+  <data name="CraftedLimit" xml:space="preserve">
+    <value>мод эссенции или сплава на предмете уже есть, больше игра не разрешает (максимум: {0})</value>
+  </data>
   <data name="EssenceWontFit" xml:space="preserve">
-    <value>мод эссенции не встанет: нет места его типа или группа занята</value>
+    <value>мод не встанет: нет места его типа или группа занята</value>
   </data>
   <data name="SimEssenceFamilyTaken" xml:space="preserve">
     <value>группа мода эссенции уже занята</value>
@@ -772,10 +775,10 @@
     <value>убирает случайный мод (закреплённый не трогает).</value>
   </data>
   <data name="ComboCurrency_PerfectEssence" xml:space="preserve">
-    <value>Perfect Essence</value>
+    <value>Perfect Essence / Alloy</value>
   </data>
   <data name="ComboCurrencyHint_PerfectEssence" xml:space="preserve">
-    <value>редкий: убирает случайный мод и ставит мод эссенции.</value>
+    <value>редкий: убирает случайный мод и ставит мод эссенции. Сплавы (Alloy) из экспедиции работают так же, с теми же оменами.</value>
   </data>
   <data name="ComboCurrency_Bone" xml:space="preserve">
     <value>Кости (осквернение)</value>

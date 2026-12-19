@@ -79,6 +79,7 @@ public static class FinishPlan
                 .Where(m => m.Level <= ilvl && group.Ladders.Contains(m.LadderKey) && hit.Matches(m))
                 .Where(m => picked.Count(p => p.Kind == m.Kind) < (m.Kind == AffixKind.Prefix ? maxPrefixes : maxSuffixes))
                 .Where(m => m.Source != AffixSource.Desecrated || picked.All(p => p.Source != AffixSource.Desecrated))
+                .Where(m => m.Source != AffixSource.Essence || picked.Count(p => p.Source == AffixSource.Essence) < empty.MaxCrafted)
                 .OrderBy(m => m.Source).ThenByDescending(m => m.Tier).FirstOrDefault();
             if (mod == null)
                 return null;

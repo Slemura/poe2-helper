@@ -112,7 +112,8 @@ public static class AffixRowFactory
         var onItem = analysis?.Mods.FirstOrDefault(m => m.Mod.Origin == ModOrigin.Essence && m.Match != null && m.Match.LadderKey == first.LadderKey);
         var noSlot = !first.PerfectEssence && analysis?.Item.Rarity == "Rare" && full.Contains(first.Kind);
         var isBlocked = first.SharesFamily(blocked) || noSlot;
-        var detail = (normalLadder != null ? Strings.Affix_EssenceAlsoBase : Strings.Affix_EssenceOnly) + " · " +
+        var detail = (first.Alloy ? normalLadder != null ? Strings.Affix_AlloyAlsoBase : Strings.Affix_AlloyOnly
+                         : normalLadder != null ? Strings.Affix_EssenceAlsoBase : Strings.Affix_EssenceOnly) + " · " +
                      AffixSources.EssenceAction(first.PerfectEssence).Text();
         if (onItem != null)
             detail += UiText.Format(Strings.Affix_OnItem, onItem.Match!.Tier);
@@ -120,9 +121,8 @@ public static class AffixRowFactory
             detail += first.Kind == AffixKind.Prefix ? Strings.Affix_NoFreePrefix : Strings.Affix_NoFreeSuffix;
         else if (isBlocked)
             detail += Strings.Affix_FamilyTaken;
-        // The target is the Base ladder of the same mod; an essence-only mod gets its own ladder
-        // (other non-Essence sources are never suggested by the next step).
-        var targetLadder = normalLadder ?? (grades.Any(m => m.Name.Contains("Essence", StringComparison.Ordinal)) ? first.LadderKey : null);
+        // The target is the Base ladder of the same mod; an essence-only mod gets its own ladder.
+        var targetLadder = normalLadder ?? first.LadderKey;
         return new CraftRow
         {
             Kind = first.Kind,
@@ -136,7 +136,7 @@ public static class AffixRowFactory
             Group = CraftLocal.Group(first.PerfectEssence ? "perfect_essence" : "essence"),
             IsEssence = true,
             LadderKey = targets == null ? null : targetLadder,
-            IsTarget = targetLadder != null && targets?.Contains(targetLadder) == true,
+            IsTarget = targets?.Contains(targetLadder) == true,
             SourceOptions = AffixSources.Essences(grades).ToList(),
             Tiers = grades.Select(m => new CraftTierRow(UiText.Format(Strings.Affix_EssenceGrade, GameNames.Of(m.Name), m.Level), CraftLocal.Text(m), m.Level <= ilvl ? 1 : 0.45,
                 CraftColors.LowText, FontWeights.Normal)).ToList(),

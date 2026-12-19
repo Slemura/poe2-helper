@@ -3,7 +3,7 @@ namespace PoeHelper.Domain.Crafting;
 public static class PlanTargets
 {
     // How many targets fit on a rare at once: slots per kind minus fractured junk, one ladder per family group,
-    // one lord mod (a single desecration slot). extraJunk: one more fixed junk mod of that kind.
+    // one lord mod (a single desecration slot), one mod only essences and alloys give. extraJunk: one more fixed junk mod of that kind.
     public static int MaxTargets(CraftAnalysis analysis, CraftTarget target, AffixKind? extraJunk = null)
     {
         var item = analysis.Item;
@@ -19,6 +19,7 @@ public static class PlanTargets
             .GroupBy(m => m.LadderKey).Select(g => g.First())
             .OrderByDescending(m => onItem.Contains(m.LadderKey)).ToList();
         var count = 0;
+        var crafted = 0;
         foreach (var kind in new[] { AffixKind.Prefix, AffixKind.Suffix })
         {
             var cap = (kind == AffixKind.Prefix ? maxPrefixes : maxSuffixes) -
@@ -32,10 +33,11 @@ public static class PlanTargets
                 var lord = lordOnly.Contains(m.LadderKey);
                 if (cap <= 0)
                     break;
-                if (m.SharesFamily(families) || (lord && lords > 0))
+                if (m.SharesFamily(families) || (lord && lords > 0) || (m.CraftedOnly && crafted >= item.MaxCrafted))
                     continue;
                 families.UnionWith(m.Families);
                 lords += lord ? 1 : 0;
+                crafted += m.CraftedOnly ? 1 : 0;
                 count++;
                 cap--;
             }
@@ -71,5 +73,5 @@ public static class PlanTargets
     }
 
     internal static IEnumerable<AffixMod> TargetSources(ModPool pool) =>
-        pool.Normal.Concat(pool.Desecrated).Concat(pool.Essence.Where(m => m.Name.Contains("Essence", StringComparison.Ordinal)));
+        pool.Normal.Concat(pool.Desecrated).Concat(pool.Essence);
 }

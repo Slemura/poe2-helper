@@ -232,7 +232,7 @@
     <value>Десекрейт</value>
   </data>
   <data name="Craft_SourceEssences" xml:space="preserve">
-    <value>Эссенции</value>
+    <value>Эссенции, сплавы</value>
   </data>
   <data name="Craft_SourceOrbs" xml:space="preserve">
     <value>Сферы</value>
@@ -1116,7 +1116,7 @@
     <value> · ▶ — следующий шаг</value>
   </data>
   <data name="Steps_NoAction" xml:space="preserve">
-    <value>Ни одно действие сейчас не даст цель: нет места, ilvl мал или группа уже занята.</value>
+    <value>Ни одно действие сейчас не даст цель: нет места, ilvl мал, группа занята или мод эссенции/сплава уже есть.</value>
   </data>
   <data name="Steps_NoMissLoop" xml:space="preserve">
     <value>без очистки промаха — не посчитать</value>
@@ -1708,5 +1708,17 @@
   </data>
   <data name="Upgrade_NeedWeaponText" xml:space="preserve">
     <value>В тексте предмета нет урона и скорости атаки — скопируйте его в игре через Ctrl+Alt+C.</value>
+  </data>
+  <data name="Affix_AlloyOnly" xml:space="preserve">
+    <value>только сплавом</value>
+  </data>
+  <data name="Affix_AlloyAlsoBase" xml:space="preserve">
+    <value>гарантированно сплавом; тот же мод есть в Base</value>
+  </data>
+  <data name="Item_AlloyBadge" xml:space="preserve">
+    <value>Спл</value>
+  </data>
+  <data name="Origin_Alloy" xml:space="preserve">
+    <value>сплав</value>
   </data>
 </root>

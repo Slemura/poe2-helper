@@ -581,4 +581,8 @@ public static class Strings
     public static string Upgrade_DetailsTip => Get(nameof(Upgrade_DetailsTip));
     public static string Upgrade_NeedItem => Get(nameof(Upgrade_NeedItem));
     public static string Upgrade_NeedWeaponText => Get(nameof(Upgrade_NeedWeaponText));
+    public static string Affix_AlloyOnly => Get(nameof(Affix_AlloyOnly));
+    public static string Affix_AlloyAlsoBase => Get(nameof(Affix_AlloyAlsoBase));
+    public static string Item_AlloyBadge => Get(nameof(Item_AlloyBadge));
+    public static string Origin_Alloy => Get(nameof(Origin_Alloy));
 }

@@ -15,6 +15,14 @@ public sealed record CraftItem(
         @"^\{ (?:(?<origin>Crafted|Desecrated|Fractured) )?(?<kind>Prefix|Suffix) Modifier(?: ""(?<name>[^""]+)"")?(?: \(Tier: (?<tier>\d+)\))?(?: — (?<tags>.+?))? \}$",
         RegexOptions.Compiled);
 
+    // "Can have 1 additional Crafted Modifiers": the Astrid's Creativity rune.
+    private static readonly Regex MoreCrafted = new(@"^Can have (?<n>\d+) additional Crafted Modifiers?\b", RegexOptions.Compiled);
+
+    // Mods of essences and alloys share one limit: one per item since 0.5.0. What the game does with a second one is not
+    // documented, so nothing here offers it.
+    public int MaxCrafted { get; init; } = 1;
+    public bool CraftedFull => Mods.Count(m => m.Origin == ModOrigin.Essence) >= MaxCrafted;
+
     // Attack weapons only; kept as copied (with the mods it showed) when the sandbox changes the mods.
     public WeaponProperties? Weapon { get; init; }
 
@@ -34,7 +42,7 @@ public sealed record CraftItem(
         var name = header.FirstOrDefault() ?? "";
         var baseType = header.Count > 1 ? header[1] : name;
 
-        int ilvl = 0;
+        int ilvl = 0, maxCrafted = 1;
         bool armour = false, evasion = false, es = false, corrupted = false;
         var mods = new List<CraftMod>();
         for (var i = 2; i < lines.Length; i++)
@@ -48,6 +56,8 @@ public sealed record CraftItem(
                 evasion = true;
             else if (line.StartsWith("Energy Shield: ", StringComparison.Ordinal))
                 es = true;
+            else if (MoreCrafted.Match(line) is { Success: true } more)
+                maxCrafted += int.Parse(more.Groups["n"].Value);
             else if (line == "Corrupted")
                 corrupted = true;
             else if (Header.Match(line) is { Success: true } m)
@@ -68,6 +78,7 @@ public sealed record CraftItem(
         return new CraftItem(itemClass, rarity, name, baseType, ilvl, armour, evasion, es, corrupted, mods)
         {
             Weapon = WeaponProperties.Parse(lines, mods),
+            MaxCrafted = maxCrafted,
         };
     }
 
