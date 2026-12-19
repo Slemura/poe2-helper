@@ -55,6 +55,7 @@ public sealed record NinjaGame(string Id, string SmallUnit, string SmallSymbol, 
         "Delirium",
         "Breach",
         "Verisium",
+        "Forgemarks",
     ],
     [
         "UniqueWeapons",
