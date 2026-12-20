@@ -90,6 +90,7 @@ public static partial class Poe2DbModParser
                 ladderTag?.Invoke(kind, template))
             {
                 PerfectEssence = key == "perfect_essence",
+                Alloy = m.TryGetProperty("IsAlloy", out var alloy) && alloy.ValueKind == JsonValueKind.True,
                 Category = key,
             });
         }

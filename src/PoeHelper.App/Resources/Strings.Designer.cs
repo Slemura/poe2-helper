@@ -379,8 +379,6 @@ public static class Strings
     public static string Regex_TitleOf => Get(nameof(Regex_TitleOf));
     public static string Regex_TradeCaps => Get(nameof(Regex_TradeCaps));
     public static string Regex_TradeFailed => Get(nameof(Regex_TradeFailed));
-    public static string Regex_TradeFound => Get(nameof(Regex_TradeFound));
-    public static string Regex_TradeMany => Get(nameof(Regex_TradeMany));
     public static string Regex_TradeOpened => Get(nameof(Regex_TradeOpened));
     public static string Regex_TradeTip => Get(nameof(Regex_TradeTip));
     public static string Regex_TradeUnavailable => Get(nameof(Regex_TradeUnavailable));
@@ -581,4 +579,8 @@ public static class Strings
     public static string Upgrade_DetailsTip => Get(nameof(Upgrade_DetailsTip));
     public static string Upgrade_NeedItem => Get(nameof(Upgrade_NeedItem));
     public static string Upgrade_NeedWeaponText => Get(nameof(Upgrade_NeedWeaponText));
+    public static string Affix_AlloyOnly => Get(nameof(Affix_AlloyOnly));
+    public static string Affix_AlloyAlsoBase => Get(nameof(Affix_AlloyAlsoBase));
+    public static string Item_AlloyBadge => Get(nameof(Item_AlloyBadge));
+    public static string Origin_Alloy => Get(nameof(Origin_Alloy));
 }

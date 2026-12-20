@@ -54,7 +54,7 @@ public static class ItemModRowFactory
         var category = ModLook.Category(mod.Tags, mod.Lines);
         var categoryBrush = CraftColors.Category(category);
         var roll = ModLook.RollQuality(mod.Lines);
-        var (originLabel, originFill, originFore) = Origin(mod.Origin);
+        var (originLabel, originFill, originFore) = Origin(mod.Origin, info.Match?.Alloy == true);
         var tooltip = UiText.Format(Strings.Item_Category, category.Text()) +
                       (roll is { } q ? UiText.Format(Strings.Item_Roll, Percent(q)) : "");
         var shown = CraftLocal.Of(mod);
@@ -68,7 +68,7 @@ public static class ItemModRowFactory
         if (mod.Name == null)
             (chip, fill, fore) = ("?", CraftColors.LowFill, CraftColors.LowText);
         else if (info.Match?.Source == AffixSource.Essence)
-            (chip, fill, fore) = (Strings.Item_EssenceBadge, CraftColors.EssenceFill, CraftColors.EssenceText);
+            (chip, fill, fore) = (info.Match.Alloy ? Strings.Item_AlloyBadge : Strings.Item_EssenceBadge, CraftColors.EssenceFill, CraftColors.EssenceText);
         else if (info.Match == null || info.TierCount == null)
         {
             var t = mod.Tier;
@@ -147,9 +147,9 @@ public static class ItemModRowFactory
         };
     }
 
-    private static (string Label, Brush Fill, Brush Foreground) Origin(ModOrigin origin) => origin switch
+    private static (string Label, Brush Fill, Brush Foreground) Origin(ModOrigin origin, bool alloy) => origin switch
     {
-        ModOrigin.Essence => (Strings.Origin_Essence, CraftColors.EssenceFill, CraftColors.EssenceText),
+        ModOrigin.Essence => (alloy ? Strings.Origin_Alloy : Strings.Origin_Essence, CraftColors.EssenceFill, CraftColors.EssenceText),
         ModOrigin.Desecrated => (Strings.Origin_Desecrated, CraftColors.DesecrationFill, CraftColors.DesecrationText),
         ModOrigin.Fractured => (Strings.Origin_Fractured, CraftColors.FracturedFill, CraftColors.FracturedText),
         _ => ("", Brushes.Transparent, Brushes.Transparent),

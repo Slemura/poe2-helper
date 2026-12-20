@@ -115,6 +115,8 @@ public static partial class CraftSim
                     mods.Count - 1, options, spec.Echo ? revealPool : null);
 
             case StepAction.Essence when spec.Essence is { } essence:
+                if (item.CraftedFull)
+                    return new SimResult(item, Phrase.Of(PhraseKey.CraftedLimit, item.MaxCrafted));
                 // An essence mod becomes the normal ladder tier with the same text, if any, so it parses as a normal mod.
                 var asNormal = pool.Normal.FirstOrDefault(m => m.Kind == essence.Kind && m.Text == essence.Text);
                 var essenceMod = asNormal ?? essence;

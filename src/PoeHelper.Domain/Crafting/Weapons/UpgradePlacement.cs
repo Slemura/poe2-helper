@@ -21,7 +21,7 @@ internal sealed class UpgradePlacement(
     public (UpgradeWay Way, IReadOnlyList<CraftMod> Replaces)? Place(AffixMod mod)
     {
         if (mod.Source == AffixSource.Essence)
-            return mod.PerfectEssence ? PerfectEssence(mod) : Essence(mod);
+            return Item.CraftedFull ? null : mod.PerfectEssence ? PerfectEssence(mod) : Essence(mod);
         if (analysis.Mods.FirstOrDefault(i => i.Match?.LadderKey == mod.LadderKey) is { } same)
         {
             var better = same.Match!.Source != mod.Source || mod.Tier < same.Match.Tier;

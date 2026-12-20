@@ -353,7 +353,7 @@ Perfect Essence of Enhancement [Perfect Essence of Enhancement]
   outcome 1 (20–30)% increased Global Armour, Evasion and Energy Shield
 Perfect Essence of Enhancement + Dextral Crystallisation [Perfect Essence of Enhancement, Omen of Dextral Crystallisation]
   good 0 (цель) risk 0 repeatable False approximate False
-  unavailable: мод эссенции не встанет: нет места его типа или группа занята
+  unavailable: мод не встанет: нет места его типа или группа занята
   spec: null
   outcome 1 (20–30)% increased Global Armour, Evasion and Energy Shield
 Gnawed Collarbone [Gnawed Collarbone]

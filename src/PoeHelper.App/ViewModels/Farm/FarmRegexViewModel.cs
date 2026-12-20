@@ -117,19 +117,19 @@ public sealed partial class FarmRegexViewModel(
         status.Text = UiText.Format(Strings.Regex_Searching, league);
         try
         {
-            var found = await trade.SearchAsync(league, part, data.Pool);
+            var found = await trade.LinkAsync(league, part, data.Pool);
             if (found.Url == null)
             {
                 status.Text = UiText.Format(Strings.Regex_TradeUnavailable, found.Unavailable?.Text() ?? "");
+                log.LogWarning("Farm trade refused: {Reason}", found.Unavailable?.Text());
                 return;
             }
             desktop.OpenUrl(found.Url);
-            status.Text = UiText.Format(Strings.Regex_TradeFound, league, found.Total >= 10000 ? Strings.Regex_TradeMany : found.Total) +
-                          Strings.Regex_TradeOpened + (found.Warnings.Count > 0 ? " " + string.Join(" ", found.Warnings.Select(w => w.Text())) : "");
+            status.Text = UiText.Format(Strings.Regex_TradeOpened, league) + (found.Warnings.Count > 0 ? " " + string.Join(" ", found.Warnings.Select(w => w.Text())) : "");
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
         {
-            log.LogError(e, "Farm trade search failed");
+            log.LogError(e, "Farm trade link failed");
             status.Text = Strings.Regex_TradeFailed;
         }
     }

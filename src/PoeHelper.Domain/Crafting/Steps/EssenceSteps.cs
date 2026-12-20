@@ -3,8 +3,10 @@ namespace PoeHelper.Domain.Crafting;
 internal sealed class EssenceSteps(StepContext ctx)
 {
     private readonly List<AffixMod> _hits = ctx.Pool.Essence
-        .Where(e => e.Name.Contains("Essence", StringComparison.Ordinal) && ctx.Hit(ctx.AsNormal(e)))
+        .Where(e => ctx.Hit(ctx.AsNormal(e)))
         .OrderBy(e => e.Level).ToList();
+
+    private Phrase CraftedLimit => Phrase.Of(PhraseKey.CraftedLimit, ctx.Item.MaxCrafted);
 
     public IEnumerable<StepResult> ForMagic() => _hits.Where(e => !e.PerfectEssence).Select(Magic);
 
@@ -29,6 +31,8 @@ internal sealed class EssenceSteps(StepContext ctx)
         List<(string, double)> outcome = [(ctx.AsNormal(essence).Text, 1)];
         if (essence.SharesFamily(ctx.State.Families))
             return new StepResult(essence.Name, [essence.Name], 0, 0, StepGoal.Target, Phrase.Of(PhraseKey.EssenceFamilyTaken), outcome, false);
+        if (ctx.Item.CraftedFull)
+            return new StepResult(essence.Name, [essence.Name], 0, 0, StepGoal.Target, CraftedLimit, outcome, false);
         return new StepResult(essence.Name, [essence.Name], 1, 0, StepGoal.Target, null, outcome, false,
             Spec: new StepSpec(StepAction.Essence, Rarity: "Rare", Essence: essence));
     }
@@ -36,6 +40,8 @@ internal sealed class EssenceSteps(StepContext ctx)
     private StepResult Perfect(AffixMod essence, Phrase label, string[] currencies, List<PresentMod> removable, RemoveRule rule)
     {
         List<(string, double)> outcome = [(ctx.AsNormal(essence).Text, 1)];
+        if (ctx.Item.CraftedFull)
+            return new StepResult(label, currencies, 0, 0, StepGoal.Target, CraftedLimit, outcome, false);
         var valid = removable.Where(r => ctx.State.Without(r) is var s && s.Free(essence.Kind) && !essence.SharesFamily(s.Families)).ToList();
         if (valid.Count == 0)
             return new StepResult(label, currencies, 0, 0, StepGoal.Target,

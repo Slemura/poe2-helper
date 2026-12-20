@@ -30,6 +30,7 @@ public enum PhraseKey
     SimHiddenPrefix,
     SimHiddenSuffix,
     EssenceWontFit,
+    CraftedLimit,
     SimEssenceFamilyTaken,
     UnrevealedMod,
     NoFreeSlots,
