@@ -379,8 +379,6 @@ public static class Strings
     public static string Regex_TitleOf => Get(nameof(Regex_TitleOf));
     public static string Regex_TradeCaps => Get(nameof(Regex_TradeCaps));
     public static string Regex_TradeFailed => Get(nameof(Regex_TradeFailed));
-    public static string Regex_TradeFound => Get(nameof(Regex_TradeFound));
-    public static string Regex_TradeMany => Get(nameof(Regex_TradeMany));
     public static string Regex_TradeOpened => Get(nameof(Regex_TradeOpened));
     public static string Regex_TradeTip => Get(nameof(Regex_TradeTip));
     public static string Regex_TradeUnavailable => Get(nameof(Regex_TradeUnavailable));

@@ -24,9 +24,9 @@ public interface IFarmPresetStore
 }
 
 // Unavailable: the trade site refused (rate limit, maintenance) and says why.
-public sealed record FarmTradeResult(string? Url, int Total, IReadOnlyList<Phrase> Warnings, Phrase? Unavailable = null);
+public sealed record FarmTradeResult(string? Url, IReadOnlyList<Phrase> Warnings, Phrase? Unavailable = null);
 
 public interface IFarmTradeSearch
 {
-    Task<FarmTradeResult> SearchAsync(string league, FarmPart part, FarmModPool pool, CancellationToken ct = default);
+    Task<FarmTradeResult> LinkAsync(string league, FarmPart part, FarmModPool pool, CancellationToken ct = default);
 }

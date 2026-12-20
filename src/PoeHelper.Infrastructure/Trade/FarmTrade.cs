@@ -6,8 +6,9 @@ public sealed record FarmTradeQuery(JsonObject Query, IReadOnlyList<Phrase> Warn
 
 // PoE 2 trade search for part of a farm preset: waystone/tablet category, tablet base, tiers and property thresholds
 // (map_filters), wanted mods as an "and" / "count" group, banned ones as a "not" group. Explicit stats also find
-// desecrated mods (checked 2026-12-06). The link goes through the API (POST search -> id): a ?q= URL could not be
-// verified behind Cloudflare. Instant Buyout only; tablets must be whole (>= 10 uses).
+// desecrated mods (checked 2026-12-06). The link carries the query itself (?q=, as Exiled Exchange 2 does), so it costs
+// no API search: those are limited, and going over the limit closes the trade for up to 30 minutes.
+// Instant Buyout only; tablets must be whole (>= 10 uses).
 public sealed class FarmTrade(FarmModPool pool, TradeStats stats)
 {
     private static readonly Dictionary<FarmRewardKind, string> PropertyFilters = new Dictionary<FarmRewardKind, string>
@@ -23,6 +24,12 @@ public sealed class FarmTrade(FarmModPool pool, TradeStats stats)
 
     public static string SearchUrl(string league, string id) =>
         $"https://www.pathofexile.com/trade2/search/poe2/{Uri.EscapeDataString(league)}/{id}";
+
+    // Only what a URL needs is escaped: a preset with many mods makes a long link.
+    public static string QueryUrl(string league, JsonObject query) =>
+        $"https://www.pathofexile.com/trade2/search/poe2/{Uri.EscapeDataString(league)}?q=" +
+        Uri.EscapeDataString(query.ToJsonString())
+            .Replace("%7B", "{").Replace("%7D", "}").Replace("%5B", "[").Replace("%5D", "]").Replace("%3A", ":").Replace("%2C", ",");
 
     // The trade stat least likely to match other mods of the pool; null when the mod is not on trade.
     public string? StatOf(FarmMod mod)

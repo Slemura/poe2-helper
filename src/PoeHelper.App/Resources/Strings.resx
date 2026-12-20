@@ -944,17 +944,11 @@
   <data name="Regex_TradeFailed" xml:space="preserve">
     <value>Трейд не ответил — проверьте интернет; подробности в логе.</value>
   </data>
-  <data name="Regex_TradeFound" xml:space="preserve">
-    <value>Трейд ({0}): {1} </value>
-  </data>
-  <data name="Regex_TradeMany" xml:space="preserve">
-    <value>больше 10 000</value>
-  </data>
   <data name="Regex_TradeOpened" xml:space="preserve">
-    <value>лотов — открыто в браузере.</value>
+    <value>Трейд ({0}): поиск открыт в браузере.</value>
   </data>
   <data name="Regex_TradeTip" xml:space="preserve">
-    <value>Найти такие предметы на трейде (лига — как у цен) и открыть поиск в браузере</value>
+    <value>Открыть в браузере поиск таких предметов на трейде (лига — как у цен)</value>
   </data>
   <data name="Regex_TradeUnavailable" xml:space="preserve">
     <value>Трейд недоступен: {0}.</value>
